@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 from outcomecheck.evaluate import article_text, load_split, matches, rows, span
+from outcomecheck.publications import cached_publication_file
 
 
 DATA = Path("data/prepared")
@@ -24,6 +25,8 @@ class EvaluationTests(unittest.TestCase):
         pain, somnolence = gold["10936"], gold["10941"]
         self.assertEqual(pain["label"], "significantly decreased")
         self.assertEqual(somnolence["label"], "significantly increased")
+        article_path = DATA / "runtime" / "articles" / "PMC4015540.txt"
+        cached_publication_file("PMC4015540", "txt_files", article_path)
         article = article_text(DATA, "PMC4015540")
         spans = [span(s) for s in somnolence["spans"]]
         start, end = spans[0]

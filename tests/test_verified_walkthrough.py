@@ -4,6 +4,7 @@ from pathlib import Path
 import unittest
 
 from outcomecheck.inference import TrialAgent
+from outcomecheck.publications import cached_publication_file
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,8 +25,7 @@ class VerifiedWalkthrough(unittest.TestCase):
         qs = walkthrough_rows(DATA/"runtime/train.jsonl")
         refs = walkthrough_rows(DATA/"gold/train.jsonl")
         article_path = DATA/"runtime/articles/PMC4015540.txt"
-        if not article_path.is_file():
-            self.skipTest("The original article text is downloaded on demand and is not bundled.")
+        cached_publication_file("PMC4015540", "txt_files", article_path)
         article = article_path.read_bytes().decode("utf-8")
         agent = TrialAgent(MODELS)
         findings = agent.answer_pair(article,qs["10936"],qs["10941"])
