@@ -1,0 +1,11 @@
+{
+  "task": "EBM-NLP abstract outcome token detection",
+  "tp": 1833,
+  "fp": 388,
+  "fn": 6257,
+  "precision": 0.825303917154435,
+  "recall": 0.22657601977750308,
+  "f1": 0.35554262438172823,
+  "seed": 41,
+  "epochs": 2
+}

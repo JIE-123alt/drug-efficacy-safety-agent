@@ -1,0 +1,9 @@
+* text=auto
+*.py text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.tsv text eol=lf
+*.md text eol=lf
+*.pt binary
+*.joblib binary
+artifacts/models/vocab.txt -text

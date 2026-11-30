@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/raw/
+data/prepared/runtime/articles/
+data/prepared/ebm/
+artifacts/pretrained/
+artifacts/logs/
+artifacts/**/*.tmp
+outputs/
+*.log
+.env
+node_modules/

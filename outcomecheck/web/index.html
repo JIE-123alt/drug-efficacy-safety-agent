@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#124a44">
+  <title>OutcomeCheck · Trial evidence reader</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header><div class="bar"><a class="brand" href="/">Outcome<span>Check</span></a>
+    <nav aria-label="Workspace"><button id="nav-reader" aria-pressed="true">Trial reader</button>
+    <button id="nav-eval" aria-pressed="false">Evaluation</button></nav></div></header>
+  <main>
+    <div id="reader">
+      <div class="heading"><div><p class="overline">Hospital drug information</p><h1>Trial evidence brief</h1></div>
+        <div class="switch" aria-label="Brief mode"><button id="walk" aria-pressed="true">Walkthrough</button><button id="live" aria-pressed="false">Run agent</button></div></div>
+      <section id="pickers" class="box" hidden>
+        <div class="switch source-switch" aria-label="Trial source">
+          <button id="dataset-source" aria-pressed="true">Dataset trial</button>
+          <button id="import-source" aria-pressed="false">Import trial</button>
+        </div>
+        <div id="dataset-fields">
+          <div class="fields trial-fields"><label>Trial report<select id="paper"></select></label>
+          <label>Intervention<select id="drug"></select></label><label>Comparator<select id="arms"></select></label></div>
+          <div class="fields outcomes"><label>First outcome<select id="first"></select></label>
+          <label>Second outcome<select id="second"></select></label><button id="generate" class="primary">Check evidence</button></div>
+        </div>
+        <div id="import-fields" hidden>
+          <form id="import-form" class="fields importer">
+            <label>Europe PMC article ID<input id="pmcid" required maxlength="15" placeholder="e.g. PMC4682474"></label>
+            <button class="secondary" type="submit">Load open trial</button>
+          </form>
+          <p id="import-status" class="detailmeta" aria-live="polite"></p>
+          <div id="custom-fields" hidden>
+            <p id="import-title" class="detailmeta"></p>
+            <div class="fields trial-fields">
+              <label>Intervention<input id="custom-drug" maxlength="240"></label>
+              <label>Comparator<input id="custom-comparator" maxlength="240"></label></div>
+            <div class="fields outcomes">
+              <label>First outcome<input id="outcome-one" maxlength="240"></label>
+              <label>Second outcome<input id="outcome-two" maxlength="240"></label>
+              <button id="custom-generate" class="primary" type="button">Check evidence</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <p id="status" role="status" aria-live="polite" hidden></p>
+      <article id="brief" hidden>
+        <div class="publication"><div><p class="overline" id="article-meta"></p><h2 id="title"></h2>
+        <p id="comparison"></p></div><a id="original" target="_blank" rel="noreferrer">Original paper ↗</a></div>
+        <p id="draft-notice" class="draft-notice">Agent output · Check each result and its publication context before sharing.</p>
+        <div id="cards" class="cards"></div>
+        <div class="tools"><span id="mode-note"></span><button id="show-abstract">Inspect abstract →</button></div>
+        <div class="export-tools"><button id="print-brief">Print brief</button>
+          <button id="open-review">Review and save findings</button>
+          <button id="close-review" hidden>Close review</button></div>
+        <section id="review-panel" class="review-panel" hidden>
+          <div class="review-heading"><div><p class="overline">Pharmacist sign-off</p><h2>Review each finding</h2></div>
+          <button id="review-log-toggle">Review log</button></div>
+          <p class="detailmeta">Confirm or change the reported result. Enter the supporting text exactly as it appears in this trial. A saved review stays on this workstation.</p>
+          <label>Reviewer name<input id="reviewer-name" maxlength="80" autocomplete="name"></label>
+          <div id="review-decisions" class="review-grid"></div>
+          <button id="save-review" class="primary">Save pharmacist review</button>
+          <p id="review-status" role="status" aria-live="polite"></p>
+        </section>
+        <section id="review-log" class="review-log" hidden></section>
+      </article>
+    </div>
+    <section id="evaluation" hidden>
+      <div class="heading"><div><p class="overline">Article-level test split</p><h1>Evaluation</h1></div>
+      <div class="switch"><button id="performance" aria-pressed="true">Performance</button><button id="errors" aria-pressed="false">Error analysis</button></div></div>
+      <div id="report" class="box report"></div>
+    </section>
+  </main>
+  <footer>
+    This product uses publicly available data courtesy of the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product.
+  </footer>
+  <dialog id="detail"><div class="dialoghead"><p class="overline" id="detail-kind">Publication source</p>
+    <button id="close" aria-label="Close source">Close ×</button></div><div id="detail-body"></div></dialog>
+  <script src="/app.js" defer></script>
+</body></html>

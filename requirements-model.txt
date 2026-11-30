@@ -1,0 +1,6 @@
+numpy==2.2.6
+scikit-learn==1.7.2
+threadpoolctl==3.6.0
+tokenizers==0.21.4
+torch==2.7.1
+joblib==1.6.0

@@ -1,0 +1,96 @@
+{
+  "combined_split_articles": {
+    "train": 3562,
+    "validation": 443,
+    "test": 449
+  },
+  "source_prompts": 12865,
+  "source_annotation_rows": 24686,
+  "retained_prompts": {
+    "train": 9723,
+    "test": 1187,
+    "validation": 1187
+  },
+  "offset_validation": {
+    "exact_half_open": 20756,
+    "local_whitespace_alignment": 1462
+  },
+  "exclusions_by_level_reason": {
+    "annotation": {
+      "unverified_label": 365,
+      "offset_quote_mismatch": 895,
+      "missing_or_invalid_offsets": 937,
+      "unverified_reasoning": 72
+    },
+    "prompt": {
+      "no_verified_matching_span": 355,
+      "outside_combined_splits": 29,
+      "no_valid_independent_votes": 257,
+      "no_strict_annotator_majority": 21,
+      "upstream_incorrect": 82,
+      "upstream_questionable": 15,
+      "upstream_somewhat_malformed": 9
+    }
+  },
+  "paired_evaluation": {
+    "train": {
+      "pairs": 13557,
+      "paired_articles": 2062,
+      "drug_pairs": 4084,
+      "articles_with_drug_pairs": 512,
+      "unclassified_pairs": 9473
+    },
+    "validation": {
+      "pairs": 1523,
+      "paired_articles": 255,
+      "drug_pairs": 331,
+      "articles_with_drug_pairs": 63,
+      "unclassified_pairs": 1192
+    },
+    "test": {
+      "pairs": 1607,
+      "paired_articles": 252,
+      "drug_pairs": 295,
+      "articles_with_drug_pairs": 58,
+      "unclassified_pairs": 1312
+    }
+  },
+  "auxiliary": {
+    "train": {
+      "source": 4670,
+      "kept": 4668,
+      "excluded": {
+        "ei_held_out_pmid": 2
+      }
+    },
+    "test": {
+      "source": 190,
+      "kept": 190,
+      "excluded": {}
+    },
+    "ei_held_out_identity": {
+      "split_articles": 892,
+      "pmids": 879,
+      "ncbi_records_without_pmid": [
+        "PMC2651656",
+        "PMC2720223",
+        "PMC2743355",
+        "PMC3103003",
+        "PMC3263891",
+        "PMC3480162",
+        "PMC4069535",
+        "PMC4080244",
+        "PMC4099602",
+        "PMC4428637",
+        "PMC4589005",
+        "PMC5147234",
+        "PMC5630729"
+      ]
+    }
+  },
+  "revisions": {
+    "evidence_inference": "a661e8c14f973398380c8865cf2f27a535aaaf6d",
+    "ebm_nlp": "43a4a1ea3f0a21cfb8820c040b843dfaf66192d0",
+    "ebm_sha256": "b7357503911ba9f708d04e24c1ab3fe9e0a79833910e53e2472ed21214a44e3f"
+  }
+}

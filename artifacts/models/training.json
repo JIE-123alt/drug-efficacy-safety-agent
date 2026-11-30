@@ -1,0 +1,31 @@
+{
+  "architecture": "64-dimensional supervised convolutional encoder with outcome-conditioned pooling and two heads",
+  "initialization": "WordPiece embedding PCA from microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext@e1354b7a3a09615f6aba48dfad4b7a613eef7062",
+  "labels": [
+    "significantly decreased",
+    "no significant difference",
+    "significantly increased"
+  ],
+  "seed": 2026,
+  "batch_size": 48,
+  "epochs": 6,
+  "train_split_only": true,
+  "final_train_losses": [
+    1.5201822264709663,
+    1.1567471383804053,
+    1.0341211850918717,
+    0.9447229914928801,
+    0.8597564953355933,
+    0.7836266723110448
+  ],
+  "counts": {
+    "train_prompts": 9723,
+    "supervised_prompts": 9552,
+    "no_alignable_narrative_sentence": 171,
+    "baseline_human_spans": 15345
+  },
+  "train_questions_sha256": "9d95ddd510166df3296eee6209938adaa0540261cd7a12f4f0317f3bd1dada63",
+  "train_gold_sha256": "4013891610e77c0870d4e04ddeea22e287f381729b578844437c5931697f2daf",
+  "encoder_sha256": "5c02b5f5386420aa7fe3b1aca8b91ca1418aed6b73eb37d6e6f0fb83d80c7351",
+  "baseline_sha256": "ecea18f171941c279cf39b6ec3af9a9e7216e0c2bc00594bec9073bed9add80c"
+}

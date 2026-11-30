@@ -1,0 +1,1187 @@
+{"prompt_id":"13786","pmcid":"PMC1065065","label":"no significant difference","spans":[{"start":1212,"end":1460}]}
+{"prompt_id":"11201","pmcid":"PMC1382202","label":"significantly decreased","spans":[{"start":1184,"end":1360}]}
+{"prompt_id":"13381","pmcid":"PMC1434781","label":"significantly increased","spans":[{"start":7376,"end":7512}]}
+{"prompt_id":"13382","pmcid":"PMC1434781","label":"no significant difference","spans":[{"start":7253,"end":7375},{"start":7253,"end":7512}]}
+{"prompt_id":"13667","pmcid":"PMC1550956","label":"significantly increased","spans":[{"start":1844,"end":1931},{"start":1846,"end":1931}]}
+{"prompt_id":"13668","pmcid":"PMC1550956","label":"no significant difference","spans":[{"start":14999,"end":15239}]}
+{"prompt_id":"11424","pmcid":"PMC1569640","label":"no significant difference","spans":[{"start":13923,"end":14163}]}
+{"prompt_id":"11425","pmcid":"PMC1569640","label":"significantly decreased","spans":[{"start":1226,"end":1409},{"start":14419,"end":14640}]}
+{"prompt_id":"11427","pmcid":"PMC1569640","label":"significantly decreased","spans":[{"start":1226,"end":1410}]}
+{"prompt_id":"11636","pmcid":"PMC1664572","label":"significantly increased","spans":[{"start":18004,"end":18139}]}
+{"prompt_id":"11637","pmcid":"PMC1664572","label":"significantly decreased","spans":[{"start":736,"end":895}]}
+{"prompt_id":"11447","pmcid":"PMC1676011","label":"significantly increased","spans":[{"start":1519,"end":1636}]}
+{"prompt_id":"11448","pmcid":"PMC1676011","label":"significantly increased","spans":[{"start":22205,"end":22507}]}
+{"prompt_id":"10709","pmcid":"PMC1693558","label":"no significant difference","spans":[{"start":1717,"end":1787},{"start":1730,"end":1787}]}
+{"prompt_id":"10710","pmcid":"PMC1693558","label":"significantly decreased","spans":[{"start":12379,"end":12453}]}
+{"prompt_id":"10711","pmcid":"PMC1693558","label":"significantly increased","spans":[{"start":12301,"end":12378},{"start":22666,"end":22814}]}
+{"prompt_id":"10712","pmcid":"PMC1693558","label":"significantly increased","spans":[{"start":1595,"end":1716},{"start":1611,"end":1716}]}
+{"prompt_id":"10713","pmcid":"PMC1693558","label":"no significant difference","spans":[{"start":12041,"end":12232},{"start":12041,"end":12233}]}
+{"prompt_id":"11511","pmcid":"PMC1705528","label":"significantly decreased","spans":[{"start":7891,"end":8031}]}
+{"prompt_id":"11513","pmcid":"PMC1705528","label":"significantly decreased","spans":[{"start":7413,"end":7563}]}
+{"prompt_id":"11514","pmcid":"PMC1705528","label":"significantly increased","spans":[{"start":7413,"end":7613}]}
+{"prompt_id":"11516","pmcid":"PMC1705528","label":"no significant difference","spans":[{"start":7826,"end":7890}]}
+{"prompt_id":"4793","pmcid":"PMC1713239","label":"significantly decreased","spans":[{"start":13302,"end":13548}]}
+{"prompt_id":"4794","pmcid":"PMC1713239","label":"significantly increased","spans":[{"start":1796,"end":2077},{"start":1796,"end":2078}]}
+{"prompt_id":"11480","pmcid":"PMC1713262","label":"significantly decreased","spans":[{"start":24143,"end":24255}]}
+{"prompt_id":"11481","pmcid":"PMC1713262","label":"significantly decreased","spans":[{"start":24256,"end":24414}]}
+{"prompt_id":"11482","pmcid":"PMC1713262","label":"significantly increased","spans":[{"start":24415,"end":24600}]}
+{"prompt_id":"11483","pmcid":"PMC1713262","label":"no significant difference","spans":[{"start":25474,"end":25669}]}
+{"prompt_id":"11484","pmcid":"PMC1713262","label":"significantly increased","spans":[{"start":26401,"end":26572},{"start":26450,"end":26657}]}
+{"prompt_id":"11485","pmcid":"PMC1713262","label":"significantly increased","spans":[{"start":26401,"end":26657}]}
+{"prompt_id":"2333","pmcid":"PMC1716162","label":"no significant difference","spans":[{"start":16826,"end":17740}]}
+{"prompt_id":"2334","pmcid":"PMC1716162","label":"no significant difference","spans":[{"start":16237,"end":16485},{"start":16826,"end":17738}]}
+{"prompt_id":"11500","pmcid":"PMC1783667","label":"no significant difference","spans":[{"start":32261,"end":32398}]}
+{"prompt_id":"11501","pmcid":"PMC1783667","label":"no significant difference","spans":[{"start":31371,"end":31518}]}
+{"prompt_id":"11502","pmcid":"PMC1783667","label":"significantly increased","spans":[{"start":32434,"end":32486}]}
+{"prompt_id":"11504","pmcid":"PMC1783667","label":"significantly increased","spans":[{"start":32735,"end":32786}]}
+{"prompt_id":"11505","pmcid":"PMC1783667","label":"significantly increased","spans":[{"start":32876,"end":32927},{"start":34005,"end":34255}]}
+{"prompt_id":"11232","pmcid":"PMC1794254","label":"no significant difference","spans":[{"start":742,"end":912}]}
+{"prompt_id":"11233","pmcid":"PMC1794254","label":"no significant difference","spans":[{"start":990,"end":1043},{"start":9712,"end":9794}]}
+{"prompt_id":"11214","pmcid":"PMC1794625","label":"no significant difference","spans":[{"start":1067,"end":1190}]}
+{"prompt_id":"11215","pmcid":"PMC1794625","label":"no significant difference","spans":[{"start":1194,"end":1262}]}
+{"prompt_id":"11216","pmcid":"PMC1794625","label":"no significant difference","spans":[{"start":1263,"end":1395}]}
+{"prompt_id":"11415","pmcid":"PMC1810515","label":"significantly decreased","spans":[{"start":13573,"end":13740}]}
+{"prompt_id":"11650","pmcid":"PMC1851720","label":"no significant difference","spans":[{"start":23742,"end":23833}]}
+{"prompt_id":"11564","pmcid":"PMC1852556","label":"significantly decreased","spans":[{"start":18969,"end":19138}]}
+{"prompt_id":"11565","pmcid":"PMC1852556","label":"no significant difference","spans":[{"start":6478,"end":6618}]}
+{"prompt_id":"11566","pmcid":"PMC1852556","label":"no significant difference","spans":[{"start":1472,"end":1556},{"start":9215,"end":9316}]}
+{"prompt_id":"11567","pmcid":"PMC1852556","label":"no significant difference","spans":[{"start":1677,"end":1774}]}
+{"prompt_id":"11568","pmcid":"PMC1852556","label":"significantly decreased","spans":[{"start":1558,"end":1676}]}
+{"prompt_id":"286","pmcid":"PMC1871574","label":"significantly increased","spans":[{"start":17327,"end":17629}]}
+{"prompt_id":"298","pmcid":"PMC1871574","label":"no significant difference","spans":[{"start":19921,"end":20317}]}
+{"prompt_id":"292","pmcid":"PMC1871574","label":"no significant difference","spans":[{"start":14843,"end":14941}]}
+{"prompt_id":"295","pmcid":"PMC1871574","label":"significantly increased","spans":[{"start":17630,"end":17881}]}
+{"prompt_id":"289","pmcid":"PMC1871574","label":"no significant difference","spans":[{"start":14380,"end":14674}]}
+{"prompt_id":"287","pmcid":"PMC1871574","label":"no significant difference","spans":[{"start":12709,"end":12911}]}
+{"prompt_id":"290","pmcid":"PMC1871574","label":"no significant difference","spans":[{"start":14380,"end":14674}]}
+{"prompt_id":"293","pmcid":"PMC1871574","label":"no significant difference","spans":[{"start":14843,"end":14941}]}
+{"prompt_id":"296","pmcid":"PMC1871574","label":"no significant difference","spans":[{"start":17882,"end":18079}]}
+{"prompt_id":"299","pmcid":"PMC1871574","label":"significantly increased","spans":[{"start":20943,"end":21220}]}
+{"prompt_id":"300","pmcid":"PMC1871574","label":"no significant difference","spans":[{"start":21468,"end":21604}]}
+{"prompt_id":"294","pmcid":"PMC1871574","label":"no significant difference","spans":[{"start":16461,"end":16810}]}
+{"prompt_id":"297","pmcid":"PMC1871574","label":"no significant difference","spans":[{"start":17882,"end":18079}]}
+{"prompt_id":"291","pmcid":"PMC1871574","label":"no significant difference","spans":[{"start":14380,"end":14674}]}
+{"prompt_id":"288","pmcid":"PMC1871574","label":"no significant difference","spans":[{"start":12709,"end":12911}]}
+{"prompt_id":"11365","pmcid":"PMC1913056","label":"significantly increased","spans":[{"start":17260,"end":17450}]}
+{"prompt_id":"11367","pmcid":"PMC1913056","label":"no significant difference","spans":[{"start":2193,"end":2631}]}
+{"prompt_id":"11368","pmcid":"PMC1913056","label":"no significant difference","spans":[{"start":19269,"end":19407}]}
+{"prompt_id":"11466","pmcid":"PMC1914252","label":"significantly decreased","spans":[{"start":1459,"end":1563}]}
+{"prompt_id":"11262","pmcid":"PMC1931598","label":"significantly decreased","spans":[{"start":9040,"end":9174},{"start":9050,"end":9174}]}
+{"prompt_id":"11263","pmcid":"PMC1931598","label":"no significant difference","spans":[{"start":8866,"end":8963}]}
+{"prompt_id":"11404","pmcid":"PMC1968524","label":"significantly decreased","spans":[{"start":1410,"end":1502}]}
+{"prompt_id":"11405","pmcid":"PMC1968524","label":"significantly increased","spans":[{"start":1410,"end":1502}]}
+{"prompt_id":"11659","pmcid":"PMC1994017","label":"significantly decreased","spans":[{"start":693,"end":835}]}
+{"prompt_id":"11661","pmcid":"PMC1994017","label":"no significant difference","spans":[{"start":1104,"end":1220},{"start":1104,"end":1221}]}
+{"prompt_id":"11662","pmcid":"PMC1994017","label":"significantly decreased","spans":[{"start":9350,"end":9545}]}
+{"prompt_id":"4228","pmcid":"PMC2361515","label":"no significant difference","spans":[{"start":16526,"end":16599},{"start":16526,"end":16616}]}
+{"prompt_id":"4229","pmcid":"PMC2361515","label":"no significant difference","spans":[{"start":737,"end":814},{"start":16849,"end":16922}]}
+{"prompt_id":"4230","pmcid":"PMC2361515","label":"significantly decreased","spans":[{"start":1245,"end":1352},{"start":17877,"end":18022}]}
+{"prompt_id":"4231","pmcid":"PMC2361515","label":"no significant difference","spans":[{"start":18339,"end":18522},{"start":18339,"end":18523}]}
+{"prompt_id":"4227","pmcid":"PMC2361515","label":"no significant difference","spans":[{"start":16151,"end":16384},{"start":16182,"end":16385}]}
+{"prompt_id":"1420","pmcid":"PMC2361654","label":"significantly increased","spans":[{"start":15356,"end":15491},{"start":15356,"end":15695}]}
+{"prompt_id":"1421","pmcid":"PMC2361654","label":"significantly decreased","spans":[{"start":1065,"end":1285}]}
+{"prompt_id":"529","pmcid":"PMC2361948","label":"significantly decreased","spans":[{"start":12623,"end":12970}]}
+{"prompt_id":"528","pmcid":"PMC2361948","label":"significantly decreased","spans":[{"start":1225,"end":1325},{"start":12444,"end":12622}]}
+{"prompt_id":"530","pmcid":"PMC2361948","label":"no significant difference","spans":[{"start":1115,"end":1224},{"start":10516,"end":11202}]}
+{"prompt_id":"769","pmcid":"PMC2361948","label":"significantly decreased","spans":[{"start":12444,"end":12622}]}
+{"prompt_id":"770","pmcid":"PMC2361948","label":"significantly decreased","spans":[{"start":12623,"end":12970}]}
+{"prompt_id":"771","pmcid":"PMC2361948","label":"no significant difference","spans":[{"start":1115,"end":1224},{"start":10516,"end":11202}]}
+{"prompt_id":"13451","pmcid":"PMC2365957","label":"no significant difference","spans":[{"start":13493,"end":13618}]}
+{"prompt_id":"13452","pmcid":"PMC2365957","label":"no significant difference","spans":[{"start":14464,"end":14677},{"start":14464,"end":14689}]}
+{"prompt_id":"13453","pmcid":"PMC2365957","label":"no significant difference","spans":[{"start":1173,"end":1247}]}
+{"prompt_id":"9857","pmcid":"PMC2442830","label":"no significant difference","spans":[{"start":32124,"end":32192}]}
+{"prompt_id":"13092","pmcid":"PMC2526991","label":"significantly decreased","spans":[{"start":1506,"end":1633}]}
+{"prompt_id":"13093","pmcid":"PMC2526991","label":"no significant difference","spans":[{"start":22759,"end":23211}]}
+{"prompt_id":"13094","pmcid":"PMC2526991","label":"significantly increased","spans":[{"start":1932,"end":2024}]}
+{"prompt_id":"12566","pmcid":"PMC2529259","label":"no significant difference","spans":[{"start":17723,"end":17802}]}
+{"prompt_id":"12567","pmcid":"PMC2529259","label":"no significant difference","spans":[{"start":16675,"end":16890}]}
+{"prompt_id":"12440","pmcid":"PMC2596788","label":"significantly increased","spans":[{"start":13330,"end":13419}]}
+{"prompt_id":"447","pmcid":"PMC2607225","label":"significantly increased","spans":[{"start":17650,"end":17850},{"start":17650,"end":17898}]}
+{"prompt_id":"656","pmcid":"PMC2607225","label":"significantly decreased","spans":[{"start":17377,"end":17515}]}
+{"prompt_id":"10155","pmcid":"PMC2635353","label":"significantly increased","spans":[{"start":1310,"end":1429}]}
+{"prompt_id":"10152","pmcid":"PMC2635353","label":"significantly decreased","spans":[{"start":17254,"end":17465}]}
+{"prompt_id":"10151","pmcid":"PMC2635353","label":"significantly increased","spans":[{"start":972,"end":1168},{"start":17254,"end":17454}]}
+{"prompt_id":"10153","pmcid":"PMC2635353","label":"no significant difference","spans":[{"start":1167,"end":1254},{"start":16936,"end":17217}]}
+{"prompt_id":"10154","pmcid":"PMC2635353","label":"no significant difference","spans":[{"start":1169,"end":1308},{"start":1169,"end":1309}]}
+{"prompt_id":"10156","pmcid":"PMC2635353","label":"significantly increased","spans":[{"start":1310,"end":1429},{"start":14720,"end":14898}]}
+{"prompt_id":"8350","pmcid":"PMC2639329","label":"significantly decreased","spans":[{"start":1110,"end":1211}]}
+{"prompt_id":"8351","pmcid":"PMC2639329","label":"no significant difference","spans":[{"start":13301,"end":13579}]}
+{"prompt_id":"8352","pmcid":"PMC2639329","label":"no significant difference","spans":[{"start":859,"end":1027},{"start":859,"end":1092}]}
+{"prompt_id":"8353","pmcid":"PMC2639329","label":"significantly increased","spans":[{"start":14668,"end":14809},{"start":14668,"end":14902}]}
+{"prompt_id":"12632","pmcid":"PMC2667135","label":"significantly increased","spans":[{"start":15067,"end":15236}]}
+{"prompt_id":"12633","pmcid":"PMC2667135","label":"significantly increased","spans":[{"start":15067,"end":15351}]}
+{"prompt_id":"12634","pmcid":"PMC2667135","label":"significantly decreased","spans":[{"start":15447,"end":15605}]}
+{"prompt_id":"12635","pmcid":"PMC2667135","label":"significantly increased","spans":[{"start":16663,"end":16839}]}
+{"prompt_id":"12636","pmcid":"PMC2667135","label":"significantly decreased","spans":[{"start":1509,"end":1702},{"start":16989,"end":17118}]}
+{"prompt_id":"8073","pmcid":"PMC2694359","label":"significantly increased","spans":[{"start":16125,"end":16419},{"start":16156,"end":16419},{"start":17115,"end":17514}]}
+{"prompt_id":"8071","pmcid":"PMC2694359","label":"no significant difference","spans":[{"start":14287,"end":14405}]}
+{"prompt_id":"8072","pmcid":"PMC2694359","label":"significantly increased","spans":[{"start":16156,"end":16419}]}
+{"prompt_id":"8074","pmcid":"PMC2694359","label":"significantly increased","spans":[{"start":16156,"end":16419}]}
+{"prompt_id":"13773","pmcid":"PMC2699714","label":"significantly decreased","spans":[{"start":928,"end":1054}]}
+{"prompt_id":"13774","pmcid":"PMC2699714","label":"significantly increased","spans":[{"start":1185,"end":1360}]}
+{"prompt_id":"13775","pmcid":"PMC2699714","label":"significantly decreased","spans":[{"start":1361,"end":1498}]}
+{"prompt_id":"11983","pmcid":"PMC2699720","label":"no significant difference","spans":[{"start":15927,"end":16059}]}
+{"prompt_id":"11984","pmcid":"PMC2699720","label":"significantly increased","spans":[{"start":1014,"end":1095},{"start":16060,"end":16199}]}
+{"prompt_id":"11985","pmcid":"PMC2699720","label":"no significant difference","spans":[{"start":15757,"end":15901},{"start":15757,"end":15912}]}
+{"prompt_id":"11986","pmcid":"PMC2699720","label":"no significant difference","spans":[{"start":22965,"end":23189}]}
+{"prompt_id":"11987","pmcid":"PMC2699720","label":"significantly increased","spans":[{"start":12986,"end":13108}]}
+{"prompt_id":"11988","pmcid":"PMC2699720","label":"no significant difference","spans":[{"start":830,"end":904},{"start":12925,"end":12985}]}
+{"prompt_id":"1638","pmcid":"PMC270000","label":"no significant difference","spans":[{"start":1471,"end":1704}]}
+{"prompt_id":"1640","pmcid":"PMC270000","label":"no significant difference","spans":[{"start":1705,"end":1771},{"start":17799,"end":18141}]}
+{"prompt_id":"1641","pmcid":"PMC270000","label":"significantly decreased","spans":[{"start":1705,"end":1900},{"start":19464,"end":19670}]}
+{"prompt_id":"1639","pmcid":"PMC270000","label":"no significant difference","spans":[{"start":16585,"end":16741}]}
+{"prompt_id":"4184","pmcid":"PMC2723123","label":"significantly decreased","spans":[{"start":1373,"end":1610},{"start":1633,"end":1849},{"start":10501,"end":10664}]}
+{"prompt_id":"4185","pmcid":"PMC2723123","label":"no significant difference","spans":[{"start":10665,"end":10771}]}
+{"prompt_id":"4187","pmcid":"PMC2723123","label":"significantly decreased","spans":[{"start":1373,"end":1610},{"start":1633,"end":1849},{"start":10801,"end":10941}]}
+{"prompt_id":"4183","pmcid":"PMC2723123","label":"significantly decreased","spans":[{"start":10131,"end":10293},{"start":10501,"end":10664}]}
+{"prompt_id":"4186","pmcid":"PMC2723123","label":"significantly decreased","spans":[{"start":10801,"end":10918},{"start":10801,"end":10941}]}
+{"prompt_id":"8943","pmcid":"PMC2755037","label":"no significant difference","spans":[{"start":16043,"end":16248},{"start":16043,"end":16249}]}
+{"prompt_id":"8944","pmcid":"PMC2755037","label":"no significant difference","spans":[{"start":13164,"end":13322},{"start":13164,"end":13323}]}
+{"prompt_id":"8945","pmcid":"PMC2755037","label":"no significant difference","spans":[{"start":13164,"end":13322},{"start":13164,"end":13325}]}
+{"prompt_id":"8946","pmcid":"PMC2755037","label":"significantly increased","spans":[{"start":13324,"end":13592},{"start":13335,"end":13479}]}
+{"prompt_id":"8947","pmcid":"PMC2755037","label":"significantly decreased","spans":[{"start":13485,"end":13591}]}
+{"prompt_id":"3208","pmcid":"PMC2784386","label":"significantly increased","spans":[{"start":705,"end":874},{"start":18888,"end":19058}]}
+{"prompt_id":"3209","pmcid":"PMC2784386","label":"no significant difference","spans":[{"start":875,"end":1045},{"start":884,"end":1044}]}
+{"prompt_id":"3210","pmcid":"PMC2784386","label":"significantly increased","spans":[{"start":1809,"end":2124}]}
+{"prompt_id":"13878","pmcid":"PMC2797957","label":"no significant difference","spans":[{"start":4573,"end":4710},{"start":4573,"end":4711}]}
+{"prompt_id":"13879","pmcid":"PMC2797957","label":"no significant difference","spans":[{"start":4712,"end":4992},{"start":4723,"end":4902}]}
+{"prompt_id":"13880","pmcid":"PMC2797957","label":"no significant difference","spans":[{"start":7323,"end":7595},{"start":7360,"end":7594}]}
+{"prompt_id":"7506","pmcid":"PMC2837810","label":"significantly increased","spans":[{"start":1091,"end":1352}]}
+{"prompt_id":"7508","pmcid":"PMC2837810","label":"no significant difference","spans":[{"start":1353,"end":1547},{"start":18619,"end":18753}]}
+{"prompt_id":"7507","pmcid":"PMC2837810","label":"significantly increased","spans":[{"start":1091,"end":1351},{"start":1091,"end":1352}]}
+{"prompt_id":"98","pmcid":"PMC2858204","label":"significantly increased","spans":[{"start":18239,"end":18338},{"start":18239,"end":18339}]}
+{"prompt_id":"97","pmcid":"PMC2858204","label":"no significant difference","spans":[{"start":15614,"end":15773},{"start":15614,"end":15781}]}
+{"prompt_id":"96","pmcid":"PMC2858204","label":"significantly increased","spans":[{"start":1028,"end":1230},{"start":1064,"end":1218},{"start":1064,"end":1229},{"start":13036,"end":13240},{"start":13242,"end":13397}]}
+{"prompt_id":"695","pmcid":"PMC2858204","label":"significantly increased","spans":[{"start":1028,"end":1230},{"start":13036,"end":13240}]}
+{"prompt_id":"696","pmcid":"PMC2858204","label":"significantly increased","spans":[{"start":13241,"end":13397},{"start":13241,"end":13407}]}
+{"prompt_id":"694","pmcid":"PMC2858204","label":"significantly increased","spans":[{"start":1029,"end":1230},{"start":1064,"end":1230}]}
+{"prompt_id":"5216","pmcid":"PMC2882922","label":"no significant difference","spans":[{"start":8494,"end":8635}]}
+{"prompt_id":"5214","pmcid":"PMC2882922","label":"significantly increased","spans":[{"start":7288,"end":7494}]}
+{"prompt_id":"5215","pmcid":"PMC2882922","label":"no significant difference","spans":[{"start":7288,"end":7404},{"start":7288,"end":7494}]}
+{"prompt_id":"5217","pmcid":"PMC2882922","label":"no significant difference","spans":[{"start":1955,"end":2014},{"start":9541,"end":9704}]}
+{"prompt_id":"11533","pmcid":"PMC29022","label":"significantly decreased","spans":[{"start":1336,"end":1494}]}
+{"prompt_id":"6446","pmcid":"PMC2909923","label":"no significant difference","spans":[{"start":1073,"end":1226}]}
+{"prompt_id":"6449","pmcid":"PMC2909923","label":"significantly increased","spans":[{"start":23420,"end":23830},{"start":23608,"end":23722}]}
+{"prompt_id":"6444","pmcid":"PMC2909923","label":"no significant difference","spans":[{"start":1073,"end":1226}]}
+{"prompt_id":"6445","pmcid":"PMC2909923","label":"no significant difference","spans":[{"start":1073,"end":1226}]}
+{"prompt_id":"6447","pmcid":"PMC2909923","label":"no significant difference","spans":[{"start":1073,"end":1226}]}
+{"prompt_id":"6448","pmcid":"PMC2909923","label":"significantly increased","spans":[{"start":917,"end":1071},{"start":21821,"end":21914}]}
+{"prompt_id":"500","pmcid":"PMC2956883","label":"no significant difference","spans":[{"start":18822,"end":19055}]}
+{"prompt_id":"502","pmcid":"PMC2956883","label":"no significant difference","spans":[{"start":21138,"end":21213}]}
+{"prompt_id":"501","pmcid":"PMC2956883","label":"no significant difference","spans":[{"start":18822,"end":19055}]}
+{"prompt_id":"499","pmcid":"PMC2956883","label":"no significant difference","spans":[{"start":18555,"end":18809},{"start":18555,"end":18820}]}
+{"prompt_id":"5576","pmcid":"PMC3003523","label":"significantly increased","spans":[{"start":14894,"end":15080}]}
+{"prompt_id":"5577","pmcid":"PMC3003523","label":"significantly increased","spans":[{"start":14894,"end":15080},{"start":15083,"end":15268},{"start":21053,"end":21176}]}
+{"prompt_id":"5580","pmcid":"PMC3003523","label":"significantly decreased","spans":[{"start":24518,"end":24836}]}
+{"prompt_id":"5575","pmcid":"PMC3003523","label":"significantly increased","spans":[{"start":14585,"end":14763}]}
+{"prompt_id":"5578","pmcid":"PMC3003523","label":"significantly increased","spans":[{"start":15278,"end":15412}]}
+{"prompt_id":"5579","pmcid":"PMC3003523","label":"significantly increased","spans":[{"start":21448,"end":21629},{"start":21642,"end":21813}]}
+{"prompt_id":"7396","pmcid":"PMC3021887","label":"significantly decreased","spans":[{"start":687,"end":813}]}
+{"prompt_id":"7397","pmcid":"PMC3021887","label":"significantly increased","spans":[{"start":944,"end":1048},{"start":1049,"end":1101},{"start":14365,"end":14444}]}
+{"prompt_id":"7398","pmcid":"PMC3021887","label":"significantly decreased","spans":[{"start":14445,"end":14527}]}
+{"prompt_id":"7399","pmcid":"PMC3021887","label":"significantly decreased","spans":[{"start":944,"end":1048},{"start":1049,"end":1102},{"start":14529,"end":14730}]}
+{"prompt_id":"7400","pmcid":"PMC3021887","label":"significantly increased","spans":[{"start":15000,"end":15159},{"start":15000,"end":15170}]}
+{"prompt_id":"3727","pmcid":"PMC3034877","label":"significantly increased","spans":[{"start":1518,"end":1723},{"start":1518,"end":1724}]}
+{"prompt_id":"3728","pmcid":"PMC3034877","label":"significantly decreased","spans":[{"start":1725,"end":1869},{"start":1725,"end":1870}]}
+{"prompt_id":"3729","pmcid":"PMC3034877","label":"no significant difference","spans":[{"start":17145,"end":17273}]}
+{"prompt_id":"1242","pmcid":"PMC3051215","label":"no significant difference","spans":[{"start":9900,"end":10106},{"start":10999,"end":11410}]}
+{"prompt_id":"1241","pmcid":"PMC3051215","label":"no significant difference","spans":[{"start":912,"end":1221}]}
+{"prompt_id":"6394","pmcid":"PMC3137438","label":"no significant difference","spans":[{"start":1107,"end":1238}]}
+{"prompt_id":"6395","pmcid":"PMC3137438","label":"no significant difference","spans":[{"start":8067,"end":8292},{"start":8067,"end":8411}]}
+{"prompt_id":"1019","pmcid":"PMC3159986","label":"significantly increased","spans":[{"start":1098,"end":1179},{"start":1098,"end":1180}]}
+{"prompt_id":"1020","pmcid":"PMC3159986","label":"no significant difference","spans":[{"start":13287,"end":13788},{"start":13481,"end":13787}]}
+{"prompt_id":"1018","pmcid":"PMC3159986","label":"significantly increased","spans":[{"start":1029,"end":1097}]}
+{"prompt_id":"6313","pmcid":"PMC3162205","label":"significantly increased","spans":[{"start":1710,"end":1957},{"start":1889,"end":1957}]}
+{"prompt_id":"6314","pmcid":"PMC3162205","label":"no significant difference","spans":[{"start":1344,"end":1566},{"start":1344,"end":1567}]}
+{"prompt_id":"6315","pmcid":"PMC3162205","label":"significantly increased","spans":[{"start":9256,"end":9519}]}
+{"prompt_id":"6312","pmcid":"PMC3162205","label":"no significant difference","spans":[{"start":1568,"end":1709}]}
+{"prompt_id":"6316","pmcid":"PMC3162205","label":"no significant difference","spans":[{"start":10610,"end":10791}]}
+{"prompt_id":"2826","pmcid":"PMC3166670","label":"no significant difference","spans":[{"start":7444,"end":7616}]}
+{"prompt_id":"2827","pmcid":"PMC3166670","label":"no significant difference","spans":[{"start":7888,"end":8037},{"start":7888,"end":8055}]}
+{"prompt_id":"1254","pmcid":"PMC3172326","label":"significantly decreased","spans":[{"start":1280,"end":1437},{"start":6170,"end":6328}]}
+{"prompt_id":"1252","pmcid":"PMC3172326","label":"significantly decreased","spans":[{"start":1022,"end":1138},{"start":5772,"end":5932}]}
+{"prompt_id":"1253","pmcid":"PMC3172326","label":"significantly increased","spans":[{"start":1139,"end":1281},{"start":5933,"end":6083}]}
+{"prompt_id":"1353","pmcid":"PMC3179725","label":"no significant difference","spans":[{"start":1231,"end":1307}]}
+{"prompt_id":"1356","pmcid":"PMC3179725","label":"no significant difference","spans":[{"start":1535,"end":1601}]}
+{"prompt_id":"1355","pmcid":"PMC3179725","label":"significantly increased","spans":[{"start":1369,"end":1534}]}
+{"prompt_id":"1354","pmcid":"PMC3179725","label":"no significant difference","spans":[{"start":1308,"end":1368},{"start":15352,"end":15526}]}
+{"prompt_id":"8413","pmcid":"PMC3191350","label":"significantly decreased","spans":[{"start":34544,"end":34819}]}
+{"prompt_id":"8412","pmcid":"PMC3191350","label":"significantly increased","spans":[{"start":34193,"end":34543},{"start":41718,"end":41903}]}
+{"prompt_id":"7535","pmcid":"PMC3199893","label":"significantly increased","spans":[{"start":925,"end":1050},{"start":14431,"end":14600}]}
+{"prompt_id":"7536","pmcid":"PMC3199893","label":"significantly increased","spans":[{"start":1051,"end":1161},{"start":13617,"end":13763}]}
+{"prompt_id":"7537","pmcid":"PMC3199893","label":"significantly increased","spans":[{"start":15262,"end":15438},{"start":15449,"end":15804}]}
+{"prompt_id":"11172","pmcid":"PMC32174","label":"significantly decreased","spans":[{"start":1513,"end":1685}]}
+{"prompt_id":"11173","pmcid":"PMC32174","label":"significantly increased","spans":[{"start":13738,"end":13865}]}
+{"prompt_id":"11174","pmcid":"PMC32174","label":"no significant difference","spans":[{"start":14002,"end":14109}]}
+{"prompt_id":"11176","pmcid":"PMC32174","label":"significantly increased","spans":[{"start":14393,"end":14630}]}
+{"prompt_id":"11177","pmcid":"PMC32174","label":"no significant difference","spans":[{"start":14393,"end":14630},{"start":14527,"end":14630}]}
+{"prompt_id":"11178","pmcid":"PMC32174","label":"no significant difference","spans":[{"start":1687,"end":1787},{"start":1687,"end":1909}]}
+{"prompt_id":"11179","pmcid":"PMC32174","label":"no significant difference","spans":[{"start":1687,"end":1823},{"start":1687,"end":1824}]}
+{"prompt_id":"2657","pmcid":"PMC3219777","label":"significantly decreased","spans":[{"start":1298,"end":1497}]}
+{"prompt_id":"2658","pmcid":"PMC3219777","label":"significantly decreased","spans":[{"start":1298,"end":1497},{"start":1498,"end":1750}]}
+{"prompt_id":"2660","pmcid":"PMC3219777","label":"no significant difference","spans":[{"start":9179,"end":9278},{"start":9179,"end":9279}]}
+{"prompt_id":"2659","pmcid":"PMC3219777","label":"no significant difference","spans":[{"start":8903,"end":9166},{"start":9033,"end":9166}]}
+{"prompt_id":"926","pmcid":"PMC3220090","label":"significantly increased","spans":[{"start":1337,"end":1508},{"start":1509,"end":1622},{"start":11167,"end":11391}]}
+{"prompt_id":"5435","pmcid":"PMC3222191","label":"no significant difference","spans":[{"start":1495,"end":1662}]}
+{"prompt_id":"5436","pmcid":"PMC3222191","label":"significantly increased","spans":[{"start":1260,"end":1402}]}
+{"prompt_id":"5437","pmcid":"PMC3222191","label":"significantly increased","spans":[{"start":1260,"end":1402}]}
+{"prompt_id":"5438","pmcid":"PMC3222191","label":"no significant difference","spans":[{"start":1495,"end":1661}]}
+{"prompt_id":"5439","pmcid":"PMC3222191","label":"no significant difference","spans":[{"start":37134,"end":37286},{"start":39605,"end":39933}]}
+{"prompt_id":"5440","pmcid":"PMC3222191","label":"no significant difference","spans":[{"start":45090,"end":45335},{"start":45090,"end":45336}]}
+{"prompt_id":"7308","pmcid":"PMC3253463","label":"significantly increased","spans":[{"start":733,"end":891},{"start":14433,"end":14633}]}
+{"prompt_id":"7310","pmcid":"PMC3253463","label":"significantly increased","spans":[{"start":15328,"end":15582}]}
+{"prompt_id":"7307","pmcid":"PMC3253463","label":"significantly increased","spans":[{"start":733,"end":852},{"start":14433,"end":14632}]}
+{"prompt_id":"7309","pmcid":"PMC3253463","label":"significantly decreased","spans":[{"start":747,"end":815}]}
+{"prompt_id":"7306","pmcid":"PMC3253463","label":"significantly increased","spans":[{"start":733,"end":891},{"start":14263,"end":14432}]}
+{"prompt_id":"7311","pmcid":"PMC3253463","label":"significantly increased","spans":[{"start":733,"end":891},{"start":15328,"end":15582}]}
+{"prompt_id":"12169","pmcid":"PMC3257955","label":"no significant difference","spans":[{"start":8997,"end":9301}]}
+{"prompt_id":"12170","pmcid":"PMC3257955","label":"no significant difference","spans":[{"start":9302,"end":9581}]}
+{"prompt_id":"11958","pmcid":"PMC3264513","label":"no significant difference","spans":[{"start":20730,"end":20988}]}
+{"prompt_id":"11959","pmcid":"PMC3264513","label":"no significant difference","spans":[{"start":27202,"end":27372},{"start":27202,"end":27575}]}
+{"prompt_id":"11960","pmcid":"PMC3264513","label":"no significant difference","spans":[{"start":29983,"end":30098}]}
+{"prompt_id":"11961","pmcid":"PMC3264513","label":"no significant difference","spans":[{"start":30123,"end":30282},{"start":30123,"end":30287}]}
+{"prompt_id":"10703","pmcid":"PMC3266479","label":"significantly increased","spans":[{"start":14424,"end":14566},{"start":14424,"end":14755}]}
+{"prompt_id":"10704","pmcid":"PMC3266479","label":"significantly decreased","spans":[{"start":14023,"end":14188},{"start":14023,"end":14200}]}
+{"prompt_id":"10705","pmcid":"PMC3266479","label":"no significant difference","spans":[{"start":14867,"end":15025},{"start":14867,"end":15035}]}
+{"prompt_id":"10706","pmcid":"PMC3266479","label":"no significant difference","spans":[{"start":14867,"end":15025},{"start":14867,"end":15036}]}
+{"prompt_id":"10980","pmcid":"PMC3266642","label":"significantly increased","spans":[{"start":1754,"end":1953},{"start":1754,"end":1954}]}
+{"prompt_id":"10982","pmcid":"PMC3266642","label":"significantly increased","spans":[{"start":1754,"end":1953},{"start":1754,"end":1954}]}
+{"prompt_id":"10984","pmcid":"PMC3266642","label":"no significant difference","spans":[{"start":28436,"end":28603},{"start":28436,"end":28604}]}
+{"prompt_id":"10981","pmcid":"PMC3266642","label":"significantly decreased","spans":[{"start":1754,"end":1954}]}
+{"prompt_id":"10983","pmcid":"PMC3266642","label":"significantly decreased","spans":[{"start":1754,"end":1954}]}
+{"prompt_id":"10985","pmcid":"PMC3266642","label":"no significant difference","spans":[{"start":28436,"end":28604},{"start":28436,"end":28605}]}
+{"prompt_id":"3623","pmcid":"PMC3290117","label":"no significant difference","spans":[{"start":1087,"end":1169}]}
+{"prompt_id":"3624","pmcid":"PMC3290117","label":"no significant difference","spans":[{"start":1170,"end":1230}]}
+{"prompt_id":"3625","pmcid":"PMC3290117","label":"no significant difference","spans":[{"start":840,"end":941},{"start":1231,"end":1327}]}
+{"prompt_id":"3622","pmcid":"PMC3290117","label":"significantly decreased","spans":[{"start":942,"end":1086},{"start":12457,"end":12653}]}
+{"prompt_id":"1964","pmcid":"PMC3293139","label":"no significant difference","spans":[{"start":21535,"end":21717}]}
+{"prompt_id":"1963","pmcid":"PMC3293139","label":"significantly increased","spans":[{"start":21180,"end":21534},{"start":27269,"end":27527}]}
+{"prompt_id":"1962","pmcid":"PMC3293139","label":"no significant difference","spans":[{"start":19304,"end":19511}]}
+{"prompt_id":"8430","pmcid":"PMC3295238","label":"significantly decreased","spans":[{"start":959,"end":1041},{"start":959,"end":1143}]}
+{"prompt_id":"8434","pmcid":"PMC3295238","label":"significantly decreased","spans":[{"start":1144,"end":1268},{"start":1178,"end":1268}]}
+{"prompt_id":"8432","pmcid":"PMC3295238","label":"no significant difference","spans":[{"start":959,"end":1143}]}
+{"prompt_id":"8435","pmcid":"PMC3295238","label":"no significant difference","spans":[{"start":1269,"end":1372},{"start":17838,"end":17962}]}
+{"prompt_id":"8433","pmcid":"PMC3295238","label":"significantly increased","spans":[{"start":959,"end":1143}]}
+{"prompt_id":"6295","pmcid":"PMC3309323","label":"significantly increased","spans":[{"start":1150,"end":1355},{"start":1365,"end":1630}]}
+{"prompt_id":"6296","pmcid":"PMC3309323","label":"significantly increased","spans":[{"start":1149,"end":1355},{"start":10939,"end":11168}]}
+{"prompt_id":"10663","pmcid":"PMC3311713","label":"no significant difference","spans":[{"start":17185,"end":17431},{"start":17185,"end":17432}]}
+{"prompt_id":"10661","pmcid":"PMC3311713","label":"no significant difference","spans":[{"start":1258,"end":1396},{"start":16380,"end":16953}]}
+{"prompt_id":"10659","pmcid":"PMC3311713","label":"no significant difference","spans":[{"start":17697,"end":17773}]}
+{"prompt_id":"10660","pmcid":"PMC3311713","label":"no significant difference","spans":[{"start":1258,"end":1396}]}
+{"prompt_id":"10662","pmcid":"PMC3311713","label":"no significant difference","spans":[{"start":1407,"end":1580},{"start":17185,"end":17431}]}
+{"prompt_id":"4171","pmcid":"PMC3314673","label":"no significant difference","spans":[{"start":18632,"end":18661}]}
+{"prompt_id":"4172","pmcid":"PMC3314673","label":"significantly decreased","spans":[{"start":1503,"end":1597},{"start":18187,"end":18291}]}
+{"prompt_id":"8776","pmcid":"PMC3316967","label":"significantly increased","spans":[{"start":1091,"end":1345}]}
+{"prompt_id":"8778","pmcid":"PMC3316967","label":"significantly increased","spans":[{"start":1091,"end":1345}]}
+{"prompt_id":"8777","pmcid":"PMC3316967","label":"significantly increased","spans":[{"start":1091,"end":1345},{"start":5673,"end":5830},{"start":6365,"end":6511}]}
+{"prompt_id":"8779","pmcid":"PMC3316967","label":"significantly increased","spans":[{"start":1091,"end":1345},{"start":1157,"end":1345},{"start":6512,"end":6668}]}
+{"prompt_id":"8780","pmcid":"PMC3316967","label":"significantly increased","spans":[{"start":1091,"end":1345},{"start":1157,"end":1345},{"start":6512,"end":6668}]}
+{"prompt_id":"5983","pmcid":"PMC3321723","label":"significantly increased","spans":[{"start":15548,"end":15728},{"start":16014,"end":16217}]}
+{"prompt_id":"5984","pmcid":"PMC3321723","label":"no significant difference","spans":[{"start":15727,"end":15882},{"start":15729,"end":15882}]}
+{"prompt_id":"5985","pmcid":"PMC3321723","label":"significantly increased","spans":[{"start":15883,"end":16007},{"start":15883,"end":16009}]}
+{"prompt_id":"5986","pmcid":"PMC3321723","label":"significantly increased","spans":[{"start":17127,"end":17325},{"start":17914,"end":18258}]}
+{"prompt_id":"5988","pmcid":"PMC3321723","label":"no significant difference","spans":[{"start":17578,"end":17691}]}
+{"prompt_id":"5990","pmcid":"PMC3321723","label":"no significant difference","spans":[{"start":18336,"end":18607},{"start":18336,"end":18619}]}
+{"prompt_id":"5991","pmcid":"PMC3321723","label":"no significant difference","spans":[{"start":19381,"end":19595},{"start":19381,"end":19607},{"start":20316,"end":20444}]}
+{"prompt_id":"2228","pmcid":"PMC3329148","label":"significantly increased","spans":[{"start":2034,"end":2183},{"start":15067,"end":15227}]}
+{"prompt_id":"2229","pmcid":"PMC3329148","label":"significantly increased","spans":[{"start":2034,"end":2183},{"start":15067,"end":15227}]}
+{"prompt_id":"2230","pmcid":"PMC3329148","label":"no significant difference","spans":[{"start":2472,"end":2576}]}
+{"prompt_id":"9717","pmcid":"PMC3329820","label":"no significant difference","spans":[{"start":20560,"end":20810},{"start":20560,"end":20821}]}
+{"prompt_id":"9718","pmcid":"PMC3329820","label":"no significant difference","spans":[{"start":21008,"end":21194}]}
+{"prompt_id":"9712","pmcid":"PMC3329820","label":"significantly decreased","spans":[{"start":17207,"end":17413},{"start":17207,"end":17425}]}
+{"prompt_id":"9713","pmcid":"PMC3329820","label":"significantly decreased","spans":[{"start":17207,"end":17413},{"start":17207,"end":17423}]}
+{"prompt_id":"9714","pmcid":"PMC3329820","label":"significantly decreased","spans":[{"start":17207,"end":17413},{"start":17207,"end":17423}]}
+{"prompt_id":"9715","pmcid":"PMC3329820","label":"significantly decreased","spans":[{"start":17207,"end":17413},{"start":17207,"end":17667}]}
+{"prompt_id":"9716","pmcid":"PMC3329820","label":"no significant difference","spans":[{"start":18488,"end":18894},{"start":18765,"end":18894}]}
+{"prompt_id":"7727","pmcid":"PMC3332247","label":"no significant difference","spans":[{"start":780,"end":1012},{"start":1115,"end":1375},{"start":1486,"end":1623}]}
+{"prompt_id":"7728","pmcid":"PMC3332247","label":"significantly decreased","spans":[{"start":15255,"end":15372}]}
+{"prompt_id":"6503","pmcid":"PMC3333807","label":"significantly decreased","spans":[{"start":768,"end":928},{"start":768,"end":1056}]}
+{"prompt_id":"6504","pmcid":"PMC3333807","label":"significantly decreased","spans":[{"start":768,"end":928},{"start":768,"end":1056}]}
+{"prompt_id":"6506","pmcid":"PMC3333807","label":"no significant difference","spans":[{"start":10364,"end":10618}]}
+{"prompt_id":"6502","pmcid":"PMC3333807","label":"no significant difference","spans":[{"start":8433,"end":8686},{"start":8435,"end":8686}]}
+{"prompt_id":"6505","pmcid":"PMC3333807","label":"significantly decreased","spans":[{"start":56,"end":58},{"start":768,"end":928},{"start":9046,"end":9504},{"start":9647,"end":10140}]}
+{"prompt_id":"6507","pmcid":"PMC3333807","label":"no significant difference","spans":[{"start":10373,"end":10535},{"start":10619,"end":10905}]}
+{"prompt_id":"5711","pmcid":"PMC3343759","label":"no significant difference","spans":[{"start":11690,"end":11755}]}
+{"prompt_id":"5712","pmcid":"PMC3343759","label":"no significant difference","spans":[{"start":10513,"end":10567}]}
+{"prompt_id":"5713","pmcid":"PMC3343759","label":"significantly increased","spans":[{"start":9756,"end":9944},{"start":9861,"end":9944}]}
+{"prompt_id":"5714","pmcid":"PMC3343759","label":"no significant difference","spans":[{"start":1758,"end":1924},{"start":10223,"end":10567}]}
+{"prompt_id":"5845","pmcid":"PMC3376511","label":"no significant difference","spans":[{"start":22316,"end":22478}]}
+{"prompt_id":"5842","pmcid":"PMC3376511","label":"significantly decreased","spans":[{"start":2245,"end":2472},{"start":2395,"end":2585}]}
+{"prompt_id":"5844","pmcid":"PMC3376511","label":"significantly decreased","spans":[{"start":2215,"end":2585},{"start":2395,"end":2585}]}
+{"prompt_id":"9471","pmcid":"PMC3386590","label":"no significant difference","spans":[{"start":14178,"end":14405}]}
+{"prompt_id":"9470","pmcid":"PMC3386590","label":"no significant difference","spans":[{"start":1122,"end":1288},{"start":13937,"end":14176}]}
+{"prompt_id":"1822","pmcid":"PMC3388481","label":"significantly increased","spans":[{"start":1107,"end":1268}]}
+{"prompt_id":"1824","pmcid":"PMC3388481","label":"no significant difference","spans":[{"start":9632,"end":9855},{"start":9632,"end":9872}]}
+{"prompt_id":"1825","pmcid":"PMC3388481","label":"no significant difference","spans":[{"start":10220,"end":10476}]}
+{"prompt_id":"1823","pmcid":"PMC3388481","label":"significantly increased","spans":[{"start":1107,"end":1441},{"start":10220,"end":10370}]}
+{"prompt_id":"2575","pmcid":"PMC3400348","label":"significantly increased","spans":[{"start":929,"end":1109},{"start":8826,"end":9120}]}
+{"prompt_id":"2576","pmcid":"PMC3400348","label":"significantly increased","spans":[{"start":9621,"end":9888},{"start":9649,"end":9888}]}
+{"prompt_id":"2577","pmcid":"PMC3400348","label":"significantly increased","spans":[{"start":10856,"end":11057}]}
+{"prompt_id":"10146","pmcid":"PMC3406192","label":"significantly increased","spans":[{"start":1231,"end":1346},{"start":1414,"end":1530}]}
+{"prompt_id":"10147","pmcid":"PMC3406192","label":"significantly increased","spans":[{"start":6292,"end":6428}]}
+{"prompt_id":"13532","pmcid":"PMC3409545","label":"no significant difference","spans":[{"start":12949,"end":13161}]}
+{"prompt_id":"10791","pmcid":"PMC3412848","label":"no significant difference","spans":[{"start":18020,"end":18203}]}
+{"prompt_id":"8388","pmcid":"PMC3477095","label":"significantly decreased","spans":[{"start":12331,"end":12543}]}
+{"prompt_id":"8389","pmcid":"PMC3477095","label":"significantly decreased","spans":[{"start":13120,"end":13623}]}
+{"prompt_id":"8391","pmcid":"PMC3477095","label":"no significant difference","spans":[{"start":18042,"end":18100}]}
+{"prompt_id":"8392","pmcid":"PMC3477095","label":"no significant difference","spans":[{"start":18457,"end":18561}]}
+{"prompt_id":"9511","pmcid":"PMC3484141","label":"significantly decreased","spans":[{"start":1031,"end":1182},{"start":21502,"end":21753}]}
+{"prompt_id":"11920","pmcid":"PMC3494213","label":"no significant difference","spans":[{"start":8122,"end":8206},{"start":8595,"end":8696}]}
+{"prompt_id":"3293","pmcid":"PMC3504074","label":"significantly increased","spans":[{"start":879,"end":1073},{"start":929,"end":1073}]}
+{"prompt_id":"3294","pmcid":"PMC3504074","label":"significantly increased","spans":[{"start":879,"end":1345},{"start":1074,"end":1345}]}
+{"prompt_id":"3296","pmcid":"PMC3504074","label":"significantly increased","spans":[{"start":1346,"end":1563},{"start":18892,"end":19094}]}
+{"prompt_id":"3295","pmcid":"PMC3504074","label":"significantly increased","spans":[{"start":879,"end":1345},{"start":1074,"end":1253}]}
+{"prompt_id":"13393","pmcid":"PMC3525562","label":"significantly increased","spans":[{"start":1646,"end":1856}]}
+{"prompt_id":"7925","pmcid":"PMC3526879","label":"no significant difference","spans":[{"start":11143,"end":11276}]}
+{"prompt_id":"7926","pmcid":"PMC3526879","label":"significantly increased","spans":[{"start":1203,"end":1621},{"start":11407,"end":11484}]}
+{"prompt_id":"7930","pmcid":"PMC3526879","label":"no significant difference","spans":[{"start":12340,"end":12486}]}
+{"prompt_id":"7932","pmcid":"PMC3526879","label":"significantly increased","spans":[{"start":12680,"end":12788}]}
+{"prompt_id":"7928","pmcid":"PMC3526879","label":"no significant difference","spans":[{"start":11531,"end":12069}]}
+{"prompt_id":"7931","pmcid":"PMC3526879","label":"significantly increased","spans":[{"start":12487,"end":12678}]}
+{"prompt_id":"3166","pmcid":"PMC3536709","label":"significantly decreased","spans":[{"start":17080,"end":17192}]}
+{"prompt_id":"3169","pmcid":"PMC3536709","label":"significantly decreased","spans":[{"start":17429,"end":17524}]}
+{"prompt_id":"3170","pmcid":"PMC3536709","label":"no significant difference","spans":[{"start":17525,"end":17672}]}
+{"prompt_id":"3171","pmcid":"PMC3536709","label":"no significant difference","spans":[{"start":1297,"end":1512}]}
+{"prompt_id":"3172","pmcid":"PMC3536709","label":"significantly increased","spans":[{"start":1627,"end":1927},{"start":1694,"end":1924}]}
+{"prompt_id":"3167","pmcid":"PMC3536709","label":"significantly decreased","spans":[{"start":17193,"end":17308}]}
+{"prompt_id":"3168","pmcid":"PMC3536709","label":"significantly increased","spans":[{"start":17309,"end":17428}]}
+{"prompt_id":"5928","pmcid":"PMC3539107","label":"no significant difference","spans":[{"start":1224,"end":1403},{"start":8669,"end":8833}]}
+{"prompt_id":"5929","pmcid":"PMC3539107","label":"significantly increased","spans":[{"start":933,"end":1098}]}
+{"prompt_id":"5931","pmcid":"PMC3539107","label":"significantly increased","spans":[{"start":1404,"end":1553}]}
+{"prompt_id":"5932","pmcid":"PMC3539107","label":"significantly increased","spans":[{"start":1554,"end":1737}]}
+{"prompt_id":"5933","pmcid":"PMC3539107","label":"no significant difference","spans":[{"start":1224,"end":1403},{"start":8669,"end":8833}]}
+{"prompt_id":"5934","pmcid":"PMC3539107","label":"no significant difference","spans":[{"start":1224,"end":1403},{"start":8669,"end":8833}]}
+{"prompt_id":"5930","pmcid":"PMC3539107","label":"significantly increased","spans":[{"start":1099,"end":1223}]}
+{"prompt_id":"5935","pmcid":"PMC3539107","label":"no significant difference","spans":[{"start":1224,"end":1402},{"start":8669,"end":8833}]}
+{"prompt_id":"12560","pmcid":"PMC3556286","label":"no significant difference","spans":[{"start":1261,"end":1412}]}
+{"prompt_id":"10388","pmcid":"PMC3571894","label":"no significant difference","spans":[{"start":18407,"end":18629},{"start":18546,"end":18629}]}
+{"prompt_id":"10389","pmcid":"PMC3571894","label":"no significant difference","spans":[{"start":18407,"end":18544},{"start":18407,"end":18629}]}
+{"prompt_id":"10384","pmcid":"PMC3571894","label":"significantly increased","spans":[{"start":16892,"end":17039}]}
+{"prompt_id":"10386","pmcid":"PMC3571894","label":"significantly increased","spans":[{"start":17040,"end":17264}]}
+{"prompt_id":"10387","pmcid":"PMC3571894","label":"no significant difference","spans":[{"start":18807,"end":19061}]}
+{"prompt_id":"10385","pmcid":"PMC3571894","label":"significantly increased","spans":[{"start":1282,"end":1423},{"start":16892,"end":17039}]}
+{"prompt_id":"13492","pmcid":"PMC3575612","label":"no significant difference","spans":[{"start":1021,"end":1057},{"start":8014,"end":8275}]}
+{"prompt_id":"13493","pmcid":"PMC3575612","label":"significantly decreased","spans":[{"start":8276,"end":8423},{"start":8276,"end":8424}]}
+{"prompt_id":"13494","pmcid":"PMC3575612","label":"no significant difference","spans":[{"start":8425,"end":8608}]}
+{"prompt_id":"8701","pmcid":"PMC3576910","label":"significantly increased","spans":[{"start":29815,"end":29966},{"start":29887,"end":29966}]}
+{"prompt_id":"8702","pmcid":"PMC3576910","label":"significantly increased","spans":[{"start":2372,"end":2507}]}
+{"prompt_id":"8704","pmcid":"PMC3576910","label":"significantly increased","spans":[{"start":29815,"end":29885},{"start":29815,"end":29966}]}
+{"prompt_id":"8703","pmcid":"PMC3576910","label":"significantly decreased","spans":[{"start":2314,"end":2567},{"start":2372,"end":2507}]}
+{"prompt_id":"5670","pmcid":"PMC3585302","label":"no significant difference","spans":[{"start":1441,"end":1533},{"start":1925,"end":2001}]}
+{"prompt_id":"5671","pmcid":"PMC3585302","label":"significantly increased","spans":[{"start":15467,"end":15703}]}
+{"prompt_id":"5672","pmcid":"PMC3585302","label":"significantly decreased","spans":[{"start":16406,"end":16680},{"start":16511,"end":16681}]}
+{"prompt_id":"6010","pmcid":"PMC3604641","label":"significantly decreased","spans":[{"start":5541,"end":5861}]}
+{"prompt_id":"6011","pmcid":"PMC3604641","label":"significantly decreased","spans":[{"start":939,"end":1067}]}
+{"prompt_id":"6012","pmcid":"PMC3604641","label":"no significant difference","spans":[{"start":632,"end":784}]}
+{"prompt_id":"6013","pmcid":"PMC3604641","label":"significantly decreased","spans":[{"start":785,"end":938}]}
+{"prompt_id":"12489","pmcid":"PMC3643134","label":"significantly increased","spans":[{"start":1145,"end":1263},{"start":7908,"end":8066}]}
+{"prompt_id":"12490","pmcid":"PMC3643134","label":"significantly increased","spans":[{"start":7908,"end":8218},{"start":8067,"end":8218}]}
+{"prompt_id":"12491","pmcid":"PMC3643134","label":"significantly increased","spans":[{"start":8219,"end":8393}]}
+{"prompt_id":"12492","pmcid":"PMC3643134","label":"significantly increased","spans":[{"start":8394,"end":8719},{"start":8395,"end":8720}]}
+{"prompt_id":"13035","pmcid":"PMC3646538","label":"significantly decreased","spans":[{"start":1045,"end":1171},{"start":1054,"end":1171}]}
+{"prompt_id":"7984","pmcid":"PMC3651817","label":"significantly increased","spans":[{"start":15613,"end":15748}]}
+{"prompt_id":"7985","pmcid":"PMC3651817","label":"no significant difference","spans":[{"start":14878,"end":15057},{"start":18134,"end":18203}]}
+{"prompt_id":"7986","pmcid":"PMC3651817","label":"significantly increased","spans":[{"start":14562,"end":14838}]}
+{"prompt_id":"7983","pmcid":"PMC3651817","label":"significantly increased","spans":[{"start":892,"end":1197},{"start":15613,"end":15748}]}
+{"prompt_id":"12555","pmcid":"PMC3659039","label":"significantly increased","spans":[{"start":10540,"end":10654}]}
+{"prompt_id":"12556","pmcid":"PMC3659039","label":"significantly increased","spans":[{"start":11573,"end":11718},{"start":11826,"end":11940}]}
+{"prompt_id":"12557","pmcid":"PMC3659039","label":"no significant difference","spans":[{"start":12226,"end":12429}]}
+{"prompt_id":"12558","pmcid":"PMC3659039","label":"significantly decreased","spans":[{"start":1223,"end":1417},{"start":12845,"end":12959}]}
+{"prompt_id":"12559","pmcid":"PMC3659039","label":"no significant difference","spans":[{"start":13694,"end":13833}]}
+{"prompt_id":"2404","pmcid":"PMC3663169","label":"significantly decreased","spans":[{"start":1534,"end":1824},{"start":9852,"end":9983}]}
+{"prompt_id":"2405","pmcid":"PMC3663169","label":"significantly decreased","spans":[{"start":1571,"end":1824},{"start":1650,"end":1824}]}
+{"prompt_id":"12356","pmcid":"PMC3680656","label":"no significant difference","spans":[{"start":2055,"end":2121},{"start":19583,"end":19693}]}
+{"prompt_id":"12357","pmcid":"PMC3680656","label":"no significant difference","spans":[{"start":1761,"end":2121}]}
+{"prompt_id":"5005","pmcid":"PMC3682293","label":"no significant difference","spans":[{"start":18641,"end":18800},{"start":18801,"end":18924}]}
+{"prompt_id":"5006","pmcid":"PMC3682293","label":"no significant difference","spans":[{"start":18923,"end":19200},{"start":18925,"end":19200}]}
+{"prompt_id":"5007","pmcid":"PMC3682293","label":"significantly increased","spans":[{"start":1245,"end":1549},{"start":16925,"end":17405}]}
+{"prompt_id":"5004","pmcid":"PMC3682293","label":"significantly decreased","spans":[{"start":1245,"end":1549},{"start":1245,"end":1550}]}
+{"prompt_id":"13120","pmcid":"PMC3687883","label":"significantly decreased","spans":[{"start":983,"end":1251}]}
+{"prompt_id":"3451","pmcid":"PMC3702153","label":"significantly increased","spans":[{"start":7316,"end":7624}]}
+{"prompt_id":"3453","pmcid":"PMC3702153","label":"significantly decreased","spans":[{"start":8192,"end":8355}]}
+{"prompt_id":"3452","pmcid":"PMC3702153","label":"significantly increased","spans":[{"start":7198,"end":7314},{"start":7625,"end":7748}]}
+{"prompt_id":"3454","pmcid":"PMC3702153","label":"significantly increased","spans":[{"start":9431,"end":9597},{"start":9465,"end":9597}]}
+{"prompt_id":"3455","pmcid":"PMC3702153","label":"significantly decreased","spans":[{"start":1058,"end":1292},{"start":9685,"end":10080}]}
+{"prompt_id":"12187","pmcid":"PMC3714019","label":"significantly decreased","spans":[{"start":1372,"end":1650}]}
+{"prompt_id":"12188","pmcid":"PMC3714019","label":"no significant difference","spans":[{"start":17226,"end":17522}]}
+{"prompt_id":"12190","pmcid":"PMC3714019","label":"significantly increased","spans":[{"start":15138,"end":15358}]}
+{"prompt_id":"13821","pmcid":"PMC3717757","label":"no significant difference","spans":[{"start":19142,"end":19256}]}
+{"prompt_id":"13822","pmcid":"PMC3717757","label":"no significant difference","spans":[{"start":19257,"end":19404}]}
+{"prompt_id":"13390","pmcid":"PMC3718642","label":"no significant difference","spans":[{"start":19554,"end":19785}]}
+{"prompt_id":"13391","pmcid":"PMC3718642","label":"no significant difference","spans":[{"start":15945,"end":16070}]}
+{"prompt_id":"13392","pmcid":"PMC3718642","label":"no significant difference","spans":[{"start":18600,"end":18766}]}
+{"prompt_id":"4041","pmcid":"PMC3733287","label":"significantly increased","spans":[{"start":8983,"end":9802},{"start":9661,"end":9802}]}
+{"prompt_id":"13563","pmcid":"PMC3757635","label":"significantly decreased","spans":[{"start":1141,"end":1242}]}
+{"prompt_id":"13564","pmcid":"PMC3757635","label":"significantly decreased","spans":[{"start":1244,"end":1436}]}
+{"prompt_id":"13565","pmcid":"PMC3757635","label":"no significant difference","spans":[{"start":1437,"end":1510}]}
+{"prompt_id":"3123","pmcid":"PMC3775615","label":"no significant difference","spans":[{"start":9931,"end":10101},{"start":10102,"end":10389},{"start":10236,"end":10389}]}
+{"prompt_id":"4879","pmcid":"PMC3778569","label":"significantly increased","spans":[{"start":11029,"end":11408}]}
+{"prompt_id":"4880","pmcid":"PMC3778569","label":"no significant difference","spans":[{"start":11409,"end":11615}]}
+{"prompt_id":"4877","pmcid":"PMC3778569","label":"significantly increased","spans":[{"start":1004,"end":1211},{"start":10087,"end":10466}]}
+{"prompt_id":"4878","pmcid":"PMC3778569","label":"no significant difference","spans":[{"start":1004,"end":1270},{"start":10087,"end":10466}]}
+{"prompt_id":"10338","pmcid":"PMC3790030","label":"no significant difference","spans":[{"start":1058,"end":1322}]}
+{"prompt_id":"10336","pmcid":"PMC3790030","label":"no significant difference","spans":[{"start":1058,"end":1321},{"start":1058,"end":1322}]}
+{"prompt_id":"10339","pmcid":"PMC3790030","label":"no significant difference","spans":[{"start":1058,"end":1322},{"start":1122,"end":1322}]}
+{"prompt_id":"10341","pmcid":"PMC3790030","label":"no significant difference","spans":[{"start":10439,"end":10685},{"start":10439,"end":10687}]}
+{"prompt_id":"10337","pmcid":"PMC3790030","label":"no significant difference","spans":[{"start":1058,"end":1322}]}
+{"prompt_id":"10340","pmcid":"PMC3790030","label":"no significant difference","spans":[{"start":1058,"end":1322}]}
+{"prompt_id":"4731","pmcid":"PMC3798588","label":"no significant difference","spans":[{"start":20606,"end":20786}]}
+{"prompt_id":"4728","pmcid":"PMC3798588","label":"significantly increased","spans":[{"start":19935,"end":20230}]}
+{"prompt_id":"4729","pmcid":"PMC3798588","label":"significantly increased","spans":[{"start":20925,"end":21127},{"start":20951,"end":21126}]}
+{"prompt_id":"4730","pmcid":"PMC3798588","label":"significantly increased","spans":[{"start":19935,"end":20230},{"start":23788,"end":24079}]}
+{"prompt_id":"6971","pmcid":"PMC3806324","label":"no significant difference","spans":[{"start":8638,"end":8879},{"start":9562,"end":9832},{"start":15948,"end":16018}]}
+{"prompt_id":"6972","pmcid":"PMC3806324","label":"no significant difference","spans":[{"start":849,"end":972}]}
+{"prompt_id":"6973","pmcid":"PMC3806324","label":"significantly increased","spans":[{"start":15604,"end":15773}]}
+{"prompt_id":"6974","pmcid":"PMC3806324","label":"no significant difference","spans":[{"start":691,"end":795},{"start":15774,"end":15843}]}
+{"prompt_id":"9938","pmcid":"PMC3840393","label":"significantly decreased","spans":[{"start":18334,"end":18549},{"start":18334,"end":18666}]}
+{"prompt_id":"9940","pmcid":"PMC3840393","label":"significantly increased","spans":[{"start":20070,"end":20287},{"start":20070,"end":20325}]}
+{"prompt_id":"9942","pmcid":"PMC3840393","label":"no significant difference","spans":[{"start":21476,"end":21597},{"start":21476,"end":21643}]}
+{"prompt_id":"9937","pmcid":"PMC3840393","label":"significantly decreased","spans":[{"start":16422,"end":16887},{"start":17414,"end":17718}]}
+{"prompt_id":"9941","pmcid":"PMC3840393","label":"no significant difference","spans":[{"start":20324,"end":20554},{"start":20326,"end":20554}]}
+{"prompt_id":"9939","pmcid":"PMC3840393","label":"no significant difference","spans":[{"start":18917,"end":19106}]}
+{"prompt_id":"2713","pmcid":"PMC3843300","label":"significantly decreased","spans":[{"start":904,"end":1105},{"start":11087,"end":11207}]}
+{"prompt_id":"2715","pmcid":"PMC3843300","label":"significantly decreased","spans":[{"start":11087,"end":11404},{"start":11209,"end":11404}]}
+{"prompt_id":"2714","pmcid":"PMC3843300","label":"no significant difference","spans":[{"start":904,"end":1177},{"start":11209,"end":11404}]}
+{"prompt_id":"2716","pmcid":"PMC3843300","label":"significantly decreased","spans":[{"start":1178,"end":1339}]}
+{"prompt_id":"2589","pmcid":"PMC3850342","label":"significantly increased","spans":[{"start":1211,"end":1329},{"start":9465,"end":9615}]}
+{"prompt_id":"2590","pmcid":"PMC3850342","label":"significantly increased","spans":[{"start":1330,"end":1530},{"start":9878,"end":10192}]}
+{"prompt_id":"11756","pmcid":"PMC3872585","label":"significantly decreased","spans":[{"start":7434,"end":8012}]}
+{"prompt_id":"11757","pmcid":"PMC3872585","label":"significantly increased","spans":[{"start":10356,"end":10729},{"start":10628,"end":10729}]}
+{"prompt_id":"11758","pmcid":"PMC3872585","label":"no significant difference","spans":[{"start":10224,"end":10355}]}
+{"prompt_id":"1002","pmcid":"PMC3878029","label":"no significant difference","spans":[{"start":1398,"end":1505},{"start":22888,"end":23186}]}
+{"prompt_id":"1001","pmcid":"PMC3878029","label":"no significant difference","spans":[{"start":1282,"end":1397}]}
+{"prompt_id":"1003","pmcid":"PMC3878029","label":"no significant difference","spans":[{"start":1587,"end":1647}]}
+{"prompt_id":"1000","pmcid":"PMC3878029","label":"no significant difference","spans":[{"start":1282,"end":1340},{"start":1282,"end":1397}]}
+{"prompt_id":"12364","pmcid":"PMC387830","label":"significantly decreased","spans":[{"start":22709,"end":23020},{"start":22908,"end":23020}]}
+{"prompt_id":"12367","pmcid":"PMC387830","label":"significantly increased","spans":[{"start":26390,"end":26529}]}
+{"prompt_id":"5360","pmcid":"PMC3883373","label":"no significant difference","spans":[{"start":1173,"end":1284},{"start":1207,"end":1284}]}
+{"prompt_id":"5362","pmcid":"PMC3883373","label":"significantly decreased","spans":[{"start":1529,"end":1641},{"start":1538,"end":1641}]}
+{"prompt_id":"5363","pmcid":"PMC3883373","label":"no significant difference","spans":[{"start":16922,"end":17129}]}
+{"prompt_id":"5364","pmcid":"PMC3883373","label":"no significant difference","spans":[{"start":17141,"end":17229}]}
+{"prompt_id":"5365","pmcid":"PMC3883373","label":"significantly increased","spans":[{"start":16789,"end":16921}]}
+{"prompt_id":"5361","pmcid":"PMC3883373","label":"no significant difference","spans":[{"start":1285,"end":1528},{"start":1419,"end":1527}]}
+{"prompt_id":"3916","pmcid":"PMC3914313","label":"significantly increased","spans":[{"start":630,"end":854},{"start":856,"end":1047}]}
+{"prompt_id":"3917","pmcid":"PMC3914313","label":"significantly increased","spans":[{"start":630,"end":854},{"start":630,"end":855}]}
+{"prompt_id":"3919","pmcid":"PMC3914313","label":"no significant difference","spans":[{"start":1206,"end":1246}]}
+{"prompt_id":"3918","pmcid":"PMC3914313","label":"significantly increased","spans":[{"start":1048,"end":1204},{"start":15529,"end":15633}]}
+{"prompt_id":"3915","pmcid":"PMC3914313","label":"significantly increased","spans":[{"start":630,"end":854},{"start":630,"end":855}]}
+{"prompt_id":"5020","pmcid":"PMC3925077","label":"significantly increased","spans":[{"start":1568,"end":1717},{"start":17783,"end":17960}]}
+{"prompt_id":"5018","pmcid":"PMC3925077","label":"no significant difference","spans":[{"start":1362,"end":1489},{"start":1362,"end":1490}]}
+{"prompt_id":"5019","pmcid":"PMC3925077","label":"significantly increased","spans":[{"start":1491,"end":1650},{"start":17337,"end":17589}]}
+{"prompt_id":"5017","pmcid":"PMC3925077","label":"significantly increased","spans":[{"start":19475,"end":19644},{"start":20139,"end":20338}]}
+{"prompt_id":"12275","pmcid":"PMC3936115","label":"significantly decreased","spans":[{"start":10451,"end":10713}]}
+{"prompt_id":"12276","pmcid":"PMC3936115","label":"significantly decreased","spans":[{"start":19843,"end":20095}]}
+{"prompt_id":"12277","pmcid":"PMC3936115","label":"significantly increased","spans":[{"start":11286,"end":11587}]}
+{"prompt_id":"3994","pmcid":"PMC3972946","label":"significantly decreased","spans":[{"start":1156,"end":1277},{"start":7909,"end":8069}]}
+{"prompt_id":"3995","pmcid":"PMC3972946","label":"significantly decreased","spans":[{"start":1278,"end":1381},{"start":8090,"end":8381}]}
+{"prompt_id":"3992","pmcid":"PMC3972946","label":"significantly decreased","spans":[{"start":7774,"end":7889}]}
+{"prompt_id":"3996","pmcid":"PMC3972946","label":"no significant difference","spans":[{"start":8395,"end":8469}]}
+{"prompt_id":"3993","pmcid":"PMC3972946","label":"significantly decreased","spans":[{"start":7774,"end":7889}]}
+{"prompt_id":"10608","pmcid":"PMC4023937","label":"no significant difference","spans":[{"start":1204,"end":1326},{"start":1204,"end":1327}]}
+{"prompt_id":"10606","pmcid":"PMC4023937","label":"no significant difference","spans":[{"start":20646,"end":20760}]}
+{"prompt_id":"10605","pmcid":"PMC4023937","label":"no significant difference","spans":[{"start":1501,"end":1589},{"start":19790,"end":19836}]}
+{"prompt_id":"10607","pmcid":"PMC4023937","label":"no significant difference","spans":[{"start":18371,"end":18517},{"start":18373,"end":18517}]}
+{"prompt_id":"10609","pmcid":"PMC4023937","label":"no significant difference","spans":[{"start":19315,"end":19524},{"start":19425,"end":19524}]}
+{"prompt_id":"9794","pmcid":"PMC4052655","label":"no significant difference","spans":[{"start":1320,"end":1630},{"start":13184,"end":13481}]}
+{"prompt_id":"9795","pmcid":"PMC4052655","label":"no significant difference","spans":[{"start":1320,"end":1630},{"start":13184,"end":13481}]}
+{"prompt_id":"9796","pmcid":"PMC4052655","label":"no significant difference","spans":[{"start":1320,"end":1582},{"start":13184,"end":13481}]}
+{"prompt_id":"9797","pmcid":"PMC4052655","label":"no significant difference","spans":[{"start":1419,"end":1630},{"start":13184,"end":13481}]}
+{"prompt_id":"9798","pmcid":"PMC4052655","label":"no significant difference","spans":[{"start":1320,"end":1630},{"start":13184,"end":13481}]}
+{"prompt_id":"9799","pmcid":"PMC4052655","label":"no significant difference","spans":[{"start":1320,"end":1630},{"start":13184,"end":13481}]}
+{"prompt_id":"7947","pmcid":"PMC4061773","label":"significantly increased","spans":[{"start":1063,"end":1220}]}
+{"prompt_id":"7949","pmcid":"PMC4061773","label":"significantly increased","spans":[{"start":17645,"end":17780},{"start":17645,"end":18152}]}
+{"prompt_id":"7950","pmcid":"PMC4061773","label":"significantly increased","spans":[{"start":17658,"end":17780}]}
+{"prompt_id":"3337","pmcid":"PMC4069535","label":"no significant difference","spans":[{"start":1781,"end":1833}]}
+{"prompt_id":"3334","pmcid":"PMC4069535","label":"significantly increased","spans":[{"start":1599,"end":1779}]}
+{"prompt_id":"3335","pmcid":"PMC4069535","label":"significantly increased","spans":[{"start":1599,"end":1736},{"start":1633,"end":1734}]}
+{"prompt_id":"3336","pmcid":"PMC4069535","label":"significantly increased","spans":[{"start":1834,"end":1914}]}
+{"prompt_id":"10062","pmcid":"PMC4076224","label":"no significant difference","spans":[{"start":1585,"end":1666}]}
+{"prompt_id":"10065","pmcid":"PMC4076224","label":"significantly decreased","spans":[{"start":22353,"end":22591}]}
+{"prompt_id":"10061","pmcid":"PMC4076224","label":"significantly decreased","spans":[{"start":1332,"end":1512}]}
+{"prompt_id":"10063","pmcid":"PMC4076224","label":"significantly decreased","spans":[{"start":1667,"end":1726},{"start":1667,"end":1727}]}
+{"prompt_id":"10064","pmcid":"PMC4076224","label":"no significant difference","spans":[{"start":23667,"end":23837},{"start":23668,"end":23836}]}
+{"prompt_id":"10047","pmcid":"PMC4077042","label":"significantly increased","spans":[{"start":1333,"end":1566}]}
+{"prompt_id":"10049","pmcid":"PMC4077042","label":"significantly increased","spans":[{"start":12740,"end":13013}]}
+{"prompt_id":"10048","pmcid":"PMC4077042","label":"significantly increased","spans":[{"start":1567,"end":1762}]}
+{"prompt_id":"10046","pmcid":"PMC4077042","label":"significantly increased","spans":[{"start":1333,"end":1762},{"start":12524,"end":12739}]}
+{"prompt_id":"6436","pmcid":"PMC4092903","label":"no significant difference","spans":[{"start":874,"end":955},{"start":874,"end":1091}]}
+{"prompt_id":"6438","pmcid":"PMC4092903","label":"significantly increased","spans":[{"start":1092,"end":1215},{"start":16115,"end":16367}]}
+{"prompt_id":"6439","pmcid":"PMC4092903","label":"significantly increased","spans":[{"start":16115,"end":16367},{"start":16136,"end":16367},{"start":17176,"end":17336}]}
+{"prompt_id":"6435","pmcid":"PMC4092903","label":"no significant difference","spans":[{"start":874,"end":955}]}
+{"prompt_id":"6437","pmcid":"PMC4092903","label":"significantly increased","spans":[{"start":956,"end":1091},{"start":15430,"end":15716}]}
+{"prompt_id":"6440","pmcid":"PMC4092903","label":"significantly increased","spans":[{"start":16134,"end":16367},{"start":16136,"end":16367}]}
+{"prompt_id":"9223","pmcid":"PMC4094569","label":"significantly increased","spans":[{"start":13440,"end":13651}]}
+{"prompt_id":"9225","pmcid":"PMC4094569","label":"significantly increased","spans":[{"start":921,"end":1144},{"start":1145,"end":1209}]}
+{"prompt_id":"9224","pmcid":"PMC4094569","label":"significantly increased","spans":[{"start":921,"end":1144},{"start":921,"end":1229}]}
+{"prompt_id":"9227","pmcid":"PMC4094569","label":"no significant difference","spans":[{"start":1230,"end":1361},{"start":1230,"end":1362}]}
+{"prompt_id":"9228","pmcid":"PMC4094569","label":"significantly decreased","spans":[{"start":16482,"end":16650},{"start":16482,"end":16745}]}
+{"prompt_id":"9226","pmcid":"PMC4094569","label":"significantly increased","spans":[{"start":921,"end":1229},{"start":1145,"end":1229}]}
+{"prompt_id":"9763","pmcid":"PMC4096387","label":"significantly decreased","spans":[{"start":878,"end":1137}]}
+{"prompt_id":"9765","pmcid":"PMC4096387","label":"no significant difference","spans":[{"start":9883,"end":10107}]}
+{"prompt_id":"9766","pmcid":"PMC4096387","label":"significantly decreased","spans":[{"start":9696,"end":9860}]}
+{"prompt_id":"9761","pmcid":"PMC4096387","label":"significantly decreased","spans":[{"start":757,"end":877}]}
+{"prompt_id":"9764","pmcid":"PMC4096387","label":"no significant difference","spans":[{"start":9883,"end":10013},{"start":9883,"end":10107}]}
+{"prompt_id":"9762","pmcid":"PMC4096387","label":"significantly increased","spans":[{"start":878,"end":1137},{"start":1150,"end":1420}]}
+{"prompt_id":"1520","pmcid":"PMC4107254","label":"significantly decreased","spans":[{"start":11106,"end":11277}]}
+{"prompt_id":"1522","pmcid":"PMC4107254","label":"no significant difference","spans":[{"start":10607,"end":10697}]}
+{"prompt_id":"1523","pmcid":"PMC4107254","label":"significantly increased","spans":[{"start":1291,"end":1483},{"start":10698,"end":10884}]}
+{"prompt_id":"1521","pmcid":"PMC4107254","label":"significantly increased","spans":[{"start":10997,"end":11746},{"start":11509,"end":11672}]}
+{"prompt_id":"1097","pmcid":"PMC4109867","label":"significantly decreased","spans":[{"start":16575,"end":16750},{"start":16606,"end":16749}]}
+{"prompt_id":"1098","pmcid":"PMC4109867","label":"significantly increased","spans":[{"start":398,"end":495},{"start":16575,"end":16750}]}
+{"prompt_id":"1099","pmcid":"PMC4109867","label":"significantly increased","spans":[{"start":17429,"end":17503},{"start":17429,"end":17559}]}
+{"prompt_id":"1100","pmcid":"PMC4109867","label":"no significant difference","spans":[{"start":17429,"end":17559}]}
+{"prompt_id":"1101","pmcid":"PMC4109867","label":"significantly decreased","spans":[{"start":702,"end":775},{"start":20271,"end":20387}]}
+{"prompt_id":"1104","pmcid":"PMC4109867","label":"no significant difference","spans":[{"start":1019,"end":1202}]}
+{"prompt_id":"1096","pmcid":"PMC4109867","label":"significantly increased","spans":[{"start":398,"end":544},{"start":14707,"end":14821}]}
+{"prompt_id":"1103","pmcid":"PMC4109867","label":"significantly increased","spans":[{"start":776,"end":1018},{"start":898,"end":1018}]}
+{"prompt_id":"1102","pmcid":"PMC4109867","label":"significantly decreased","spans":[{"start":776,"end":897},{"start":776,"end":1018}]}
+{"prompt_id":"7777","pmcid":"PMC4118506","label":"no significant difference","spans":[{"start":9102,"end":9277},{"start":9102,"end":9288}]}
+{"prompt_id":"7779","pmcid":"PMC4118506","label":"no significant difference","spans":[{"start":6696,"end":6785},{"start":6786,"end":6942},{"start":12548,"end":12718},{"start":12548,"end":12729}]}
+{"prompt_id":"7775","pmcid":"PMC4118506","label":"significantly decreased","spans":[{"start":1049,"end":1308}]}
+{"prompt_id":"7776","pmcid":"PMC4118506","label":"no significant difference","spans":[{"start":1309,"end":1433},{"start":1318,"end":1433}]}
+{"prompt_id":"7778","pmcid":"PMC4118506","label":"significantly decreased","spans":[{"start":11813,"end":12078}]}
+{"prompt_id":"4311","pmcid":"PMC4139980","label":"no significant difference","spans":[{"start":6552,"end":6664}]}
+{"prompt_id":"4312","pmcid":"PMC4139980","label":"no significant difference","spans":[{"start":6814,"end":6933},{"start":6814,"end":6944}]}
+{"prompt_id":"4313","pmcid":"PMC4139980","label":"no significant difference","spans":[{"start":1300,"end":1364}]}
+{"prompt_id":"4310","pmcid":"PMC4139980","label":"no significant difference","spans":[{"start":6218,"end":6438},{"start":6299,"end":6438}]}
+{"prompt_id":"4098","pmcid":"PMC4140238","label":"significantly decreased","spans":[{"start":1199,"end":1341},{"start":19934,"end":20236}]}
+{"prompt_id":"8932","pmcid":"PMC4143738","label":"no significant difference","spans":[{"start":7916,"end":7983},{"start":7916,"end":7993}]}
+{"prompt_id":"8933","pmcid":"PMC4143738","label":"no significant difference","spans":[{"start":942,"end":1029},{"start":942,"end":1030}]}
+{"prompt_id":"8935","pmcid":"PMC4143738","label":"significantly decreased","spans":[{"start":1096,"end":1180},{"start":7146,"end":7219}]}
+{"prompt_id":"8934","pmcid":"PMC4143738","label":"no significant difference","spans":[{"start":6666,"end":6847},{"start":6666,"end":6848}]}
+{"prompt_id":"8937","pmcid":"PMC4143738","label":"significantly increased","spans":[{"start":7632,"end":7812},{"start":7632,"end":7813}]}
+{"prompt_id":"8936","pmcid":"PMC4143738","label":"significantly increased","spans":[{"start":1181,"end":1250},{"start":7317,"end":7381}]}
+{"prompt_id":"9777","pmcid":"PMC4145879","label":"significantly increased","spans":[{"start":1062,"end":1323}]}
+{"prompt_id":"9776","pmcid":"PMC4145879","label":"significantly decreased","spans":[{"start":1062,"end":1323},{"start":7661,"end":7963}]}
+{"prompt_id":"9778","pmcid":"PMC4145879","label":"no significant difference","spans":[{"start":1324,"end":1455}]}
+{"prompt_id":"9779","pmcid":"PMC4145879","label":"no significant difference","spans":[{"start":1720,"end":1848}]}
+{"prompt_id":"4107","pmcid":"PMC4161265","label":"no significant difference","spans":[{"start":1410,"end":1519},{"start":15704,"end":15942}]}
+{"prompt_id":"4105","pmcid":"PMC4161265","label":"significantly decreased","spans":[{"start":16016,"end":16227}]}
+{"prompt_id":"4106","pmcid":"PMC4161265","label":"no significant difference","spans":[{"start":14390,"end":14608}]}
+{"prompt_id":"8613","pmcid":"PMC4162719","label":"no significant difference","spans":[{"start":1394,"end":1655},{"start":1515,"end":1598}]}
+{"prompt_id":"8612","pmcid":"PMC4162719","label":"significantly increased","spans":[{"start":1656,"end":1704},{"start":8877,"end":9002}]}
+{"prompt_id":"8614","pmcid":"PMC4162719","label":"no significant difference","spans":[{"start":8350,"end":8433}]}
+{"prompt_id":"8615","pmcid":"PMC4162719","label":"no significant difference","spans":[{"start":1394,"end":1513},{"start":1394,"end":1514}]}
+{"prompt_id":"5333","pmcid":"PMC4175229","label":"significantly increased","spans":[{"start":9774,"end":9912}]}
+{"prompt_id":"5335","pmcid":"PMC4175229","label":"significantly increased","spans":[{"start":1138,"end":1329},{"start":9913,"end":9964}]}
+{"prompt_id":"5334","pmcid":"PMC4175229","label":"significantly increased","spans":[{"start":9774,"end":9911}]}
+{"prompt_id":"9354","pmcid":"PMC4190894","label":"no significant difference","spans":[{"start":9366,"end":9560},{"start":9811,"end":9867}]}
+{"prompt_id":"9355","pmcid":"PMC4190894","label":"significantly increased","spans":[{"start":9227,"end":9365}]}
+{"prompt_id":"9358","pmcid":"PMC4190894","label":"no significant difference","spans":[{"start":11648,"end":11687}]}
+{"prompt_id":"9356","pmcid":"PMC4190894","label":"significantly decreased","spans":[{"start":10551,"end":10591}]}
+{"prompt_id":"9357","pmcid":"PMC4190894","label":"significantly decreased","spans":[{"start":10763,"end":10868}]}
+{"prompt_id":"9353","pmcid":"PMC4190894","label":"no significant difference","spans":[{"start":884,"end":1269},{"start":9754,"end":9810}]}
+{"prompt_id":"927","pmcid":"PMC4192987","label":"no significant difference","spans":[{"start":1591,"end":1720}]}
+{"prompt_id":"928","pmcid":"PMC4192987","label":"no significant difference","spans":[{"start":14180,"end":14313}]}
+{"prompt_id":"11162","pmcid":"PMC4202567","label":"no significant difference","spans":[{"start":1238,"end":1333},{"start":1334,"end":1383},{"start":14316,"end":14448},{"start":14449,"end":14548}]}
+{"prompt_id":"11163","pmcid":"PMC4202567","label":"no significant difference","spans":[{"start":13056,"end":13208}]}
+{"prompt_id":"13221","pmcid":"PMC4210946","label":"significantly increased","spans":[{"start":1345,"end":1665},{"start":26175,"end":26409}]}
+{"prompt_id":"13004","pmcid":"PMC4218710","label":"no significant difference","spans":[{"start":7558,"end":7662}]}
+{"prompt_id":"13005","pmcid":"PMC4218710","label":"no significant difference","spans":[{"start":7663,"end":7873}]}
+{"prompt_id":"13006","pmcid":"PMC4218710","label":"significantly decreased","spans":[{"start":1134,"end":1302},{"start":7874,"end":8093}]}
+{"prompt_id":"13007","pmcid":"PMC4218710","label":"significantly decreased","spans":[{"start":1134,"end":1302}]}
+{"prompt_id":"13008","pmcid":"PMC4218710","label":"significantly decreased","spans":[{"start":8298,"end":8464}]}
+{"prompt_id":"6376","pmcid":"PMC4221328","label":"no significant difference","spans":[{"start":1780,"end":1802},{"start":1780,"end":1850}]}
+{"prompt_id":"6377","pmcid":"PMC4221328","label":"no significant difference","spans":[{"start":1855,"end":2007}]}
+{"prompt_id":"6378","pmcid":"PMC4221328","label":"no significant difference","spans":[{"start":10648,"end":10859}]}
+{"prompt_id":"2885","pmcid":"PMC4249579","label":"significantly increased","spans":[{"start":1313,"end":1787},{"start":22018,"end":22371}]}
+{"prompt_id":"2889","pmcid":"PMC4249579","label":"significantly decreased","spans":[{"start":22018,"end":22601},{"start":24383,"end":24682}]}
+{"prompt_id":"2883","pmcid":"PMC4249579","label":"no significant difference","spans":[{"start":15319,"end":15452}]}
+{"prompt_id":"2884","pmcid":"PMC4249579","label":"significantly decreased","spans":[{"start":22018,"end":22192},{"start":22018,"end":22371}]}
+{"prompt_id":"2886","pmcid":"PMC4249579","label":"significantly decreased","spans":[{"start":22018,"end":22371},{"start":22279,"end":22371}]}
+{"prompt_id":"2887","pmcid":"PMC4249579","label":"significantly increased","spans":[{"start":24383,"end":24682},{"start":24394,"end":24562}]}
+{"prompt_id":"2888","pmcid":"PMC4249579","label":"significantly decreased","spans":[{"start":22018,"end":22192},{"start":24383,"end":24682}]}
+{"prompt_id":"6948","pmcid":"PMC4258972","label":"no significant difference","spans":[{"start":10286,"end":10425}]}
+{"prompt_id":"6947","pmcid":"PMC4258972","label":"no significant difference","spans":[{"start":10286,"end":10424}]}
+{"prompt_id":"6949","pmcid":"PMC4258972","label":"no significant difference","spans":[{"start":8761,"end":9029},{"start":8881,"end":9028}]}
+{"prompt_id":"6950","pmcid":"PMC4258972","label":"significantly decreased","spans":[{"start":1504,"end":1631},{"start":1504,"end":1632}]}
+{"prompt_id":"6951","pmcid":"PMC4258972","label":"significantly decreased","spans":[{"start":1504,"end":1632},{"start":8579,"end":8712}]}
+{"prompt_id":"3979","pmcid":"PMC4260664","label":"no significant difference","spans":[{"start":17594,"end":17784},{"start":17594,"end":17884}]}
+{"prompt_id":"3976","pmcid":"PMC4260664","label":"no significant difference","spans":[{"start":1450,"end":1576}]}
+{"prompt_id":"3978","pmcid":"PMC4260664","label":"no significant difference","spans":[{"start":1450,"end":1576}]}
+{"prompt_id":"3977","pmcid":"PMC4260664","label":"no significant difference","spans":[{"start":1450,"end":1576}]}
+{"prompt_id":"3573","pmcid":"PMC4263705","label":"significantly increased","spans":[{"start":20668,"end":20885}]}
+{"prompt_id":"935","pmcid":"PMC4264479","label":"significantly increased","spans":[{"start":17531,"end":17706}]}
+{"prompt_id":"934","pmcid":"PMC4264479","label":"no significant difference","spans":[{"start":17766,"end":18096}]}
+{"prompt_id":"10401","pmcid":"PMC4274041","label":"significantly decreased","spans":[{"start":1114,"end":1323},{"start":1114,"end":1324}]}
+{"prompt_id":"10403","pmcid":"PMC4274041","label":"significantly decreased","spans":[{"start":1114,"end":1323},{"start":21625,"end":22347},{"start":24835,"end":25014}]}
+{"prompt_id":"10405","pmcid":"PMC4274041","label":"significantly decreased","spans":[{"start":1114,"end":1323},{"start":1114,"end":1324}]}
+{"prompt_id":"10400","pmcid":"PMC4274041","label":"significantly decreased","spans":[{"start":1114,"end":1323}]}
+{"prompt_id":"10404","pmcid":"PMC4274041","label":"significantly decreased","spans":[{"start":1114,"end":1323},{"start":1114,"end":1324}]}
+{"prompt_id":"10402","pmcid":"PMC4274041","label":"significantly decreased","spans":[{"start":1114,"end":1324},{"start":21035,"end":21367}]}
+{"prompt_id":"3276","pmcid":"PMC4276527","label":"significantly decreased","spans":[{"start":914,"end":1092},{"start":1187,"end":1236},{"start":1187,"end":1378}]}
+{"prompt_id":"3280","pmcid":"PMC4276527","label":"significantly increased","spans":[{"start":16580,"end":16639},{"start":16580,"end":16725}]}
+{"prompt_id":"3277","pmcid":"PMC4276527","label":"significantly decreased","spans":[{"start":1187,"end":1236},{"start":16580,"end":16724}]}
+{"prompt_id":"3278","pmcid":"PMC4276527","label":"no significant difference","spans":[{"start":1187,"end":1294}]}
+{"prompt_id":"2925","pmcid":"PMC4286912","label":"no significant difference","spans":[{"start":27045,"end":28047},{"start":27086,"end":27483}]}
+{"prompt_id":"2926","pmcid":"PMC4286912","label":"no significant difference","spans":[{"start":1939,"end":2043}]}
+{"prompt_id":"2927","pmcid":"PMC4286912","label":"no significant difference","spans":[{"start":35004,"end":35176}]}
+{"prompt_id":"2924","pmcid":"PMC4286912","label":"no significant difference","spans":[{"start":17836,"end":18001}]}
+{"prompt_id":"10451","pmcid":"PMC4296355","label":"significantly increased","spans":[{"start":12378,"end":12634}]}
+{"prompt_id":"10447","pmcid":"PMC4296355","label":"significantly decreased","spans":[{"start":1180,"end":1322}]}
+{"prompt_id":"10448","pmcid":"PMC4296355","label":"no significant difference","spans":[{"start":1323,"end":1401}]}
+{"prompt_id":"10449","pmcid":"PMC4296355","label":"no significant difference","spans":[{"start":1402,"end":1441}]}
+{"prompt_id":"10450","pmcid":"PMC4296355","label":"no significant difference","spans":[{"start":12378,"end":12634},{"start":12378,"end":12636}]}
+{"prompt_id":"7818","pmcid":"PMC4324646","label":"no significant difference","spans":[{"start":1588,"end":1753},{"start":21442,"end":21672}]}
+{"prompt_id":"10766","pmcid":"PMC4334844","label":"no significant difference","spans":[{"start":13638,"end":13866},{"start":13706,"end":13808}]}
+{"prompt_id":"10767","pmcid":"PMC4334844","label":"no significant difference","spans":[{"start":13638,"end":13866}]}
+{"prompt_id":"7207","pmcid":"PMC4336131","label":"no significant difference","spans":[{"start":1355,"end":1782},{"start":1655,"end":1782}]}
+{"prompt_id":"7208","pmcid":"PMC4336131","label":"no significant difference","spans":[{"start":1355,"end":1527},{"start":11423,"end":11538}]}
+{"prompt_id":"7210","pmcid":"PMC4336131","label":"significantly increased","spans":[{"start":1783,"end":1923}]}
+{"prompt_id":"7206","pmcid":"PMC4336131","label":"significantly increased","spans":[{"start":9782,"end":9918}]}
+{"prompt_id":"7209","pmcid":"PMC4336131","label":"no significant difference","spans":[{"start":11163,"end":11304}]}
+{"prompt_id":"7211","pmcid":"PMC4336131","label":"no significant difference","spans":[{"start":10243,"end":10375}]}
+{"prompt_id":"6324","pmcid":"PMC4344344","label":"no significant difference","spans":[{"start":1781,"end":1904},{"start":1781,"end":1905}]}
+{"prompt_id":"6323","pmcid":"PMC4344344","label":"no significant difference","spans":[{"start":1359,"end":1489}]}
+{"prompt_id":"6326","pmcid":"PMC4344344","label":"no significant difference","spans":[{"start":15971,"end":16253}]}
+{"prompt_id":"6327","pmcid":"PMC4344344","label":"no significant difference","spans":[{"start":16255,"end":16363}]}
+{"prompt_id":"1469","pmcid":"PMC4367028","label":"significantly increased","spans":[{"start":1311,"end":1468},{"start":12410,"end":12738}]}
+{"prompt_id":"1467","pmcid":"PMC4367028","label":"no significant difference","spans":[{"start":11536,"end":11699},{"start":11912,"end":12091}]}
+{"prompt_id":"1470","pmcid":"PMC4367028","label":"significantly increased","spans":[{"start":12739,"end":12879}]}
+{"prompt_id":"1471","pmcid":"PMC4367028","label":"significantly increased","spans":[{"start":12880,"end":12973}]}
+{"prompt_id":"1468","pmcid":"PMC4367028","label":"no significant difference","spans":[{"start":12092,"end":12246}]}
+{"prompt_id":"7907","pmcid":"PMC4389469","label":"significantly increased","spans":[{"start":12345,"end":12634}]}
+{"prompt_id":"7908","pmcid":"PMC4389469","label":"no significant difference","spans":[{"start":11718,"end":12067},{"start":11757,"end":12067}]}
+{"prompt_id":"7906","pmcid":"PMC4389469","label":"significantly increased","spans":[{"start":13148,"end":13394},{"start":13282,"end":13340}]}
+{"prompt_id":"1271","pmcid":"PMC4401879","label":"no significant difference","spans":[{"start":1059,"end":1245},{"start":7653,"end":7848}]}
+{"prompt_id":"1270","pmcid":"PMC4401879","label":"significantly increased","spans":[{"start":1246,"end":1440},{"start":8944,"end":9132}]}
+{"prompt_id":"1987","pmcid":"PMC4415132","label":"significantly increased","spans":[{"start":1162,"end":1334},{"start":6293,"end":6453}]}
+{"prompt_id":"5388","pmcid":"PMC4415997","label":"significantly increased","spans":[{"start":1332,"end":1690},{"start":20136,"end":20446}]}
+{"prompt_id":"5390","pmcid":"PMC4415997","label":"significantly increased","spans":[{"start":1332,"end":1647},{"start":23240,"end":23428}]}
+{"prompt_id":"5391","pmcid":"PMC4415997","label":"no significant difference","spans":[{"start":22006,"end":22338},{"start":22143,"end":22338}]}
+{"prompt_id":"5389","pmcid":"PMC4415997","label":"significantly increased","spans":[{"start":1332,"end":1690},{"start":22620,"end":22859}]}
+{"prompt_id":"5392","pmcid":"PMC4415997","label":"significantly increased","spans":[{"start":25523,"end":25910},{"start":25656,"end":25842}]}
+{"prompt_id":"5866","pmcid":"PMC4424841","label":"no significant difference","spans":[{"start":24576,"end":24651},{"start":24576,"end":24751}]}
+{"prompt_id":"5867","pmcid":"PMC4424841","label":"no significant difference","spans":[{"start":25230,"end":25403},{"start":25327,"end":25611}]}
+{"prompt_id":"5868","pmcid":"PMC4424841","label":"significantly increased","spans":[{"start":26758,"end":27096}]}
+{"prompt_id":"3146","pmcid":"PMC4435250","label":"significantly increased","spans":[{"start":1517,"end":1844},{"start":1518,"end":1844}]}
+{"prompt_id":"3145","pmcid":"PMC4435250","label":"significantly increased","spans":[{"start":1210,"end":1516},{"start":1238,"end":1516}]}
+{"prompt_id":"3147","pmcid":"PMC4435250","label":"significantly decreased","spans":[{"start":23088,"end":23356},{"start":23213,"end":23356}]}
+{"prompt_id":"12066","pmcid":"PMC4439020","label":"significantly increased","spans":[{"start":1344,"end":1484}]}
+{"prompt_id":"12067","pmcid":"PMC4439020","label":"significantly increased","spans":[{"start":1485,"end":1609},{"start":18898,"end":19140}]}
+{"prompt_id":"12068","pmcid":"PMC4439020","label":"significantly decreased","spans":[{"start":23291,"end":23472}]}
+{"prompt_id":"12069","pmcid":"PMC4439020","label":"no significant difference","spans":[{"start":1680,"end":1777},{"start":22170,"end":22351}]}
+{"prompt_id":"2818","pmcid":"PMC4450208","label":"significantly increased","spans":[{"start":31757,"end":31920},{"start":31921,"end":32255},{"start":32256,"end":32517},{"start":32519,"end":32847}]}
+{"prompt_id":"2820","pmcid":"PMC4450208","label":"significantly decreased","spans":[{"start":1234,"end":1449}]}
+{"prompt_id":"2821","pmcid":"PMC4450208","label":"significantly increased","spans":[{"start":1450,"end":1663}]}
+{"prompt_id":"2817","pmcid":"PMC4450208","label":"significantly increased","spans":[{"start":963,"end":1232},{"start":30102,"end":30435}]}
+{"prompt_id":"2819","pmcid":"PMC4450208","label":"significantly increased","spans":[{"start":963,"end":1232},{"start":963,"end":1233}]}
+{"prompt_id":"7844","pmcid":"PMC4483323","label":"significantly decreased","spans":[{"start":9399,"end":9613}]}
+{"prompt_id":"7846","pmcid":"PMC4483323","label":"significantly increased","spans":[{"start":10186,"end":10473},{"start":10188,"end":10493}]}
+{"prompt_id":"8982","pmcid":"PMC4497728","label":"significantly increased","spans":[{"start":1711,"end":1987}]}
+{"prompt_id":"8983","pmcid":"PMC4497728","label":"significantly increased","spans":[{"start":1711,"end":2094},{"start":20001,"end":20274}]}
+{"prompt_id":"8984","pmcid":"PMC4497728","label":"significantly increased","spans":[{"start":1711,"end":2193},{"start":2096,"end":2192}]}
+{"prompt_id":"8985","pmcid":"PMC4497728","label":"significantly increased","spans":[{"start":1711,"end":2261},{"start":2194,"end":2261}]}
+{"prompt_id":"8986","pmcid":"PMC4497728","label":"significantly increased","spans":[{"start":1711,"end":2398},{"start":2266,"end":2398}]}
+{"prompt_id":"8987","pmcid":"PMC4497728","label":"significantly increased","spans":[{"start":1711,"end":2516},{"start":2425,"end":2534}]}
+{"prompt_id":"8988","pmcid":"PMC4497728","label":"no significant difference","spans":[{"start":2536,"end":2658}]}
+{"prompt_id":"8989","pmcid":"PMC4497728","label":"no significant difference","spans":[{"start":2659,"end":2904}]}
+{"prompt_id":"8990","pmcid":"PMC4497728","label":"no significant difference","spans":[{"start":2905,"end":2959}]}
+{"prompt_id":"8624","pmcid":"PMC4508540","label":"no significant difference","spans":[{"start":14110,"end":14278},{"start":14138,"end":14278}]}
+{"prompt_id":"8620","pmcid":"PMC4508540","label":"no significant difference","spans":[{"start":13390,"end":13505},{"start":13392,"end":13600}]}
+{"prompt_id":"8621","pmcid":"PMC4508540","label":"no significant difference","spans":[{"start":13392,"end":13600},{"start":13516,"end":13601}]}
+{"prompt_id":"8622","pmcid":"PMC4508540","label":"no significant difference","spans":[{"start":13392,"end":13504},{"start":13722,"end":13889}]}
+{"prompt_id":"8619","pmcid":"PMC4508540","label":"no significant difference","spans":[{"start":13392,"end":13687},{"start":14138,"end":14278}]}
+{"prompt_id":"8623","pmcid":"PMC4508540","label":"no significant difference","spans":[{"start":13720,"end":14078},{"start":13902,"end":14045}]}
+{"prompt_id":"6086","pmcid":"PMC4513485","label":"significantly decreased","spans":[{"start":14830,"end":15002}]}
+{"prompt_id":"6087","pmcid":"PMC4513485","label":"significantly decreased","spans":[{"start":14830,"end":15002},{"start":14921,"end":15002}]}
+{"prompt_id":"6088","pmcid":"PMC4513485","label":"significantly decreased","spans":[{"start":15003,"end":15133},{"start":15003,"end":15299}]}
+{"prompt_id":"6089","pmcid":"PMC4513485","label":"no significant difference","spans":[{"start":15003,"end":15299}]}
+{"prompt_id":"6090","pmcid":"PMC4513485","label":"significantly decreased","spans":[{"start":1473,"end":1662},{"start":15300,"end":15553}]}
+{"prompt_id":"6091","pmcid":"PMC4513485","label":"significantly decreased","spans":[{"start":17248,"end":17498},{"start":17248,"end":17572}]}
+{"prompt_id":"1524","pmcid":"PMC4518214","label":"significantly increased","spans":[{"start":10742,"end":10855},{"start":10742,"end":11003}]}
+{"prompt_id":"2477","pmcid":"PMC4520847","label":"no significant difference","spans":[{"start":1612,"end":1692},{"start":17917,"end":18024}]}
+{"prompt_id":"3087","pmcid":"PMC4530661","label":"significantly decreased","spans":[{"start":1349,"end":1542},{"start":12067,"end":12375}]}
+{"prompt_id":"3086","pmcid":"PMC4530661","label":"no significant difference","spans":[{"start":1133,"end":1348},{"start":11501,"end":11933}]}
+{"prompt_id":"7831","pmcid":"PMC4541185","label":"significantly increased","spans":[{"start":998,"end":1096},{"start":999,"end":1097}]}
+{"prompt_id":"7832","pmcid":"PMC4541185","label":"significantly increased","spans":[{"start":1098,"end":1221}]}
+{"prompt_id":"7833","pmcid":"PMC4541185","label":"significantly decreased","spans":[{"start":8338,"end":8443}]}
+{"prompt_id":"7834","pmcid":"PMC4541185","label":"significantly increased","spans":[{"start":7859,"end":8030}]}
+{"prompt_id":"7835","pmcid":"PMC4541185","label":"no significant difference","spans":[{"start":1222,"end":1354},{"start":8071,"end":8289}]}
+{"prompt_id":"4290","pmcid":"PMC4558453","label":"significantly increased","spans":[{"start":16464,"end":16669},{"start":16464,"end":16680}]}
+{"prompt_id":"4291","pmcid":"PMC4558453","label":"significantly increased","spans":[{"start":1238,"end":1403},{"start":16822,"end":17010}]}
+{"prompt_id":"4292","pmcid":"PMC4558453","label":"significantly increased","spans":[{"start":17164,"end":17471},{"start":17164,"end":17546}]}
+{"prompt_id":"3635","pmcid":"PMC4558976","label":"no significant difference","spans":[{"start":24648,"end":25022},{"start":24648,"end":25038}]}
+{"prompt_id":"3634","pmcid":"PMC4558976","label":"significantly decreased","spans":[{"start":812,"end":1000}]}
+{"prompt_id":"3636","pmcid":"PMC4558976","label":"significantly decreased","spans":[{"start":34072,"end":34314},{"start":34072,"end":34558}]}
+{"prompt_id":"10414","pmcid":"PMC4598102","label":"significantly decreased","spans":[{"start":985,"end":1292},{"start":1146,"end":1292}]}
+{"prompt_id":"10415","pmcid":"PMC4598102","label":"significantly decreased","spans":[{"start":1293,"end":1446}]}
+{"prompt_id":"10417","pmcid":"PMC4598102","label":"no significant difference","spans":[{"start":1637,"end":1841}]}
+{"prompt_id":"10418","pmcid":"PMC4598102","label":"no significant difference","spans":[{"start":1842,"end":1939}]}
+{"prompt_id":"10416","pmcid":"PMC4598102","label":"significantly decreased","spans":[{"start":1447,"end":1636},{"start":13025,"end":13218}]}
+{"prompt_id":"1462","pmcid":"PMC4600230","label":"no significant difference","spans":[{"start":1185,"end":1359}]}
+{"prompt_id":"1459","pmcid":"PMC4600230","label":"significantly increased","spans":[{"start":18368,"end":18580}]}
+{"prompt_id":"1460","pmcid":"PMC4600230","label":"significantly increased","spans":[{"start":18703,"end":18990},{"start":18703,"end":19061}]}
+{"prompt_id":"1461","pmcid":"PMC4600230","label":"no significant difference","spans":[{"start":18703,"end":19061},{"start":18991,"end":19061}]}
+{"prompt_id":"1458","pmcid":"PMC4600230","label":"significantly increased","spans":[{"start":1360,"end":1538},{"start":17934,"end":18099}]}
+{"prompt_id":"2332","pmcid":"PMC4602159","label":"no significant difference","spans":[{"start":12598,"end":12719}]}
+{"prompt_id":"2331","pmcid":"PMC4602159","label":"significantly increased","spans":[{"start":1517,"end":1659},{"start":12475,"end":12597}]}
+{"prompt_id":"8938","pmcid":"PMC4624894","label":"no significant difference","spans":[{"start":20767,"end":21103},{"start":20988,"end":21102}]}
+{"prompt_id":"8942","pmcid":"PMC4624894","label":"no significant difference","spans":[{"start":19155,"end":19300}]}
+{"prompt_id":"8940","pmcid":"PMC4624894","label":"no significant difference","spans":[{"start":16385,"end":16490}]}
+{"prompt_id":"8939","pmcid":"PMC4624894","label":"no significant difference","spans":[{"start":16221,"end":16383}]}
+{"prompt_id":"8941","pmcid":"PMC4624894","label":"significantly decreased","spans":[{"start":1502,"end":1575},{"start":18816,"end":19000}]}
+{"prompt_id":"4565","pmcid":"PMC4639584","label":"significantly decreased","spans":[{"start":1010,"end":1126},{"start":10105,"end":10720}]}
+{"prompt_id":"4567","pmcid":"PMC4639584","label":"no significant difference","spans":[{"start":11258,"end":11370}]}
+{"prompt_id":"4569","pmcid":"PMC4639584","label":"significantly decreased","spans":[{"start":12316,"end":12524},{"start":12316,"end":12525}]}
+{"prompt_id":"4566","pmcid":"PMC4639584","label":"significantly decreased","spans":[{"start":1127,"end":1338}]}
+{"prompt_id":"4568","pmcid":"PMC4639584","label":"no significant difference","spans":[{"start":11258,"end":11370}]}
+{"prompt_id":"8674","pmcid":"PMC4644305","label":"significantly increased","spans":[{"start":12168,"end":12248}]}
+{"prompt_id":"8673","pmcid":"PMC4644305","label":"no significant difference","spans":[{"start":1325,"end":1469},{"start":12368,"end":12676}]}
+{"prompt_id":"8672","pmcid":"PMC4644305","label":"significantly increased","spans":[{"start":2150,"end":2208},{"start":17206,"end":17372}]}
+{"prompt_id":"8675","pmcid":"PMC4644305","label":"significantly increased","spans":[{"start":2048,"end":2209}]}
+{"prompt_id":"11729","pmcid":"PMC4644613","label":"no significant difference","spans":[{"start":11729,"end":11803},{"start":11729,"end":11965}]}
+{"prompt_id":"11730","pmcid":"PMC4644613","label":"significantly decreased","spans":[{"start":1050,"end":1165},{"start":11436,"end":11589}]}
+{"prompt_id":"2415","pmcid":"PMC4662683","label":"significantly increased","spans":[{"start":1287,"end":1482},{"start":11904,"end":12081}]}
+{"prompt_id":"2416","pmcid":"PMC4662683","label":"significantly decreased","spans":[{"start":1483,"end":1636}]}
+{"prompt_id":"2417","pmcid":"PMC4662683","label":"no significant difference","spans":[{"start":11904,"end":12081}]}
+{"prompt_id":"6847","pmcid":"PMC4663612","label":"no significant difference","spans":[{"start":20980,"end":21108}]}
+{"prompt_id":"6848","pmcid":"PMC4663612","label":"significantly decreased","spans":[{"start":21109,"end":21249}]}
+{"prompt_id":"6849","pmcid":"PMC4663612","label":"significantly decreased","spans":[{"start":21109,"end":21249}]}
+{"prompt_id":"6850","pmcid":"PMC4663612","label":"no significant difference","spans":[{"start":21250,"end":21443}]}
+{"prompt_id":"6851","pmcid":"PMC4663612","label":"no significant difference","spans":[{"start":21250,"end":21443}]}
+{"prompt_id":"6846","pmcid":"PMC4663612","label":"significantly decreased","spans":[{"start":20835,"end":20978},{"start":20835,"end":20979}]}
+{"prompt_id":"5319","pmcid":"PMC4674480","label":"significantly decreased","spans":[{"start":26600,"end":26752},{"start":26600,"end":26753}]}
+{"prompt_id":"5320","pmcid":"PMC4674480","label":"significantly decreased","spans":[{"start":26600,"end":26752},{"start":26600,"end":26753}]}
+{"prompt_id":"5318","pmcid":"PMC4674480","label":"significantly decreased","spans":[{"start":1378,"end":1676},{"start":26600,"end":26752}]}
+{"prompt_id":"5322","pmcid":"PMC4674480","label":"significantly decreased","spans":[{"start":1677,"end":1858},{"start":27927,"end":28091}]}
+{"prompt_id":"5323","pmcid":"PMC4674480","label":"no significant difference","spans":[{"start":28210,"end":28405}]}
+{"prompt_id":"11803","pmcid":"PMC4712164","label":"no significant difference","spans":[{"start":1216,"end":1350}]}
+{"prompt_id":"11804","pmcid":"PMC4712164","label":"no significant difference","spans":[{"start":1216,"end":1463}]}
+{"prompt_id":"11805","pmcid":"PMC4712164","label":"no significant difference","spans":[{"start":9845,"end":10012}]}
+{"prompt_id":"11806","pmcid":"PMC4712164","label":"no significant difference","spans":[{"start":1464,"end":1534}]}
+{"prompt_id":"1328","pmcid":"PMC4716419","label":"significantly decreased","spans":[{"start":19902,"end":20108}]}
+{"prompt_id":"1331","pmcid":"PMC4716419","label":"no significant difference","spans":[{"start":1608,"end":1794}]}
+{"prompt_id":"1330","pmcid":"PMC4716419","label":"no significant difference","spans":[{"start":1432,"end":1607}]}
+{"prompt_id":"1329","pmcid":"PMC4716419","label":"significantly decreased","spans":[{"start":1274,"end":1431},{"start":15934,"end":16138}]}
+{"prompt_id":"4062","pmcid":"PMC4717319","label":"significantly decreased","spans":[{"start":1097,"end":1344},{"start":1124,"end":1343}]}
+{"prompt_id":"4063","pmcid":"PMC4717319","label":"no significant difference","spans":[{"start":24261,"end":24527},{"start":24410,"end":24527}]}
+{"prompt_id":"4061","pmcid":"PMC4717319","label":"significantly increased","spans":[{"start":1097,"end":1344}]}
+{"prompt_id":"13510","pmcid":"PMC4717613","label":"significantly decreased","spans":[{"start":1539,"end":1793}]}
+{"prompt_id":"13511","pmcid":"PMC4717613","label":"significantly decreased","spans":[{"start":1794,"end":1921},{"start":14483,"end":15062}]}
+{"prompt_id":"13512","pmcid":"PMC4717613","label":"significantly decreased","spans":[{"start":1922,"end":2061},{"start":15064,"end":15199}]}
+{"prompt_id":"13790","pmcid":"PMC4733100","label":"significantly increased","spans":[{"start":869,"end":1162}]}
+{"prompt_id":"13791","pmcid":"PMC4733100","label":"no significant difference","spans":[{"start":904,"end":1224}]}
+{"prompt_id":"13792","pmcid":"PMC4733100","label":"significantly increased","spans":[{"start":1254,"end":1433}]}
+{"prompt_id":"13793","pmcid":"PMC4733100","label":"no significant difference","spans":[{"start":1255,"end":1534}]}
+{"prompt_id":"13605","pmcid":"PMC4733105","label":"no significant difference","spans":[{"start":20456,"end":20587}]}
+{"prompt_id":"13606","pmcid":"PMC4733105","label":"significantly increased","spans":[{"start":21835,"end":22172},{"start":21954,"end":22173}]}
+{"prompt_id":"5492","pmcid":"PMC4733270","label":"significantly increased","spans":[{"start":1163,"end":1346}]}
+{"prompt_id":"5494","pmcid":"PMC4733270","label":"significantly increased","spans":[{"start":18076,"end":18553}]}
+{"prompt_id":"5493","pmcid":"PMC4733270","label":"significantly increased","spans":[{"start":1164,"end":1344}]}
+{"prompt_id":"7202","pmcid":"PMC4744955","label":"significantly decreased","spans":[{"start":21653,"end":21864}]}
+{"prompt_id":"7204","pmcid":"PMC4744955","label":"significantly decreased","spans":[{"start":23487,"end":23693}]}
+{"prompt_id":"7205","pmcid":"PMC4744955","label":"no significant difference","spans":[{"start":25476,"end":25579}]}
+{"prompt_id":"7201","pmcid":"PMC4744955","label":"significantly decreased","spans":[{"start":21248,"end":21642}]}
+{"prompt_id":"7203","pmcid":"PMC4744955","label":"no significant difference","spans":[{"start":23694,"end":24213}]}
+{"prompt_id":"13837","pmcid":"PMC4745915","label":"no significant difference","spans":[{"start":22313,"end":22640}]}
+{"prompt_id":"13838","pmcid":"PMC4745915","label":"no significant difference","spans":[{"start":25506,"end":25782},{"start":25519,"end":25667}]}
+{"prompt_id":"13839","pmcid":"PMC4745915","label":"no significant difference","spans":[{"start":26434,"end":26588},{"start":26434,"end":26589}]}
+{"prompt_id":"13840","pmcid":"PMC4745915","label":"no significant difference","spans":[{"start":28925,"end":29171},{"start":28925,"end":29189}]}
+{"prompt_id":"4055","pmcid":"PMC4755968","label":"significantly increased","spans":[{"start":879,"end":975}]}
+{"prompt_id":"4056","pmcid":"PMC4755968","label":"no significant difference","spans":[{"start":15222,"end":15397},{"start":15227,"end":15397}]}
+{"prompt_id":"4057","pmcid":"PMC4755968","label":"no significant difference","spans":[{"start":15947,"end":16042}]}
+{"prompt_id":"4058","pmcid":"PMC4755968","label":"significantly increased","spans":[{"start":16087,"end":16267},{"start":16087,"end":16269}]}
+{"prompt_id":"4059","pmcid":"PMC4755968","label":"significantly decreased","spans":[{"start":15683,"end":15817}]}
+{"prompt_id":"2523","pmcid":"PMC4759876","label":"significantly decreased","spans":[{"start":10951,"end":11140}]}
+{"prompt_id":"2524","pmcid":"PMC4759876","label":"significantly decreased","spans":[{"start":11141,"end":11326}]}
+{"prompt_id":"2525","pmcid":"PMC4759876","label":"significantly increased","spans":[{"start":11327,"end":11498}]}
+{"prompt_id":"2526","pmcid":"PMC4759876","label":"significantly decreased","spans":[{"start":1487,"end":1651},{"start":11774,"end":11961}]}
+{"prompt_id":"11994","pmcid":"PMC4771973","label":"significantly decreased","spans":[{"start":23065,"end":23177}]}
+{"prompt_id":"11995","pmcid":"PMC4771973","label":"significantly decreased","spans":[{"start":1299,"end":1601}]}
+{"prompt_id":"11996","pmcid":"PMC4771973","label":"significantly decreased","spans":[{"start":1602,"end":1707}]}
+{"prompt_id":"11997","pmcid":"PMC4771973","label":"significantly increased","spans":[{"start":1708,"end":1932}]}
+{"prompt_id":"10223","pmcid":"PMC4779585","label":"no significant difference","spans":[{"start":1690,"end":1816}]}
+{"prompt_id":"10225","pmcid":"PMC4779585","label":"significantly increased","spans":[{"start":24580,"end":24890},{"start":24580,"end":24906},{"start":24906,"end":25307}]}
+{"prompt_id":"10222","pmcid":"PMC4779585","label":"no significant difference","spans":[{"start":1598,"end":1689}]}
+{"prompt_id":"10224","pmcid":"PMC4779585","label":"no significant difference","spans":[{"start":1690,"end":1816}]}
+{"prompt_id":"10220","pmcid":"PMC4779585","label":"no significant difference","spans":[{"start":1416,"end":1597},{"start":24065,"end":24208}]}
+{"prompt_id":"10221","pmcid":"PMC4779585","label":"no significant difference","spans":[{"start":1416,"end":1596},{"start":1432,"end":1597}]}
+{"prompt_id":"7087","pmcid":"PMC4803206","label":"significantly increased","spans":[{"start":10546,"end":10991},{"start":17921,"end":18026}]}
+{"prompt_id":"7084","pmcid":"PMC4803206","label":"no significant difference","spans":[{"start":15916,"end":15991}]}
+{"prompt_id":"7085","pmcid":"PMC4803206","label":"significantly increased","spans":[{"start":1162,"end":1398}]}
+{"prompt_id":"7086","pmcid":"PMC4803206","label":"significantly increased","spans":[{"start":13552,"end":13654}]}
+{"prompt_id":"13485","pmcid":"PMC4815896","label":"significantly decreased","spans":[{"start":2084,"end":2206},{"start":2092,"end":2205}]}
+{"prompt_id":"13486","pmcid":"PMC4815896","label":"no significant difference","spans":[{"start":14471,"end":14557}]}
+{"prompt_id":"3948","pmcid":"PMC4824463","label":"no significant difference","spans":[{"start":1297,"end":1525},{"start":1299,"end":1526}]}
+{"prompt_id":"3949","pmcid":"PMC4824463","label":"no significant difference","spans":[{"start":1079,"end":1298},{"start":22751,"end":23110}]}
+{"prompt_id":"3951","pmcid":"PMC4824463","label":"no significant difference","spans":[{"start":26305,"end":26453}]}
+{"prompt_id":"3947","pmcid":"PMC4824463","label":"significantly decreased","spans":[{"start":1667,"end":1759}]}
+{"prompt_id":"3950","pmcid":"PMC4824463","label":"no significant difference","spans":[{"start":1527,"end":1666},{"start":25394,"end":25582}]}
+{"prompt_id":"5792","pmcid":"PMC4825255","label":"no significant difference","spans":[{"start":1134,"end":1480},{"start":1349,"end":1481}]}
+{"prompt_id":"5793","pmcid":"PMC4825255","label":"no significant difference","spans":[{"start":1134,"end":1481},{"start":12749,"end":12821}]}
+{"prompt_id":"5794","pmcid":"PMC4825255","label":"significantly decreased","spans":[{"start":1482,"end":1630}]}
+{"prompt_id":"5795","pmcid":"PMC4825255","label":"significantly decreased","spans":[{"start":13000,"end":13047}]}
+{"prompt_id":"5790","pmcid":"PMC4825255","label":"significantly decreased","spans":[{"start":989,"end":1133},{"start":12244,"end":12386}]}
+{"prompt_id":"5791","pmcid":"PMC4825255","label":"significantly decreased","spans":[{"start":1134,"end":1348},{"start":1154,"end":1348}]}
+{"prompt_id":"3101","pmcid":"PMC4830045","label":"no significant difference","spans":[{"start":1352,"end":1455}]}
+{"prompt_id":"3100","pmcid":"PMC4830045","label":"significantly increased","spans":[{"start":9846,"end":9972},{"start":9901,"end":9972}]}
+{"prompt_id":"3187","pmcid":"PMC4836241","label":"significantly increased","spans":[{"start":1726,"end":1879}]}
+{"prompt_id":"3190","pmcid":"PMC4836241","label":"significantly increased","spans":[{"start":2478,"end":2584}]}
+{"prompt_id":"3191","pmcid":"PMC4836241","label":"significantly decreased","spans":[{"start":2478,"end":2645}]}
+{"prompt_id":"3186","pmcid":"PMC4836241","label":"significantly increased","spans":[{"start":1504,"end":1725},{"start":15375,"end":15542}]}
+{"prompt_id":"3189","pmcid":"PMC4836241","label":"significantly decreased","spans":[{"start":2280,"end":2476},{"start":2280,"end":2477}]}
+{"prompt_id":"3192","pmcid":"PMC4836241","label":"significantly increased","spans":[{"start":2646,"end":2772}]}
+{"prompt_id":"3188","pmcid":"PMC4836241","label":"no significant difference","spans":[{"start":1726,"end":2131},{"start":15853,"end":15980}]}
+{"prompt_id":"12709","pmcid":"PMC4836696","label":"significantly increased","spans":[{"start":24127,"end":24370}]}
+{"prompt_id":"12710","pmcid":"PMC4836696","label":"no significant difference","spans":[{"start":24371,"end":24554},{"start":24371,"end":24615}]}
+{"prompt_id":"9854","pmcid":"PMC4837927","label":"significantly decreased","spans":[{"start":9405,"end":9813}]}
+{"prompt_id":"9855","pmcid":"PMC4837927","label":"significantly decreased","spans":[{"start":9405,"end":9813}]}
+{"prompt_id":"9856","pmcid":"PMC4837927","label":"significantly increased","spans":[{"start":1260,"end":1561},{"start":9405,"end":9813}]}
+{"prompt_id":"9270","pmcid":"PMC4868921","label":"significantly increased","spans":[{"start":1171,"end":1411},{"start":1209,"end":1412}]}
+{"prompt_id":"9271","pmcid":"PMC4868921","label":"significantly increased","spans":[{"start":1171,"end":1516},{"start":1413,"end":1601}]}
+{"prompt_id":"9272","pmcid":"PMC4868921","label":"significantly increased","spans":[{"start":1209,"end":1601},{"start":1413,"end":1601}]}
+{"prompt_id":"9269","pmcid":"PMC4868921","label":"significantly increased","spans":[{"start":1171,"end":1411}]}
+{"prompt_id":"9274","pmcid":"PMC4868921","label":"significantly increased","spans":[{"start":29204,"end":29526}]}
+{"prompt_id":"9273","pmcid":"PMC4868921","label":"significantly increased","spans":[{"start":1602,"end":1819}]}
+{"prompt_id":"10665","pmcid":"PMC4870813","label":"significantly increased","spans":[{"start":1311,"end":1478},{"start":1311,"end":1479}]}
+{"prompt_id":"10664","pmcid":"PMC4870813","label":"no significant difference","spans":[{"start":27807,"end":28127}]}
+{"prompt_id":"10178","pmcid":"PMC4872285","label":"significantly decreased","spans":[{"start":843,"end":1125},{"start":843,"end":1257}]}
+{"prompt_id":"10175","pmcid":"PMC4872285","label":"significantly decreased","spans":[{"start":843,"end":1125},{"start":1490,"end":1648}]}
+{"prompt_id":"10176","pmcid":"PMC4872285","label":"significantly decreased","spans":[{"start":843,"end":1125},{"start":1490,"end":1648}]}
+{"prompt_id":"10177","pmcid":"PMC4872285","label":"significantly decreased","spans":[{"start":843,"end":1125},{"start":843,"end":1126}]}
+{"prompt_id":"10179","pmcid":"PMC4872285","label":"significantly decreased","spans":[{"start":1490,"end":1763},{"start":1490,"end":1764}]}
+{"prompt_id":"10180","pmcid":"PMC4872285","label":"no significant difference","spans":[{"start":20464,"end":20637}]}
+{"prompt_id":"1484","pmcid":"PMC4881089","label":"significantly increased","spans":[{"start":10923,"end":11227},{"start":10924,"end":11227}]}
+{"prompt_id":"1482","pmcid":"PMC4881089","label":"significantly decreased","spans":[{"start":10211,"end":10516}]}
+{"prompt_id":"1485","pmcid":"PMC4881089","label":"no significant difference","spans":[{"start":11290,"end":11470}]}
+{"prompt_id":"1483","pmcid":"PMC4881089","label":"no significant difference","spans":[{"start":10518,"end":10755}]}
+{"prompt_id":"13890","pmcid":"PMC4889182","label":"no significant difference","spans":[{"start":14636,"end":14812}]}
+{"prompt_id":"7255","pmcid":"PMC4889193","label":"significantly increased","spans":[{"start":1338,"end":1616},{"start":1464,"end":1616}]}
+{"prompt_id":"7251","pmcid":"PMC4889193","label":"no significant difference","spans":[{"start":1207,"end":1337}]}
+{"prompt_id":"7252","pmcid":"PMC4889193","label":"no significant difference","spans":[{"start":1207,"end":1336},{"start":1207,"end":1337}]}
+{"prompt_id":"7253","pmcid":"PMC4889193","label":"no significant difference","spans":[{"start":1207,"end":1337}]}
+{"prompt_id":"7254","pmcid":"PMC4889193","label":"significantly increased","spans":[{"start":1338,"end":1463},{"start":24527,"end":24741}]}
+{"prompt_id":"7256","pmcid":"PMC4889193","label":"significantly increased","spans":[{"start":837,"end":995},{"start":1464,"end":1616}]}
+{"prompt_id":"9702","pmcid":"PMC4893758","label":"significantly decreased","spans":[{"start":974,"end":1075},{"start":976,"end":1235}]}
+{"prompt_id":"9705","pmcid":"PMC4893758","label":"significantly increased","spans":[{"start":976,"end":1234},{"start":976,"end":1235}]}
+{"prompt_id":"9703","pmcid":"PMC4893758","label":"significantly decreased","spans":[{"start":976,"end":1235}]}
+{"prompt_id":"9706","pmcid":"PMC4893758","label":"no significant difference","spans":[{"start":10307,"end":10373},{"start":10307,"end":10374}]}
+{"prompt_id":"9704","pmcid":"PMC4893758","label":"significantly decreased","spans":[{"start":976,"end":1235}]}
+{"prompt_id":"9707","pmcid":"PMC4893758","label":"no significant difference","spans":[{"start":10375,"end":10513}]}
+{"prompt_id":"10998","pmcid":"PMC4904283","label":"significantly decreased","spans":[{"start":15948,"end":16137},{"start":15948,"end":16301},{"start":16351,"end":16537}]}
+{"prompt_id":"10997","pmcid":"PMC4904283","label":"significantly increased","spans":[{"start":15948,"end":16301},{"start":22485,"end":22649}]}
+{"prompt_id":"10999","pmcid":"PMC4904283","label":"significantly decreased","spans":[{"start":767,"end":966},{"start":15948,"end":16301},{"start":24070,"end":24234},{"start":30723,"end":30725}]}
+{"prompt_id":"11000","pmcid":"PMC4904283","label":"significantly decreased","spans":[{"start":15948,"end":16301}]}
+{"prompt_id":"13407","pmcid":"PMC4914313","label":"no significant difference","spans":[{"start":1414,"end":1573}]}
+{"prompt_id":"13408","pmcid":"PMC4914313","label":"no significant difference","spans":[{"start":7281,"end":7553}]}
+{"prompt_id":"2799","pmcid":"PMC4918317","label":"significantly increased","spans":[{"start":7736,"end":7949},{"start":7736,"end":7950}]}
+{"prompt_id":"2801","pmcid":"PMC4918317","label":"significantly decreased","spans":[{"start":8762,"end":9057},{"start":9122,"end":9220}]}
+{"prompt_id":"2800","pmcid":"PMC4918317","label":"significantly increased","spans":[{"start":7736,"end":7950},{"start":8485,"end":8761}]}
+{"prompt_id":"938","pmcid":"PMC4918678","label":"no significant difference","spans":[{"start":14875,"end":14900},{"start":14904,"end":14922},{"start":14926,"end":14931}]}
+{"prompt_id":"939","pmcid":"PMC4918678","label":"no significant difference","spans":[{"start":16251,"end":16276},{"start":16280,"end":16298},{"start":16302,"end":16307}]}
+{"prompt_id":"936","pmcid":"PMC4918678","label":"no significant difference","spans":[{"start":14731,"end":14756},{"start":14760,"end":14778},{"start":14783,"end":14788}]}
+{"prompt_id":"940","pmcid":"PMC4918678","label":"no significant difference","spans":[{"start":16402,"end":16426},{"start":16430,"end":16447},{"start":16451,"end":16456}]}
+{"prompt_id":"937","pmcid":"PMC4918678","label":"no significant difference","spans":[{"start":15014,"end":15039},{"start":15043,"end":15060},{"start":15064,"end":15069}]}
+{"prompt_id":"6939","pmcid":"PMC4968528","label":"significantly decreased","spans":[{"start":7131,"end":7334},{"start":7246,"end":7334}]}
+{"prompt_id":"6940","pmcid":"PMC4968528","label":"significantly decreased","spans":[{"start":7131,"end":7244},{"start":7131,"end":7334}]}
+{"prompt_id":"6937","pmcid":"PMC4968528","label":"significantly decreased","spans":[{"start":7131,"end":7244},{"start":7131,"end":7245}]}
+{"prompt_id":"6938","pmcid":"PMC4968528","label":"no significant difference","spans":[{"start":7336,"end":7549},{"start":7446,"end":7550}]}
+{"prompt_id":"6941","pmcid":"PMC4968528","label":"significantly increased","spans":[{"start":1060,"end":1184},{"start":1185,"end":1234},{"start":7666,"end":7752}]}
+{"prompt_id":"7752","pmcid":"PMC4990278","label":"significantly increased","spans":[{"start":15163,"end":15281}]}
+{"prompt_id":"7750","pmcid":"PMC4990278","label":"no significant difference","spans":[{"start":13655,"end":13755},{"start":13657,"end":13754}]}
+{"prompt_id":"7751","pmcid":"PMC4990278","label":"no significant difference","spans":[{"start":14605,"end":14698}]}
+{"prompt_id":"9581","pmcid":"PMC4990534","label":"no significant difference","spans":[{"start":19648,"end":19794},{"start":20238,"end":20437}]}
+{"prompt_id":"9582","pmcid":"PMC4990534","label":"significantly decreased","spans":[{"start":22868,"end":23080}]}
+{"prompt_id":"9580","pmcid":"PMC4990534","label":"no significant difference","spans":[{"start":18412,"end":18516}]}
+{"prompt_id":"9772","pmcid":"PMC5040733","label":"significantly decreased","spans":[{"start":1229,"end":1450},{"start":1238,"end":1451}]}
+{"prompt_id":"9773","pmcid":"PMC5040733","label":"no significant difference","spans":[{"start":1452,"end":1516},{"start":21805,"end":21936}]}
+{"prompt_id":"9774","pmcid":"PMC5040733","label":"no significant difference","spans":[{"start":22416,"end":22655},{"start":22416,"end":22656}]}
+{"prompt_id":"9775","pmcid":"PMC5040733","label":"no significant difference","spans":[{"start":23177,"end":23402},{"start":23290,"end":23402}]}
+{"prompt_id":"3012","pmcid":"PMC5043523","label":"no significant difference","spans":[{"start":1292,"end":1501},{"start":19047,"end":19393}]}
+{"prompt_id":"10634","pmcid":"PMC5047648","label":"significantly increased","spans":[{"start":32416,"end":32604},{"start":32429,"end":32596}]}
+{"prompt_id":"10630","pmcid":"PMC5047648","label":"significantly increased","spans":[{"start":32429,"end":32596}]}
+{"prompt_id":"10632","pmcid":"PMC5047648","label":"significantly increased","spans":[{"start":1284,"end":1395}]}
+{"prompt_id":"10633","pmcid":"PMC5047648","label":"significantly increased","spans":[{"start":1284,"end":1395},{"start":1284,"end":1396}]}
+{"prompt_id":"10631","pmcid":"PMC5047648","label":"significantly increased","spans":[{"start":1284,"end":1395}]}
+{"prompt_id":"8977","pmcid":"PMC5051624","label":"no significant difference","spans":[{"start":6387,"end":6484},{"start":6389,"end":6495}]}
+{"prompt_id":"8978","pmcid":"PMC5051624","label":"no significant difference","spans":[{"start":6301,"end":6387},{"start":6301,"end":6388}]}
+{"prompt_id":"8979","pmcid":"PMC5051624","label":"no significant difference","spans":[{"start":6496,"end":6637},{"start":6496,"end":6648}]}
+{"prompt_id":"8980","pmcid":"PMC5051624","label":"significantly increased","spans":[{"start":1239,"end":1410}]}
+{"prompt_id":"8981","pmcid":"PMC5051624","label":"no significant difference","spans":[{"start":1411,"end":1533}]}
+{"prompt_id":"2540","pmcid":"PMC5057302","label":"no significant difference","spans":[{"start":18045,"end":18214}]}
+{"prompt_id":"2536","pmcid":"PMC5057302","label":"significantly increased","spans":[{"start":15521,"end":15654},{"start":15521,"end":15722}]}
+{"prompt_id":"2538","pmcid":"PMC5057302","label":"significantly increased","spans":[{"start":16245,"end":16519},{"start":16359,"end":16519}]}
+{"prompt_id":"2539","pmcid":"PMC5057302","label":"significantly increased","spans":[{"start":17179,"end":17321}]}
+{"prompt_id":"2537","pmcid":"PMC5057302","label":"no significant difference","spans":[{"start":15521,"end":15722}]}
+{"prompt_id":"3517","pmcid":"PMC5061809","label":"significantly increased","spans":[{"start":19386,"end":19649}]}
+{"prompt_id":"3518","pmcid":"PMC5061809","label":"significantly increased","spans":[{"start":19650,"end":19813}]}
+{"prompt_id":"3519","pmcid":"PMC5061809","label":"significantly increased","spans":[{"start":19916,"end":20121},{"start":19918,"end":20121}]}
+{"prompt_id":"3520","pmcid":"PMC5061809","label":"significantly increased","spans":[{"start":26545,"end":26584},{"start":30211,"end":30872},{"start":30421,"end":30658}]}
+{"prompt_id":"617","pmcid":"PMC5062234","label":"significantly decreased","spans":[{"start":1643,"end":1834},{"start":14041,"end":14485}]}
+{"prompt_id":"615","pmcid":"PMC5062234","label":"no significant difference","spans":[{"start":1348,"end":1501}]}
+{"prompt_id":"616","pmcid":"PMC5062234","label":"significantly decreased","spans":[{"start":1502,"end":1642}]}
+{"prompt_id":"13454","pmcid":"PMC5066860","label":"significantly decreased","spans":[{"start":1068,"end":1257}]}
+{"prompt_id":"13455","pmcid":"PMC5066860","label":"significantly increased","spans":[{"start":1068,"end":1553}]}
+{"prompt_id":"13787","pmcid":"PMC5093191","label":"significantly increased","spans":[{"start":978,"end":1334}]}
+{"prompt_id":"13788","pmcid":"PMC5093191","label":"significantly decreased","spans":[{"start":1335,"end":1503}]}
+{"prompt_id":"6401","pmcid":"PMC5133722","label":"no significant difference","spans":[{"start":6014,"end":6087},{"start":6014,"end":6187}]}
+{"prompt_id":"6400","pmcid":"PMC5133722","label":"significantly decreased","spans":[{"start":7186,"end":7367}]}
+{"prompt_id":"4014","pmcid":"PMC5153622","label":"significantly increased","spans":[{"start":15452,"end":15751},{"start":15466,"end":15751}]}
+{"prompt_id":"4011","pmcid":"PMC5153622","label":"significantly increased","spans":[{"start":15084,"end":15223}]}
+{"prompt_id":"4012","pmcid":"PMC5153622","label":"significantly decreased","spans":[{"start":15452,"end":15751}]}
+{"prompt_id":"4013","pmcid":"PMC5153622","label":"significantly increased","spans":[{"start":13953,"end":14099},{"start":15452,"end":15751}]}
+{"prompt_id":"4015","pmcid":"PMC5153622","label":"significantly increased","spans":[{"start":13953,"end":14246},{"start":16738,"end":16960},{"start":16738,"end":16961}]}
+{"prompt_id":"4016","pmcid":"PMC5153622","label":"no significant difference","spans":[{"start":888,"end":1216}]}
+{"prompt_id":"12541","pmcid":"PMC5155184","label":"no significant difference","spans":[{"start":11305,"end":11419}]}
+{"prompt_id":"12542","pmcid":"PMC5155184","label":"significantly increased","spans":[{"start":960,"end":1090}]}
+{"prompt_id":"3572","pmcid":"PMC5176312","label":"significantly increased","spans":[{"start":30840,"end":31046},{"start":30923,"end":31046}]}
+{"prompt_id":"3571","pmcid":"PMC5176312","label":"significantly increased","spans":[{"start":959,"end":1140},{"start":25878,"end":25974}]}
+{"prompt_id":"3569","pmcid":"PMC5176312","label":"no significant difference","spans":[{"start":5700,"end":5766},{"start":23486,"end":23609}]}
+{"prompt_id":"1323","pmcid":"PMC5236513","label":"no significant difference","spans":[{"start":15903,"end":16143}]}
+{"prompt_id":"1324","pmcid":"PMC5236513","label":"significantly increased","spans":[{"start":18213,"end":18389},{"start":18213,"end":18549}]}
+{"prompt_id":"1325","pmcid":"PMC5236513","label":"significantly increased","spans":[{"start":2070,"end":2308}]}
+{"prompt_id":"6745","pmcid":"PMC5244277","label":"significantly increased","spans":[{"start":1056,"end":1275}]}
+{"prompt_id":"6743","pmcid":"PMC5244277","label":"significantly increased","spans":[{"start":929,"end":1014},{"start":929,"end":1015}]}
+{"prompt_id":"6744","pmcid":"PMC5244277","label":"significantly increased","spans":[{"start":1056,"end":1173},{"start":13442,"end":13593}]}
+{"prompt_id":"6746","pmcid":"PMC5244277","label":"significantly increased","spans":[{"start":1054,"end":1240},{"start":1056,"end":1275}]}
+{"prompt_id":"6747","pmcid":"PMC5244277","label":"significantly increased","spans":[{"start":1056,"end":1274},{"start":1056,"end":1275}]}
+{"prompt_id":"7614","pmcid":"PMC5245138","label":"significantly increased","spans":[{"start":10876,"end":11255},{"start":11042,"end":11268}]}
+{"prompt_id":"7611","pmcid":"PMC5245138","label":"significantly decreased","spans":[{"start":10153,"end":10300},{"start":10153,"end":10311}]}
+{"prompt_id":"7612","pmcid":"PMC5245138","label":"significantly increased","spans":[{"start":1168,"end":1386},{"start":10541,"end":10797}]}
+{"prompt_id":"7613","pmcid":"PMC5245138","label":"significantly decreased","spans":[{"start":1168,"end":1386},{"start":10541,"end":10797}]}
+{"prompt_id":"7615","pmcid":"PMC5245138","label":"significantly increased","spans":[{"start":1664,"end":1847},{"start":11327,"end":11539}]}
+{"prompt_id":"4352","pmcid":"PMC5292014","label":"significantly increased","spans":[{"start":2148,"end":2532},{"start":2149,"end":2403},{"start":2942,"end":3082}]}
+{"prompt_id":"4353","pmcid":"PMC5292014","label":"no significant difference","spans":[{"start":21814,"end":22059}]}
+{"prompt_id":"2321","pmcid":"PMC5300822","label":"significantly increased","spans":[{"start":1393,"end":1683},{"start":6887,"end":7074},{"start":7614,"end":7989},{"start":8291,"end":8627}]}
+{"prompt_id":"916","pmcid":"PMC5332489","label":"no significant difference","spans":[{"start":1193,"end":1397},{"start":1193,"end":1398},{"start":6971,"end":7218},{"start":7459,"end":7715}]}
+{"prompt_id":"11380","pmcid":"PMC535900","label":"significantly decreased","spans":[{"start":8500,"end":8686},{"start":8564,"end":8686}]}
+{"prompt_id":"11381","pmcid":"PMC535900","label":"significantly increased","spans":[{"start":8328,"end":8397}]}
+{"prompt_id":"3063","pmcid":"PMC5377263","label":"significantly increased","spans":[{"start":842,"end":991},{"start":8158,"end":8357}]}
+{"prompt_id":"3067","pmcid":"PMC5377263","label":"no significant difference","spans":[{"start":8878,"end":9076}]}
+{"prompt_id":"3064","pmcid":"PMC5377263","label":"significantly increased","spans":[{"start":842,"end":1090},{"start":8416,"end":8596}]}
+{"prompt_id":"3066","pmcid":"PMC5377263","label":"significantly increased","spans":[{"start":842,"end":991},{"start":1091,"end":1157},{"start":8647,"end":8809}]}
+{"prompt_id":"3065","pmcid":"PMC5377263","label":"significantly decreased","spans":[{"start":8416,"end":8584},{"start":8500,"end":8596}]}
+{"prompt_id":"7274","pmcid":"PMC5381869","label":"significantly increased","spans":[{"start":19017,"end":19094},{"start":22006,"end":22500}]}
+{"prompt_id":"7269","pmcid":"PMC5381869","label":"significantly increased","spans":[{"start":1457,"end":1548}]}
+{"prompt_id":"7273","pmcid":"PMC5381869","label":"significantly increased","spans":[{"start":1457,"end":1548}]}
+{"prompt_id":"7271","pmcid":"PMC5381869","label":"significantly increased","spans":[{"start":18726,"end":19016},{"start":23887,"end":24121}]}
+{"prompt_id":"11894","pmcid":"PMC5388694","label":"significantly increased","spans":[{"start":27104,"end":27566}]}
+{"prompt_id":"11895","pmcid":"PMC5388694","label":"significantly increased","spans":[{"start":33177,"end":33363}]}
+{"prompt_id":"11896","pmcid":"PMC5388694","label":"significantly decreased","spans":[{"start":32011,"end":32406}]}
+{"prompt_id":"11897","pmcid":"PMC5388694","label":"significantly decreased","spans":[{"start":34139,"end":34496}]}
+{"prompt_id":"6379","pmcid":"PMC5404432","label":"significantly decreased","spans":[{"start":1329,"end":1437}]}
+{"prompt_id":"6381","pmcid":"PMC5404432","label":"no significant difference","spans":[{"start":13828,"end":14037},{"start":13828,"end":14038}]}
+{"prompt_id":"6380","pmcid":"PMC5404432","label":"no significant difference","spans":[{"start":12395,"end":12485},{"start":12395,"end":12605}]}
+{"prompt_id":"8229","pmcid":"PMC5409660","label":"no significant difference","spans":[{"start":1533,"end":1609}]}
+{"prompt_id":"8226","pmcid":"PMC5409660","label":"no significant difference","spans":[{"start":1329,"end":1531},{"start":1329,"end":1610}]}
+{"prompt_id":"8228","pmcid":"PMC5409660","label":"significantly increased","spans":[{"start":1329,"end":1610},{"start":1533,"end":1609}]}
+{"prompt_id":"8230","pmcid":"PMC5409660","label":"significantly increased","spans":[{"start":1667,"end":1816},{"start":16334,"end":16456},{"start":16334,"end":16468}]}
+{"prompt_id":"3331","pmcid":"PMC5410668","label":"significantly increased","spans":[{"start":15867,"end":16128},{"start":16130,"end":16415}]}
+{"prompt_id":"3329","pmcid":"PMC5410668","label":"significantly increased","spans":[{"start":11830,"end":12036},{"start":11832,"end":12104}]}
+{"prompt_id":"3330","pmcid":"PMC5410668","label":"significantly increased","spans":[{"start":15295,"end":15547}]}
+{"prompt_id":"3332","pmcid":"PMC5410668","label":"significantly increased","spans":[{"start":16409,"end":17027},{"start":16415,"end":16706}]}
+{"prompt_id":"13163","pmcid":"PMC5411411","label":"significantly decreased","spans":[{"start":1833,"end":1918}]}
+{"prompt_id":"13164","pmcid":"PMC5411411","label":"significantly decreased","spans":[{"start":1919,"end":2019}]}
+{"prompt_id":"13165","pmcid":"PMC5411411","label":"significantly decreased","spans":[{"start":1919,"end":2095}]}
+{"prompt_id":"13166","pmcid":"PMC5411411","label":"significantly decreased","spans":[{"start":2096,"end":2179}]}
+{"prompt_id":"6791","pmcid":"PMC5426394","label":"significantly decreased","spans":[{"start":1216,"end":1310},{"start":8249,"end":8405}]}
+{"prompt_id":"6792","pmcid":"PMC5426394","label":"significantly increased","spans":[{"start":1311,"end":1379}]}
+{"prompt_id":"6795","pmcid":"PMC5426394","label":"no significant difference","spans":[{"start":8331,"end":8405}]}
+{"prompt_id":"6789","pmcid":"PMC5426394","label":"significantly increased","spans":[{"start":1108,"end":1214},{"start":1108,"end":1215}]}
+{"prompt_id":"6790","pmcid":"PMC5426394","label":"significantly increased","spans":[{"start":1108,"end":1214},{"start":1108,"end":1215}]}
+{"prompt_id":"6793","pmcid":"PMC5426394","label":"no significant difference","spans":[{"start":1456,"end":1630},{"start":9452,"end":9531}]}
+{"prompt_id":"6794","pmcid":"PMC5426394","label":"no significant difference","spans":[{"start":1456,"end":1630},{"start":1569,"end":1630}]}
+{"prompt_id":"6796","pmcid":"PMC5426394","label":"significantly decreased","spans":[{"start":1381,"end":1455},{"start":8748,"end":8873}]}
+{"prompt_id":"2029","pmcid":"PMC5426756","label":"no significant difference","spans":[{"start":13105,"end":13295},{"start":13162,"end":13295}]}
+{"prompt_id":"1303","pmcid":"PMC5451423","label":"no significant difference","spans":[{"start":24753,"end":24959}]}
+{"prompt_id":"1304","pmcid":"PMC5451423","label":"no significant difference","spans":[{"start":26156,"end":26370}]}
+{"prompt_id":"1417","pmcid":"PMC5456350","label":"no significant difference","spans":[{"start":39431,"end":39607},{"start":39431,"end":39616}]}
+{"prompt_id":"1418","pmcid":"PMC5456350","label":"significantly increased","spans":[{"start":40262,"end":40389}]}
+{"prompt_id":"1416","pmcid":"PMC5456350","label":"no significant difference","spans":[{"start":22037,"end":22343}]}
+{"prompt_id":"1419","pmcid":"PMC5456350","label":"significantly increased","spans":[{"start":40492,"end":40678}]}
+{"prompt_id":"7388","pmcid":"PMC5467351","label":"significantly increased","spans":[{"start":964,"end":1132}]}
+{"prompt_id":"7390","pmcid":"PMC5467351","label":"significantly decreased","spans":[{"start":1133,"end":1268}]}
+{"prompt_id":"7387","pmcid":"PMC5467351","label":"no significant difference","spans":[{"start":11690,"end":11875},{"start":11690,"end":12327}]}
+{"prompt_id":"7389","pmcid":"PMC5467351","label":"significantly increased","spans":[{"start":1133,"end":1268}]}
+{"prompt_id":"2832","pmcid":"PMC5483302","label":"significantly decreased","spans":[{"start":1126,"end":1225},{"start":17723,"end":17936}]}
+{"prompt_id":"11764","pmcid":"PMC5498678","label":"significantly increased","spans":[{"start":11908,"end":12227}]}
+{"prompt_id":"11766","pmcid":"PMC5498678","label":"significantly increased","spans":[{"start":13919,"end":14130}]}
+{"prompt_id":"944","pmcid":"PMC5504551","label":"no significant difference","spans":[{"start":939,"end":1225},{"start":1270,"end":1375}]}
+{"prompt_id":"945","pmcid":"PMC5504551","label":"no significant difference","spans":[{"start":941,"end":1225},{"start":11831,"end":12008}]}
+{"prompt_id":"10800","pmcid":"PMC5511020","label":"significantly increased","spans":[{"start":12210,"end":12459},{"start":12636,"end":12805}]}
+{"prompt_id":"10801","pmcid":"PMC5511020","label":"significantly increased","spans":[{"start":12210,"end":12459},{"start":12636,"end":12805}]}
+{"prompt_id":"10802","pmcid":"PMC5511020","label":"significantly increased","spans":[{"start":12636,"end":12756},{"start":12636,"end":12805}]}
+{"prompt_id":"10803","pmcid":"PMC5511020","label":"no significant difference","spans":[{"start":1011,"end":1068},{"start":12210,"end":12301},{"start":12636,"end":12805}]}
+{"prompt_id":"10804","pmcid":"PMC5511020","label":"no significant difference","spans":[{"start":869,"end":1068},{"start":12636,"end":12805}]}
+{"prompt_id":"10805","pmcid":"PMC5511020","label":"no significant difference","spans":[{"start":12210,"end":12347},{"start":12636,"end":12805}]}
+{"prompt_id":"3113","pmcid":"PMC5516192","label":"no significant difference","spans":[{"start":10978,"end":11107}]}
+{"prompt_id":"3112","pmcid":"PMC5516192","label":"no significant difference","spans":[{"start":10773,"end":10891},{"start":10773,"end":10977}]}
+{"prompt_id":"3114","pmcid":"PMC5516192","label":"significantly decreased","spans":[{"start":11108,"end":11263}]}
+{"prompt_id":"3117","pmcid":"PMC5516192","label":"no significant difference","spans":[{"start":11710,"end":11812}]}
+{"prompt_id":"3118","pmcid":"PMC5516192","label":"no significant difference","spans":[{"start":12349,"end":12531}]}
+{"prompt_id":"3115","pmcid":"PMC5516192","label":"no significant difference","spans":[{"start":11265,"end":11394},{"start":11265,"end":11512}]}
+{"prompt_id":"9329","pmcid":"PMC5525580","label":"significantly decreased","spans":[{"start":1055,"end":1150},{"start":1055,"end":1179}]}
+{"prompt_id":"9330","pmcid":"PMC5525580","label":"significantly decreased","spans":[{"start":1180,"end":1268},{"start":1180,"end":1313}]}
+{"prompt_id":"9331","pmcid":"PMC5525580","label":"significantly decreased","spans":[{"start":1180,"end":1313},{"start":1180,"end":1315}]}
+{"prompt_id":"9333","pmcid":"PMC5525580","label":"significantly increased","spans":[{"start":1314,"end":1471},{"start":1327,"end":1472}]}
+{"prompt_id":"9334","pmcid":"PMC5525580","label":"significantly decreased","spans":[{"start":10200,"end":10397},{"start":10659,"end":10801}]}
+{"prompt_id":"9332","pmcid":"PMC5525580","label":"significantly increased","spans":[{"start":1314,"end":1471},{"start":1314,"end":1472}]}
+{"prompt_id":"9127","pmcid":"PMC5536158","label":"no significant difference","spans":[{"start":1358,"end":1596},{"start":12724,"end":12861}]}
+{"prompt_id":"9126","pmcid":"PMC5536158","label":"no significant difference","spans":[{"start":1172,"end":1356},{"start":1172,"end":1357}]}
+{"prompt_id":"9128","pmcid":"PMC5536158","label":"significantly increased","spans":[{"start":1358,"end":1596},{"start":1470,"end":1596}]}
+{"prompt_id":"8556","pmcid":"PMC5541727","label":"significantly increased","spans":[{"start":30667,"end":30954}]}
+{"prompt_id":"8560","pmcid":"PMC5541727","label":"significantly decreased","spans":[{"start":2090,"end":2372},{"start":2094,"end":2252}]}
+{"prompt_id":"8555","pmcid":"PMC5541727","label":"no significant difference","spans":[{"start":1738,"end":1791},{"start":1738,"end":1792}]}
+{"prompt_id":"8557","pmcid":"PMC5541727","label":"significantly increased","spans":[{"start":1916,"end":2089}]}
+{"prompt_id":"8558","pmcid":"PMC5541727","label":"significantly increased","spans":[{"start":1916,"end":2089}]}
+{"prompt_id":"8559","pmcid":"PMC5541727","label":"significantly increased","spans":[{"start":1916,"end":2089}]}
+{"prompt_id":"8561","pmcid":"PMC5541727","label":"no significant difference","spans":[{"start":2090,"end":2372}]}
+{"prompt_id":"4342","pmcid":"PMC5551190","label":"significantly increased","spans":[{"start":788,"end":921},{"start":17361,"end":17611}]}
+{"prompt_id":"4343","pmcid":"PMC5551190","label":"significantly increased","spans":[{"start":788,"end":921},{"start":17682,"end":17908}]}
+{"prompt_id":"4344","pmcid":"PMC5551190","label":"significantly decreased","spans":[{"start":1054,"end":1163},{"start":18825,"end":19070}]}
+{"prompt_id":"4345","pmcid":"PMC5551190","label":"no significant difference","spans":[{"start":922,"end":1052},{"start":19502,"end":19701}]}
+{"prompt_id":"4346","pmcid":"PMC5551190","label":"no significant difference","spans":[{"start":20730,"end":20923}]}
+{"prompt_id":"1291","pmcid":"PMC5551214","label":"no significant difference","spans":[{"start":29905,"end":30023},{"start":31541,"end":31722}]}
+{"prompt_id":"1292","pmcid":"PMC5551214","label":"significantly decreased","spans":[{"start":28085,"end":28243},{"start":28244,"end":28452}]}
+{"prompt_id":"3884","pmcid":"PMC5564101","label":"no significant difference","spans":[{"start":1227,"end":1360},{"start":10274,"end":10427}]}
+{"prompt_id":"3887","pmcid":"PMC5564101","label":"significantly increased","spans":[{"start":12250,"end":12408}]}
+{"prompt_id":"3885","pmcid":"PMC5564101","label":"significantly increased","spans":[{"start":10028,"end":10263}]}
+{"prompt_id":"3886","pmcid":"PMC5564101","label":"no significant difference","spans":[{"start":10649,"end":10890},{"start":10736,"end":10890}]}
+{"prompt_id":"6662","pmcid":"PMC5599448","label":"no significant difference","spans":[{"start":14369,"end":14510},{"start":16221,"end":16415}]}
+{"prompt_id":"6663","pmcid":"PMC5599448","label":"no significant difference","spans":[{"start":14623,"end":14680},{"start":14623,"end":14698}]}
+{"prompt_id":"6664","pmcid":"PMC5599448","label":"no significant difference","spans":[{"start":14369,"end":14510},{"start":14369,"end":14521},{"start":16416,"end":16619},{"start":17172,"end":17375},{"start":28367,"end":28643}]}
+{"prompt_id":"6661","pmcid":"PMC5599448","label":"no significant difference","spans":[{"start":14369,"end":14510}]}
+{"prompt_id":"2948","pmcid":"PMC5600923","label":"significantly decreased","spans":[{"start":1210,"end":1322}]}
+{"prompt_id":"2949","pmcid":"PMC5600923","label":"significantly decreased","spans":[{"start":1323,"end":1409}]}
+{"prompt_id":"2947","pmcid":"PMC5600923","label":"no significant difference","spans":[{"start":1028,"end":1209}]}
+{"prompt_id":"2950","pmcid":"PMC5600923","label":"no significant difference","spans":[{"start":19794,"end":20021},{"start":19794,"end":20022}]}
+{"prompt_id":"2951","pmcid":"PMC5600923","label":"significantly increased","spans":[{"start":20023,"end":20355}]}
+{"prompt_id":"571","pmcid":"PMC5602855","label":"no significant difference","spans":[{"start":19485,"end":19751},{"start":19485,"end":20023}]}
+{"prompt_id":"572","pmcid":"PMC5602855","label":"no significant difference","spans":[{"start":20118,"end":20331}]}
+{"prompt_id":"573","pmcid":"PMC5602855","label":"no significant difference","spans":[{"start":15860,"end":16040},{"start":18127,"end":18311},{"start":20118,"end":20331}]}
+{"prompt_id":"6417","pmcid":"PMC5610004","label":"significantly increased","spans":[{"start":1501,"end":1610},{"start":18974,"end":19431}]}
+{"prompt_id":"8837","pmcid":"PMC5620095","label":"significantly decreased","spans":[{"start":1291,"end":1407},{"start":16866,"end":17045}]}
+{"prompt_id":"8834","pmcid":"PMC5620095","label":"no significant difference","spans":[{"start":1002,"end":1095},{"start":1002,"end":1096}]}
+{"prompt_id":"8833","pmcid":"PMC5620095","label":"significantly decreased","spans":[{"start":1412,"end":1537},{"start":17047,"end":17144}]}
+{"prompt_id":"8835","pmcid":"PMC5620095","label":"significantly increased","spans":[{"start":15187,"end":15328},{"start":15187,"end":15329}]}
+{"prompt_id":"8836","pmcid":"PMC5620095","label":"no significant difference","spans":[{"start":1193,"end":1289},{"start":15339,"end":15430}]}
+{"prompt_id":"12120","pmcid":"PMC5633094","label":"significantly decreased","spans":[{"start":10758,"end":10950}]}
+{"prompt_id":"12121","pmcid":"PMC5633094","label":"significantly increased","spans":[{"start":998,"end":1231}]}
+{"prompt_id":"10658","pmcid":"PMC5656289","label":"no significant difference","spans":[{"start":14706,"end":14911}]}
+{"prompt_id":"10654","pmcid":"PMC5656289","label":"no significant difference","spans":[{"start":15276,"end":15466}]}
+{"prompt_id":"10656","pmcid":"PMC5656289","label":"no significant difference","spans":[{"start":12917,"end":13176}]}
+{"prompt_id":"10657","pmcid":"PMC5656289","label":"no significant difference","spans":[{"start":13192,"end":13400},{"start":13192,"end":13432}]}
+{"prompt_id":"10655","pmcid":"PMC5656289","label":"significantly decreased","spans":[{"start":14306,"end":14490}]}
+{"prompt_id":"2289","pmcid":"PMC5695666","label":"significantly decreased","spans":[{"start":12176,"end":12385}]}
+{"prompt_id":"1782","pmcid":"PMC5697397","label":"significantly increased","spans":[{"start":1707,"end":1816},{"start":1707,"end":1817}]}
+{"prompt_id":"1785","pmcid":"PMC5697397","label":"no significant difference","spans":[{"start":25846,"end":26267},{"start":26222,"end":26268}]}
+{"prompt_id":"1781","pmcid":"PMC5697397","label":"significantly increased","spans":[{"start":1618,"end":1705},{"start":1618,"end":1706}]}
+{"prompt_id":"1783","pmcid":"PMC5697397","label":"significantly increased","spans":[{"start":1960,"end":2086},{"start":25282,"end":25498}]}
+{"prompt_id":"1784","pmcid":"PMC5697397","label":"no significant difference","spans":[{"start":2110,"end":2335},{"start":23614,"end":23776},{"start":25282,"end":25498}]}
+{"prompt_id":"8853","pmcid":"PMC5702366","label":"significantly decreased","spans":[{"start":22139,"end":22345},{"start":22139,"end":22346}]}
+{"prompt_id":"8849","pmcid":"PMC5702366","label":"no significant difference","spans":[{"start":24046,"end":24132},{"start":24046,"end":24143}]}
+{"prompt_id":"8851","pmcid":"PMC5702366","label":"significantly increased","spans":[{"start":1455,"end":1723},{"start":1455,"end":1724},{"start":1725,"end":1978}]}
+{"prompt_id":"8850","pmcid":"PMC5702366","label":"no significant difference","spans":[{"start":14886,"end":15002}]}
+{"prompt_id":"8852","pmcid":"PMC5702366","label":"significantly increased","spans":[{"start":1725,"end":1977},{"start":1725,"end":1978}]}
+{"prompt_id":"4458","pmcid":"PMC5705350","label":"no significant difference","spans":[{"start":8642,"end":8828},{"start":8642,"end":8840}]}
+{"prompt_id":"4457","pmcid":"PMC5705350","label":"significantly increased","spans":[{"start":1270,"end":1395},{"start":8841,"end":8962}]}
+{"prompt_id":"4459","pmcid":"PMC5705350","label":"significantly increased","spans":[{"start":1464,"end":1593},{"start":9113,"end":9214}]}
+{"prompt_id":"12174","pmcid":"PMC5722253","label":"no significant difference","spans":[{"start":11966,"end":12206}]}
+{"prompt_id":"12175","pmcid":"PMC5722253","label":"no significant difference","spans":[{"start":16367,"end":16687}]}
+{"prompt_id":"12176","pmcid":"PMC5722253","label":"no significant difference","spans":[{"start":11528,"end":11770}]}
+{"prompt_id":"13729","pmcid":"PMC5741948","label":"no significant difference","spans":[{"start":1759,"end":1854},{"start":1759,"end":1855}]}
+{"prompt_id":"13730","pmcid":"PMC5741948","label":"no significant difference","spans":[{"start":1759,"end":1947}]}
+{"prompt_id":"13731","pmcid":"PMC5741948","label":"no significant difference","spans":[{"start":1948,"end":2242},{"start":1959,"end":2119}]}
+{"prompt_id":"9113","pmcid":"PMC5746709","label":"significantly decreased","spans":[{"start":18806,"end":18996}]}
+{"prompt_id":"9114","pmcid":"PMC5746709","label":"significantly decreased","spans":[{"start":19613,"end":19802},{"start":19613,"end":19803}]}
+{"prompt_id":"8860","pmcid":"PMC5763662","label":"no significant difference","spans":[{"start":813,"end":931},{"start":813,"end":932}]}
+{"prompt_id":"8862","pmcid":"PMC5763662","label":"significantly decreased","spans":[{"start":933,"end":1077},{"start":8911,"end":9104}]}
+{"prompt_id":"8863","pmcid":"PMC5763662","label":"significantly decreased","spans":[{"start":933,"end":1077},{"start":8911,"end":9104}]}
+{"prompt_id":"8859","pmcid":"PMC5763662","label":"significantly increased","spans":[{"start":1103,"end":1264},{"start":9151,"end":9303}]}
+{"prompt_id":"8861","pmcid":"PMC5763662","label":"no significant difference","spans":[{"start":813,"end":931},{"start":813,"end":932}]}
+{"prompt_id":"12650","pmcid":"PMC5769187","label":"significantly increased","spans":[{"start":1539,"end":1715},{"start":10253,"end":10465}]}
+{"prompt_id":"11030","pmcid":"PMC5771358","label":"no significant difference","spans":[{"start":1108,"end":1201},{"start":1108,"end":1202}]}
+{"prompt_id":"11031","pmcid":"PMC5771358","label":"significantly decreased","spans":[{"start":1203,"end":1329},{"start":1203,"end":1330}]}
+{"prompt_id":"11032","pmcid":"PMC5771358","label":"significantly increased","spans":[{"start":1331,"end":1483}]}
+{"prompt_id":"11033","pmcid":"PMC5771358","label":"significantly increased","spans":[{"start":1484,"end":1638},{"start":1484,"end":1639}]}
+{"prompt_id":"11034","pmcid":"PMC5771358","label":"no significant difference","spans":[{"start":8737,"end":8834},{"start":9449,"end":9509}]}
+{"prompt_id":"12289","pmcid":"PMC5777645","label":"significantly decreased","spans":[{"start":1184,"end":1390}]}
+{"prompt_id":"12291","pmcid":"PMC5777645","label":"significantly decreased","spans":[{"start":1562,"end":1753},{"start":1562,"end":1754}]}
+{"prompt_id":"12177","pmcid":"PMC5781293","label":"significantly increased","spans":[{"start":17505,"end":17970}]}
+{"prompt_id":"12178","pmcid":"PMC5781293","label":"significantly decreased","spans":[{"start":17762,"end":18188},{"start":17971,"end":18198}]}
+{"prompt_id":"12179","pmcid":"PMC5781293","label":"no significant difference","spans":[{"start":1938,"end":2074},{"start":1947,"end":2074}]}
+{"prompt_id":"12180","pmcid":"PMC5781293","label":"significantly increased","spans":[{"start":2075,"end":2228},{"start":20287,"end":20542}]}
+{"prompt_id":"12458","pmcid":"PMC5788508","label":"no significant difference","spans":[{"start":1848,"end":2003}]}
+{"prompt_id":"13614","pmcid":"PMC5789502","label":"significantly decreased","spans":[{"start":1159,"end":1268},{"start":8440,"end":8553}]}
+{"prompt_id":"13615","pmcid":"PMC5789502","label":"significantly decreased","spans":[{"start":1435,"end":1578},{"start":9248,"end":9361}]}
+{"prompt_id":"13616","pmcid":"PMC5789502","label":"no significant difference","spans":[{"start":10498,"end":10694},{"start":10632,"end":10694}]}
+{"prompt_id":"3781","pmcid":"PMC5789513","label":"significantly increased","spans":[{"start":1209,"end":1371},{"start":12771,"end":13105}]}
+{"prompt_id":"3782","pmcid":"PMC5789513","label":"significantly decreased","spans":[{"start":1372,"end":1506},{"start":1372,"end":1592}]}
+{"prompt_id":"3783","pmcid":"PMC5789513","label":"significantly decreased","spans":[{"start":1591,"end":1726},{"start":1593,"end":1726}]}
+{"prompt_id":"3784","pmcid":"PMC5789513","label":"significantly decreased","spans":[{"start":1593,"end":1826},{"start":1593,"end":1827}]}
+{"prompt_id":"11882","pmcid":"PMC5799931","label":"significantly decreased","spans":[{"start":2145,"end":2277}]}
+{"prompt_id":"11883","pmcid":"PMC5799931","label":"significantly decreased","spans":[{"start":2278,"end":2388}]}
+{"prompt_id":"11884","pmcid":"PMC5799931","label":"significantly decreased","spans":[{"start":2389,"end":2558},{"start":20224,"end":20402}]}
+{"prompt_id":"13499","pmcid":"PMC5799986","label":"significantly decreased","spans":[{"start":1044,"end":1159}]}
+{"prompt_id":"13500","pmcid":"PMC5799986","label":"significantly decreased","spans":[{"start":1174,"end":1273}]}
+{"prompt_id":"8166","pmcid":"PMC5800236","label":"no significant difference","spans":[{"start":18533,"end":18786}]}
+{"prompt_id":"11675","pmcid":"PMC5809703","label":"significantly decreased","spans":[{"start":852,"end":1033}]}
+{"prompt_id":"11676","pmcid":"PMC5809703","label":"significantly increased","spans":[{"start":10069,"end":10296}]}
+{"prompt_id":"11677","pmcid":"PMC5809703","label":"significantly increased","spans":[{"start":1252,"end":1433},{"start":1256,"end":1433}]}
+{"prompt_id":"13504","pmcid":"PMC5815237","label":"significantly decreased","spans":[{"start":20398,"end":20614}]}
+{"prompt_id":"11760","pmcid":"PMC5816528","label":"no significant difference","spans":[{"start":23674,"end":23978},{"start":23674,"end":23985}]}
+{"prompt_id":"11761","pmcid":"PMC5816528","label":"no significant difference","spans":[{"start":19977,"end":20156}]}
+{"prompt_id":"11763","pmcid":"PMC5816528","label":"significantly decreased","spans":[{"start":1663,"end":1825}]}
+{"prompt_id":"13331","pmcid":"PMC5818014","label":"no significant difference","spans":[{"start":18082,"end":18261},{"start":18082,"end":18345}]}
+{"prompt_id":"13332","pmcid":"PMC5818014","label":"no significant difference","spans":[{"start":20563,"end":20803}]}
+{"prompt_id":"13418","pmcid":"PMC5819581","label":"significantly increased","spans":[{"start":1902,"end":2120}]}
+{"prompt_id":"13419","pmcid":"PMC5819581","label":"significantly increased","spans":[{"start":13120,"end":13354}]}
+{"prompt_id":"8108","pmcid":"PMC5835896","label":"no significant difference","spans":[{"start":13462,"end":13567}]}
+{"prompt_id":"8109","pmcid":"PMC5835896","label":"no significant difference","spans":[{"start":1252,"end":1453}]}
+{"prompt_id":"8110","pmcid":"PMC5835896","label":"no significant difference","spans":[{"start":11935,"end":12090}]}
+{"prompt_id":"8111","pmcid":"PMC5835896","label":"significantly increased","spans":[{"start":1454,"end":1663},{"start":14755,"end":14959}]}
+{"prompt_id":"8112","pmcid":"PMC5835896","label":"no significant difference","spans":[{"start":13208,"end":13451}]}
+{"prompt_id":"13370","pmcid":"PMC5836868","label":"significantly decreased","spans":[{"start":11397,"end":11593}]}
+{"prompt_id":"13371","pmcid":"PMC5836868","label":"no significant difference","spans":[{"start":764,"end":924},{"start":16015,"end":16204}]}
+{"prompt_id":"13031","pmcid":"PMC5840469","label":"significantly decreased","spans":[{"start":898,"end":1062}]}
+{"prompt_id":"13032","pmcid":"PMC5840469","label":"no significant difference","spans":[{"start":1063,"end":1213}]}
+{"prompt_id":"13033","pmcid":"PMC5840469","label":"significantly decreased","spans":[{"start":1214,"end":1343}]}
+{"prompt_id":"13034","pmcid":"PMC5840469","label":"no significant difference","spans":[{"start":1344,"end":1552},{"start":16180,"end":16332}]}
+{"prompt_id":"4232","pmcid":"PMC5846971","label":"significantly increased","spans":[{"start":1187,"end":1292},{"start":1187,"end":1293}]}
+{"prompt_id":"4236","pmcid":"PMC5846971","label":"significantly increased","spans":[{"start":1549,"end":1646},{"start":1549,"end":1647}]}
+{"prompt_id":"1504","pmcid":"PMC5850185","label":"significantly increased","spans":[{"start":25297,"end":25461}]}
+{"prompt_id":"1505","pmcid":"PMC5850185","label":"significantly increased","spans":[{"start":25462,"end":25630}]}
+{"prompt_id":"1506","pmcid":"PMC5850185","label":"significantly increased","spans":[{"start":1138,"end":1385}]}
+{"prompt_id":"13450","pmcid":"PMC5852933","label":"significantly increased","spans":[{"start":11319,"end":11427}]}
+{"prompt_id":"1920","pmcid":"PMC5863418","label":"significantly increased","spans":[{"start":1080,"end":1217},{"start":10766,"end":11196}]}
+{"prompt_id":"1921","pmcid":"PMC5863418","label":"significantly decreased","spans":[{"start":1218,"end":1310},{"start":11646,"end":11797}]}
+{"prompt_id":"1313","pmcid":"PMC5873424","label":"significantly increased","spans":[{"start":17694,"end":17811},{"start":17707,"end":17796}]}
+{"prompt_id":"13874","pmcid":"PMC5878866","label":"no significant difference","spans":[{"start":1369,"end":1494}]}
+{"prompt_id":"13875","pmcid":"PMC5878866","label":"no significant difference","spans":[{"start":1495,"end":1739}]}
+{"prompt_id":"13876","pmcid":"PMC5878866","label":"significantly decreased","spans":[{"start":1740,"end":1845}]}
+{"prompt_id":"13877","pmcid":"PMC5878866","label":"no significant difference","spans":[{"start":1846,"end":2014},{"start":1871,"end":2014}]}
+{"prompt_id":"9101","pmcid":"PMC5880517","label":"significantly increased","spans":[{"start":1303,"end":1457},{"start":21361,"end":21528}]}
+{"prompt_id":"9102","pmcid":"PMC5880517","label":"significantly increased","spans":[{"start":973,"end":1098}]}
+{"prompt_id":"9103","pmcid":"PMC5880517","label":"no significant difference","spans":[{"start":21361,"end":21528},{"start":23035,"end":23187},{"start":23953,"end":24081},{"start":28590,"end":28614}]}
+{"prompt_id":"8483","pmcid":"PMC5910333","label":"no significant difference","spans":[{"start":1946,"end":1979}]}
+{"prompt_id":"8486","pmcid":"PMC5910333","label":"significantly increased","spans":[{"start":1847,"end":1906}]}
+{"prompt_id":"8487","pmcid":"PMC5910333","label":"significantly increased","spans":[{"start":1847,"end":1945}]}
+{"prompt_id":"8488","pmcid":"PMC5910333","label":"significantly increased","spans":[{"start":1847,"end":1944}]}
+{"prompt_id":"8485","pmcid":"PMC5910333","label":"significantly increased","spans":[{"start":1847,"end":1945}]}
+{"prompt_id":"1613","pmcid":"PMC5934937","label":"significantly increased","spans":[{"start":31227,"end":31515},{"start":31227,"end":31526}]}
+{"prompt_id":"1614","pmcid":"PMC5934937","label":"significantly increased","spans":[{"start":27994,"end":28189}]}
+{"prompt_id":"10912","pmcid":"PMC5937443","label":"significantly decreased","spans":[{"start":13150,"end":13534},{"start":13392,"end":13535}]}
+{"prompt_id":"10913","pmcid":"PMC5937443","label":"significantly decreased","spans":[{"start":13716,"end":13872}]}
+{"prompt_id":"10914","pmcid":"PMC5937443","label":"significantly increased","spans":[{"start":13873,"end":14037}]}
+{"prompt_id":"10915","pmcid":"PMC5937443","label":"significantly decreased","spans":[{"start":14342,"end":14480},{"start":14361,"end":14480}]}
+{"prompt_id":"10916","pmcid":"PMC5937443","label":"significantly decreased","spans":[{"start":14481,"end":14630},{"start":14481,"end":14631}]}
+{"prompt_id":"7547","pmcid":"PMC5940475","label":"significantly increased","spans":[{"start":675,"end":825},{"start":5382,"end":5682}]}
+{"prompt_id":"7549","pmcid":"PMC5940475","label":"significantly increased","spans":[{"start":941,"end":1105},{"start":5683,"end":5892}]}
+{"prompt_id":"7548","pmcid":"PMC5940475","label":"significantly increased","spans":[{"start":826,"end":939},{"start":5382,"end":5682}]}
+{"prompt_id":"4237","pmcid":"PMC5947263","label":"no significant difference","spans":[{"start":16755,"end":16943},{"start":17929,"end":18071},{"start":17929,"end":18194}]}
+{"prompt_id":"4239","pmcid":"PMC5947263","label":"no significant difference","spans":[{"start":17929,"end":18194},{"start":18077,"end":18183}]}
+{"prompt_id":"4238","pmcid":"PMC5947263","label":"no significant difference","spans":[{"start":17929,"end":18071},{"start":19171,"end":19301}]}
+{"prompt_id":"4240","pmcid":"PMC5947263","label":"no significant difference","spans":[{"start":17953,"end":18183},{"start":18077,"end":18183}]}
+{"prompt_id":"4241","pmcid":"PMC5947263","label":"no significant difference","spans":[{"start":19762,"end":19819}]}
+{"prompt_id":"6574","pmcid":"PMC5966460","label":"significantly increased","spans":[{"start":12947,"end":13274},{"start":12981,"end":13230}]}
+{"prompt_id":"6573","pmcid":"PMC5966460","label":"no significant difference","spans":[{"start":835,"end":962},{"start":835,"end":1088}]}
+{"prompt_id":"7402","pmcid":"PMC5968838","label":"significantly decreased","spans":[{"start":712,"end":925},{"start":10229,"end":10457}]}
+{"prompt_id":"7401","pmcid":"PMC5968838","label":"significantly decreased","spans":[{"start":712,"end":856},{"start":10229,"end":10457}]}
+{"prompt_id":"7403","pmcid":"PMC5968838","label":"significantly decreased","spans":[{"start":712,"end":1128},{"start":10458,"end":10691}]}
+{"prompt_id":"13351","pmcid":"PMC5977143","label":"significantly decreased","spans":[{"start":10236,"end":10869},{"start":10666,"end":10858}]}
+{"prompt_id":"13352","pmcid":"PMC5977143","label":"significantly increased","spans":[{"start":1157,"end":1564},{"start":10870,"end":11321}]}
+{"prompt_id":"11674","pmcid":"PMC5980306","label":"significantly increased","spans":[{"start":1183,"end":1432},{"start":16399,"end":16501}]}
+{"prompt_id":"13395","pmcid":"PMC5984413","label":"no significant difference","spans":[{"start":1594,"end":1682},{"start":11785,"end":12131}]}
+{"prompt_id":"13396","pmcid":"PMC5984413","label":"no significant difference","spans":[{"start":12132,"end":12276},{"start":12632,"end":13013}]}
+{"prompt_id":"13397","pmcid":"PMC5984413","label":"no significant difference","spans":[{"start":1594,"end":2119},{"start":12280,"end":12438}]}
