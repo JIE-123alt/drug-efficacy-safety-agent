@@ -189,7 +189,7 @@ function render(brief, paper) {
   byId("original").href = pmcURL(brief.pmcid);
   byId("mode-note").textContent = brief.mode === "Publication walkthrough"
     ? "Publication reading guide · Curated source reading from a training article"
-    : (state.mode === "walk" ? "Live agent · Training-split walkthrough" : "Agent output") + " · Biomedical encoder with calibrated verification";
+    : (state.mode === "walk" ? "Live agent · Training-split walkthrough" : "Agent output") + " · Biomedical encoder, arm-aware direction reader and calibrated verification";
   byId("cards").replaceChildren(...brief.findings.map(card));
   byId("review-panel").dataset.draft = brief.draft || "";
   byId("open-review").hidden = !brief.draft;

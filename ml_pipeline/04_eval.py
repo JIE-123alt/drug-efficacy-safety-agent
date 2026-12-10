@@ -173,5 +173,73 @@ def _(NULL, frame, near_arm, train):
     return
 
 
+@app.cell
+def _(LABELS, OPPOSITE, PIPE, ROOT, guard, json, np, pd):
+    # Step 14: the deployed verified-mode reader, scored once on the frozen official test population.
+    # The encoder head's readings of the same cited passages are recorded in the same pass, so the
+    # comparison costs no second look. guard.final_test refuses to run twice.
+    from sklearn.metrics import f1_score
+    from outcomecheck.inference import TrialAgent, read_publication
+
+    _state = json.loads((PIPE / guard.STATE_FILE).read_text())
+    _result_path = PIPE / "step14_results.json"
+    if _state["test_touches"] >= 1:
+        print("The frozen test population was already scored once:", _result_path.read_text())
+    else:
+        _frozen = pd.read_pickle(PIPE / "work" / "test_frozen.pkl")
+        _agent = TrialAgent(ROOT / "artifacts" / "models", threads=4)
+        _encoder_labels = []
+
+        def read_direction(features):
+            labels = []
+            for row in features.itertuples():
+                _agent._select(read_publication(ROOT / "data" / "prepared" / "runtime" / "articles" / f"{row.pmcid}.txt"))
+                q = {"prompt_id": row.prompt_id, "pmcid": row.pmcid, "intervention": row.intervention,
+                     "comparator": row.comparator, "outcome": row.outcome}
+                chosen, label, _ = _agent.first_choice(q)
+                if _agent.index.passages[chosen].start != row.start:
+                    raise RuntimeError(f"the cited passage for {row.prompt_id} differs from the frozen one")
+                labels.append(label)
+                _encoder_labels.append(_agent.candidates(q)[1][chosen][1])
+            return labels
+
+        def macro_f1(gold, predicted):
+            return f1_score(gold, predicted, labels=list(LABELS), average="macro", zero_division=0)
+
+        _predictions = []
+        _score = guard.final_test(lambda f: _predictions.extend(read_direction(f)) or _predictions, _frozen,
+                                  target="label", metric_fn=macro_f1, state_dir=PIPE, pipeline_md=PIPE / "PIPELINE.md")
+        _gold = _frozen.label.to_numpy()
+
+        def summary(predicted):
+            predicted = np.asarray(predicted)
+            directional = np.array([g in OPPOSITE for g in _gold])
+            reversed_ = np.array([OPPOSITE.get(g) == p for g, p in zip(_gold, predicted)])
+            return {"macro_f1": float(macro_f1(_gold, predicted)), "accuracy": float((predicted == _gold).mean()),
+                    "reversal_rate": float(reversed_[directional].mean()),
+                    "increased_decreased_swaps": int(reversed_.sum())}
+
+        _new, _old = summary(_predictions), summary(_encoder_labels)
+        _rng = np.random.default_rng(2026)
+        _articles = _frozen.pmcid.unique()
+        _rows_of = {a: np.flatnonzero(_frozen.pmcid.to_numpy() == a) for a in _articles}
+        _deltas = []
+        for _ in range(2000):
+            _rows = np.concatenate([_rows_of[a] for a in _rng.choice(_articles, size=len(_articles))])
+            _g, _p, _e = _gold[_rows], np.asarray(_predictions)[_rows], np.asarray(_encoder_labels)[_rows]
+            _d = np.array([g in OPPOSITE for g in _g])
+            _deltas.append((macro_f1(_g, _p) - macro_f1(_g, _e),
+                            np.mean([OPPOSITE.get(g) == p for g, p in zip(_g[_d], _p[_d])])
+                            - np.mean([OPPOSITE.get(g) == e for g, e in zip(_g[_d], _e[_d])])))
+        _deltas = np.array(_deltas)
+        _result = {"population": int(len(_frozen)), "articles": int(len(_articles)), "guard_macro_f1": _score,
+                   "adopted_reader": _new, "encoder_head": _old,
+                   "difference_95ci": {"macro_f1": [float(np.percentile(_deltas[:, 0], q)) for q in (2.5, 97.5)],
+                                       "reversal_rate": [float(np.percentile(_deltas[:, 1], q)) for q in (2.5, 97.5)]}}
+        _result_path.write_text(json.dumps(_result, indent=2) + "\n")
+        print(json.dumps(_result, indent=2))
+    return
+
+
 if __name__ == "__main__":
     app.run()

@@ -27,9 +27,9 @@ Workbench: `ml_pipeline/01_eda.py` (steps 1-3), `02_prep.py` (steps 4-8), later 
 | 11 | Hyperparameter tuning | done | C=3, outcome kept, spans plus sentences, no swap (CV macro-F1 0.762) |
 | 12 | Model evaluation | overridden | Average with encoder: macro-F1 0.794, 20.1% reversals; adopted; Gate C waived by the user |
 | 13 | Error analysis | done | Gains where 0-1 arm is named; both-arm passages unchanged (31% reversals) |
-| 14 | Final test | todo | |
+| 14 | Final test | blocked | Not run: the test split's third use needs the user's explicit decision; population frozen, 0 touches |
 | 15 | Deployment | done | `outcomecheck/train_direction.py`, `DirectionReader` in the verified mode; reproduces step 12 exactly |
-| 16 | Monitoring and retraining plan | todo | |
+| 16 | Monitoring and retraining plan | done | See below |
 
 ## Step 1: data inspection
 
@@ -245,6 +245,35 @@ The verified mode keeps the encoder's sentence choice and evidence checks, and r
 the step 12 probabilities for all 982 validation prompts (largest difference 3.6e-10, same class for
 all). Thresholds were refitted on validation (null 0.702, directional 0.757); the calibration, the
 predictions and the evaluation all check the reader's SHA-256. Baseline and encoder modes are unchanged.
+
+## Step 14: final test (not run)
+
+`04_eval.py` holds the single scoring: the deployed agent reads the 498 frozen test prompts through
+`guard.final_test` (macro-F1, refuses a second call), recording the encoder head's readings of the same
+passages in the same pass, followed by `outcomecheck.inference --splits test` and
+`outcomecheck.evaluate` for the system metrics. It was stopped before running because it would be the
+test split's third use (November and 10 December 2026 before it), and a third look was left to the
+user at Gate A. Until it runs, the saved test predictions and `reports/evaluation.md` describe the
+previous policy, and `tests/test_verification_policy.py` fails on those stale test rows by design.
+
+## Step 16: monitoring and retraining plan
+
+- **Inputs to watch:** share of cited sentences that name an arm (validation 58%) and both arms (27%);
+  share with a P value token; arm short forms found per article. A drop means imported trials are
+  written differently from Evidence Inference and the reader's features fire less often.
+- **Predictions to watch:** share of verified answers by class and the referral rate (validation: 33.3%
+  answered; 693 null, 202 increased, 119 decreased). A shift of more than 10 points in either, over at
+  least 200 outcomes, triggers a review of recent pharmacist corrections.
+- **Outcome signal:** pharmacist review records already store the agent's label and the pharmacist's
+  result. Directional answers the pharmacist reverses are the metric that matters; if more than 10% of
+  directional answers in a 100-answer window are reversed (calibrated target: 90% precision), refer all
+  directional findings until recalibrated.
+- **Retraining:** rerun this pipeline from step 1 with any new labelled data added to train only:
+  `outcomecheck.train_direction`, then `outcomecheck.calibrate` on validation, then a fresh held-out set
+  for testing. The current test split has been used enough that a new one is needed for the next model.
+- **Next improvements found in step 13:** a longer anchor window or dependency links for direction words
+  far from an arm; arm names written as single letters ("group R"); phrases that invert meaning ("in
+  favor of", "fewer days with no"). Design them on validation only.
 
 ## Gate log
 
