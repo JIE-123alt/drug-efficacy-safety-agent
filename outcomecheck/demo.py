@@ -12,9 +12,9 @@ from pathlib import Path
 from threading import Lock
 from urllib.parse import parse_qs, urlparse
 
-from .publications import (ROOT, WALKTHROUGH, cached_publication_file, content,
+from .publications import (ROOT, WALKTHROUGH, abstract, cached_publication_file, content,
                            find_table_rows, publication, walkthrough)
-from .import_trial import load_trial, normalize_pmcid
+from .import_trial import SourceUnavailable, load_trial, normalize_pmcid
 from .workstation import get_review, recent, register, save_review
 
 
@@ -75,9 +75,20 @@ def highlighter():
     return joblib.load(MODEL_DIR / "abstract-outcomes.joblib")
 
 
+@lru_cache(maxsize=1)
+def catalogued_pmcids():
+    return frozenset(row["pmcid"] for row in catalogue()[1].values())
+
+
 def paper_abstract(pmcid):
-    _, _, meta = load_trial(pmcid)
-    body = meta["abstract"]
+    pmcid = normalize_pmcid(pmcid)
+    if pmcid in catalogued_pmcids():
+        # Catalogue trials come from the pinned Evidence Inference release. Europe PMC
+        # omits the RCT publication type for many of them, so its import gate does not apply.
+        body = abstract(publication(pmcid))
+    else:
+        _, _, meta = load_trial(pmcid)
+        body = meta["abstract"]
     marks = []
     enabled = (MODEL_DIR / "abstract-outcomes.joblib").is_file()
     if enabled and body:
@@ -293,6 +304,8 @@ class Reader(BaseHTTPRequestHandler):
             self.reply(404, {"error": "Unknown page"})
         except ValueError as exc:
             self.reply(400, {"error": str(exc)})
+        except SourceUnavailable as exc:
+            self.reply(503, {"error": str(exc)})
         except (FileNotFoundError, ImportError) as exc:
             print(f"Missing resource: {exc}", file=sys.stderr)
             self.reply(503, {"error": "This resource is not installed. Follow the preparation and training commands in the README, then restart the reader."})
@@ -312,6 +325,8 @@ class Reader(BaseHTTPRequestHandler):
             return self.reply(404, {"error": "Unknown action."})
         except ValueError as exc:
             self.reply(400, {"error": str(exc)})
+        except SourceUnavailable as exc:
+            self.reply(503, {"error": str(exc)})
         except (FileNotFoundError, ImportError) as exc:
             print(f"Missing resource: {exc}", file=sys.stderr)
             self.reply(503, {"error": "Required local resources are missing."})

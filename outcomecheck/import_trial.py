@@ -27,6 +27,10 @@ EXCLUDED = {
 }
 
 
+class SourceUnavailable(RuntimeError):
+    """Europe PMC did not answer. The message is written for the pharmacist."""
+
+
 def normalize_pmcid(value):
     match = re.fullmatch(r"(?:PMC)?([1-9][0-9]{0,11})", str(value).strip(), re.I)
     if not match:
@@ -42,9 +46,9 @@ def fetch(url, limit):
     except HTTPError as error:
         if error.code in {403, 404, 410}:
             raise ValueError("Europe PMC could not provide this article's open full text.") from error
-        raise RuntimeError(f"Europe PMC returned HTTP {error.code}. Try again later.") from error
+        raise SourceUnavailable(f"Europe PMC returned HTTP {error.code}. Try again later.") from error
     except (URLError, TimeoutError) as error:
-        raise RuntimeError("Europe PMC is unavailable. Check the connection and retry.") from error
+        raise SourceUnavailable("Europe PMC is unavailable. Check the connection and retry.") from error
     if len(data) > limit:
         raise ValueError("The article exceeds the local reader's import size limit.")
     return data

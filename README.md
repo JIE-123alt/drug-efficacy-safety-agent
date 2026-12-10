@@ -44,7 +44,7 @@ The import workflow currently requires a PMCID and machine-readable open JATS fu
 
 ## Reproduce the experiment
 
-Use Python 3.12, Git and an internet connection for the first downloads. On Windows, these commands create an isolated environment without requiring PowerShell script activation. On macOS or Linux, use `python3.12 -m venv .venv` and replace `.venv\Scripts\python` with `.venv/bin/python`. Run the commands from the repository root.
+Use Python 3.12, Git and an internet connection for the first downloads. Python 3.14 cannot install the pinned packages. If `py -3.12` reports that no runtime matches, run `py install 3.12` first. On Windows, these commands create an isolated environment without requiring PowerShell script activation. On macOS or Linux, use `python3.12 -m venv .venv` and replace `.venv\Scripts\python` with `.venv/bin/python`. Run the commands from the repository root.
 
 ```powershell
 py -3.12 -m venv .venv
