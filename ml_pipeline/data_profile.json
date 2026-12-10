@@ -1,0 +1,209 @@
+{
+  "schema_version": "1",
+  "created": "2026-12-10",
+  "shape": {
+    "n_rows": 10910,
+    "n_cols": 14,
+    "memory_mb": 4.3,
+    "sampled": false,
+    "sample_rows": null
+  },
+  "target": {
+    "name": "label",
+    "task": "multiclass",
+    "n_classes": 3,
+    "class_balance": {
+      "no significant difference": 0.4506,
+      "significantly increased": 0.306,
+      "significantly decreased": 0.2434
+    },
+    "minority_frac": 0.2434
+  },
+  "columns": {
+    "split": {
+      "kind": "categorical",
+      "missing_frac": 0.0,
+      "n_unique": 2,
+      "unique_frac": 0.0002,
+      "n_levels": 2,
+      "top": {
+        "train": 0.8912,
+        "validation": 0.1088
+      }
+    },
+    "pmcid": {
+      "kind": "categorical",
+      "missing_frac": 0.0,
+      "n_unique": 2967,
+      "unique_frac": 0.272,
+      "n_levels": 2967,
+      "top": {
+        "PMC3580134": 0.0065,
+        "PMC2871176": 0.005,
+        "PMC2690844": 0.0018,
+        "PMC3233526": 0.0016,
+        "PMC5589093": 0.0016
+      }
+    },
+    "prompt_id": {
+      "kind": "id",
+      "missing_frac": 0.0,
+      "n_unique": 10910,
+      "unique_frac": 1.0
+    },
+    "label": {
+      "kind": "categorical",
+      "missing_frac": 0.0,
+      "n_unique": 3,
+      "unique_frac": 0.0003,
+      "n_levels": 3,
+      "top": {
+        "no significant difference": 0.4506,
+        "significantly increased": 0.306,
+        "significantly decreased": 0.2434
+      }
+    },
+    "n_spans": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 7,
+      "unique_frac": 0.0006,
+      "min": 1.0,
+      "median": 2.0,
+      "max": 7.0,
+      "skew": 1.132,
+      "outlier_frac": 0.0091
+    },
+    "evidence_chars": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 903,
+      "unique_frac": 0.0828,
+      "min": 10.0,
+      "median": 260.0,
+      "max": 2084.0,
+      "skew": 1.5869,
+      "outlier_frac": 0.0268
+    },
+    "endpoint_words": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 30,
+      "unique_frac": 0.0027,
+      "min": 0.0,
+      "median": 3.0,
+      "max": 31.0,
+      "skew": 2.456,
+      "outlier_frac": 0.0326
+    },
+    "intervention_words": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 27,
+      "unique_frac": 0.0025,
+      "min": 0.0,
+      "median": 3.0,
+      "max": 40.0,
+      "skew": 2.5496,
+      "outlier_frac": 0.0501
+    },
+    "comparator_words": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 23,
+      "unique_frac": 0.0021,
+      "min": 0.0,
+      "median": 2.0,
+      "max": 23.0,
+      "skew": 2.3542,
+      "outlier_frac": 0.0281
+    },
+    "arms_share_words": {
+      "kind": "bool",
+      "missing_frac": 0.0,
+      "n_unique": 2,
+      "unique_frac": 0.0002,
+      "n_levels": 2,
+      "top": {
+        "False": 0.5467,
+        "True": 0.4533
+      }
+    },
+    "intervention_named": {
+      "kind": "bool",
+      "missing_frac": 0.0,
+      "n_unique": 2,
+      "unique_frac": 0.0002,
+      "n_levels": 2,
+      "top": {
+        "True": 0.5418,
+        "False": 0.4582
+      }
+    },
+    "comparator_named": {
+      "kind": "bool",
+      "missing_frac": 0.0,
+      "n_unique": 2,
+      "unique_frac": 0.0002,
+      "n_levels": 2,
+      "top": {
+        "False": 0.5703,
+        "True": 0.4297
+      }
+    },
+    "pvalues": {
+      "kind": "categorical",
+      "missing_frac": 0.0,
+      "n_unique": 4,
+      "unique_frac": 0.0004,
+      "n_levels": 4,
+      "top": {
+        "significant": 0.4143,
+        "none": 0.3528,
+        "not significant": 0.1742,
+        "mixed": 0.0588
+      }
+    },
+    "direction_words": {
+      "kind": "categorical",
+      "missing_frac": 0.0,
+      "n_unique": 4,
+      "unique_frac": 0.0004,
+      "n_levels": 4,
+      "top": {
+        "none": 0.478,
+        "higher": 0.2437,
+        "lower": 0.1968,
+        "both": 0.0815
+      }
+    }
+  },
+  "duplicates": {
+    "exact_row_frac": 0.0
+  },
+  "constant_columns": [],
+  "high_cardinality_categoricals": [
+    "pmcid"
+  ],
+  "datetime_columns": [],
+  "time_col": null,
+  "group_col": "pmcid",
+  "entity_candidates": [
+    "pmcid",
+    "prompt_id"
+  ],
+  "leakage_suspects": [],
+  "traits": {
+    "n_rows": 10910,
+    "n_features": 13,
+    "task": "multiclass",
+    "minority_frac": 0.2434,
+    "has_datetime": false,
+    "has_groups": true,
+    "small_data": false,
+    "imbalanced": false,
+    "high_card_categoricals": [
+      "pmcid"
+    ]
+  }
+}
