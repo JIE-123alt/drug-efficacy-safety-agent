@@ -135,7 +135,7 @@ def make_brief(first, second):
 
 
 def _add_candidate_context(finding, source, prompt, root):
-    candidates = finding.get("retrieved") or finding.get("retry_retrieved") or []
+    candidates = finding.get("retrieved") or []
     for candidate in candidates:
         start, end = candidate.get("start"), candidate.get("end")
         if type(start) is int and type(end) is int and 0 <= start < end <= len(source):

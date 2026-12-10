@@ -21,7 +21,7 @@ def walkthrough_rows(path):
 @unittest.skipUnless((MODELS/"encoder.pt").is_file() and (DATA/"gold/train.jsonl").is_file(),
                      "Prepare the real datasets and fit the model first.")
 class VerifiedWalkthrough(unittest.TestCase):
-    def test_both_outcomes_match_the_training_annotations_and_have_verifiable_citations(self):
+    def test_no_stated_result_contradicts_the_annotations_and_answers_cite_verifiable_text(self):
         qs = walkthrough_rows(DATA/"runtime/train.jsonl")
         refs = walkthrough_rows(DATA/"gold/train.jsonl")
         article_path = DATA/"runtime/articles/PMC4015540.txt"
@@ -31,11 +31,19 @@ class VerifiedWalkthrough(unittest.TestCase):
         findings = agent.answer_pair(article,qs["10936"],qs["10941"])
         for finding in findings:
             pid = finding["prompt_id"]
-            self.assertFalse(finding["review"])
-            self.assertEqual(finding["label"],refs[pid]["label"])
-            citation = finding["citation"]
-            self.assertEqual(citation["text"],article[citation["start"]:citation["end"]])
-            self.assertIn(qs[pid]["outcome"].strip().casefold(),citation["text"].casefold())
+            with self.subTest(prompt=pid):
+                # A classifier result that disagrees with the annotation must reach a pharmacist, not the brief.
+                if finding["classifier_label"] != refs[pid]["label"]:
+                    self.assertTrue(finding["review"])
+                if finding["review"]:
+                    self.assertIsNone(finding["label"])
+                    self.assertIsNone(finding["citation"])
+                    self.assertTrue(finding["reason"])
+                    continue
+                self.assertEqual(finding["label"],refs[pid]["label"])
+                citation = finding["citation"]
+                self.assertEqual(citation["text"],article[citation["start"]:citation["end"]])
+                self.assertIn(qs[pid]["outcome"].strip().casefold(),citation["text"].casefold())
 
 
 if __name__=="__main__":

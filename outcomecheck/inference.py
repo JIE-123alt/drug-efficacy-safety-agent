@@ -14,12 +14,12 @@ import torch
 
 from .encoder import BiomedicalEncoder, LABELS, TEXT_LENGTH, TokenBatcher, digest
 from .retrieval import ArticleIndex, baseline_text, features
-from .verify import check, explicit_direction_candidate
+from .verify import GROUPS, check, finding_group
 
 
 TOP_K = 10
-RETRY_K = 16
 MODES = ("baseline","encoder","verified")
+VERIFICATION = "verification.json"
 
 
 def source(p):
@@ -41,8 +41,6 @@ def public_prediction(row):
     saved = {**row, "retrieved": row["retrieved"]}
     if row.get("citation"):
         saved["citation"] = {k: value for k, value in row["citation"].items() if k != "text"}
-    if row.get("retry_retrieved"):
-        saved["retry_retrieved"] = row["retry_retrieved"]
     return saved
 
 
@@ -67,9 +65,23 @@ class TrialAgent:
         self.encoder.eval()
         self.baseline = joblib.load(models/"baseline.joblib")
         self.hashes = {"baseline":digest(models/"baseline.joblib"),"encoder":digest(models/"encoder.pt")}
+        self.verification_path = models/VERIFICATION
+        self.verification = None
+        if self.verification_path.is_file():
+            self.verification = json.loads(self.verification_path.read_text(encoding="utf-8"))
         self.previous_text = None
         self.index = None
         self.questions = {}
+
+    def thresholds(self):
+        """Answer thresholds fitted on validation for this exact encoder checkpoint."""
+        if self.verification is None or self.verification.get("encoder_sha256") != self.hashes["encoder"]:
+            raise FileNotFoundError(f"{self.verification_path} is missing or belongs to another encoder. "
+                                    "Run python -m outcomecheck.calibrate first.")
+        thresholds = self.verification["thresholds"]
+        if set(thresholds) != set(GROUPS):
+            raise ValueError(f"{self.verification_path} must define thresholds for {', '.join(GROUPS)}.")
+        return thresholds
 
     def _select(self, text):
         if text is not self.previous_text and text != self.previous_text:
@@ -85,8 +97,7 @@ class TrialAgent:
         if key in self.questions:
             return self.questions[key]
         initial = index.rank(q,TOP_K)
-        retry = index.rank(q,RETRY_K,results_only=True)
-        ids = list(dict.fromkeys(initial+retry))
+        ids = initial
         scores,baseline = {},None
         if ids:
             fields = torch.tensor([self.batcher.fields(q)]).repeat(len(ids),1,1)
@@ -101,60 +112,56 @@ class TrialAgent:
                 raw = self.baseline.predict_proba([baseline_text(q,index.passages[initial[0]].text)])[0]
                 best = int(raw.argmax())
                 baseline = (str(self.baseline.classes_[best]),float(raw[best]))
-        self.questions[key]=(initial,retry,scores,baseline)
+        self.questions[key]=(initial,scores,baseline)
         return self.questions[key]
+
+    def first_choice(self,q):
+        """The encoder's most relevant candidate, its predicted class and that class's probability."""
+        initial,scores,_ = self.candidates(q)
+        if not initial:
+            return None
+        chosen = max(initial,key=lambda i: scores[i][0])
+        _,label,probs = scores[chosen]
+        return chosen,label,probs[LABELS.index(label)]
 
     def answer(self,q,rival,mode):
         if mode not in MODES:
             raise ValueError(f"Unknown inference mode {mode}")
-        initial,retry,scores,baseline = self.candidates(q)
+        thresholds = self.thresholds() if mode=="verified" else None
+        initial,scores,baseline = self.candidates(q)
         index = self.index
         row = {"prompt_id":str(q["prompt_id"]),"other_prompt_id":str(rival["prompt_id"]),
                "pmcid":q["pmcid"],"label":None,"confidence":0.0,"citation":None,"review":True,
-               "retried":False,"retrieved":[{"start":index.passages[i].start,"end":index.passages[i].end} for i in initial],
+               "retrieved":[{"start":index.passages[i].start,"end":index.passages[i].end} for i in initial],
                "reason":"No matching narrative passage was retrieved.",
                "checkpoint_sha256":self.hashes["baseline" if mode=="baseline" else "encoder"]}
         if not initial:
             return row
-        chosen = initial[0] if mode=="baseline" else max(initial,key=lambda i: scores[i][0])
-        final_label = scores[chosen][1]
-        pool = initial
-        if mode == "verified":
-            ok,reason = check(q,rival,index,chosen,scores[chosen][1])
-            if not ok:
-                row["retried"] = True
-                row["initial_reason"] = reason
-                pool = list(dict.fromkeys([*initial,*retry]))
-                row["retry_retrieved"] = [{"start":index.passages[i].start,"end":index.passages[i].end} for i in retry]
-                for alternative in sorted(retry,key=lambda i:-scores[i][0]):
-                    candidate_label = scores[alternative][1]
-                    ok,new_reason = check(q,rival,index,alternative,candidate_label)
-                    if not ok:
-                        direct = explicit_direction_candidate(q,index.passages[alternative])
-                        if direct and direct != candidate_label:
-                            ok,new_reason = check(q,rival,index,alternative,direct)
-                            if ok:
-                                row["classifier_top_label"] = candidate_label
-                                candidate_label = direct
-                    if ok:
-                        chosen,reason,final_label = alternative,new_reason,candidate_label
-                        break
-                if not ok:
-                    row["reason"] = reason + " The results-section search did not establish support."
-                    return row
-            row["reason"] = reason
-        else:
-            row["reason"] = "BM25 retrieval." if mode=="baseline" else "Supervised evidence ranking."
         if mode=="baseline":
+            chosen = initial[0]
             label,confidence = baseline
-        else:
-            strength,_,probs = scores[chosen]
-            label = final_label
-            prob = probs[LABELS.index(label)]
+            row["reason"] = "BM25 retrieval."
+        elif mode=="encoder":
+            chosen = max(initial,key=lambda i: scores[i][0])
+            strength,label,probs = scores[chosen]
             # Relative relevance among candidates multiplied by the label probability.
-            top = max(scores[i][0] for i in pool)
-            probability = math.exp(strength-top)/sum(math.exp(scores[i][0]-top) for i in pool)
-            confidence = probability * prob
+            top = max(scores[i][0] for i in initial)
+            relevance = math.exp(strength-top)/sum(math.exp(scores[i][0]-top) for i in initial)
+            confidence = relevance * probs[LABELS.index(label)]
+            row["reason"] = "Supervised evidence ranking."
+        else:
+            chosen,label,confidence = self.first_choice(q)
+            row.update(classifier_label=label,classifier_probability=confidence)
+            ok,reason = check(q,rival,index.passages[chosen])
+            if not ok:
+                row["reason"] = reason
+                return row
+            cut = thresholds[finding_group(label)]
+            if cut is None or confidence < cut:
+                row["reason"] = ("The model's probability for this result is below the level calibrated "
+                                 "on validation for this kind of finding.")
+                return row
+            row["reason"] = reason + " Its result probability reached the validation-calibrated threshold."
         row.update(label=label,confidence=confidence,citation=source(index.passages[chosen]),review=False)
         return row
 

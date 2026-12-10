@@ -1,0 +1,30 @@
+{
+  "policy": "Cite the encoder's most relevant sentence only if it passes the evidence checks and the predicted class probability reaches the threshold for its finding group.",
+  "score": "predicted class probability",
+  "target_label_precision_percent": 90,
+  "minimum_answers": 20,
+  "thresholds": {
+    "null": 0.8493857979774475,
+    "directional": 0.9039092063903809
+  },
+  "validation": {
+    "directions": 3046,
+    "no_candidate": 0,
+    "failed_checks": 672,
+    "by_group": {
+      "null": {
+        "passed_checks": 1007,
+        "answered": 530,
+        "label_correct": 477
+      },
+      "directional": {
+        "passed_checks": 1367,
+        "answered": 184,
+        "label_correct": 166
+      }
+    }
+  },
+  "encoder_sha256": "5c02b5f5386420aa7fe3b1aca8b91ca1418aed6b73eb37d6e6f0fb83d80c7351",
+  "validation_questions_sha256": "6b4812aa64e2fa4a15a24ecdb49c3455108855c882c6522223e78da2967bdbbb",
+  "validation_gold_sha256": "555991be755e6e30f928179b2337aea24b9bd6c63ad8a484f8b2bc556bb29ac6"
+}

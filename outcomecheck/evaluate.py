@@ -424,12 +424,29 @@ def write_report(out, result):
     for mode, c in all_runs["native"].items():
         lines.append("| " + " | ".join([mode, *(pct(c[f"recall_at_{k}"], c["directions"]) for k in (1, 5, 10)),
                                         str(c["maximum_depth"])]) + " |")
-    retry = result["verified_retry"]
-    lines.extend(["", f"Verification triggered a second search for {pct(retry['requested'], retry['directions'])} "
-                  f"directed outcomes. The second search produced an answer in {pct(retry['answered'], retry['requested'])} "
-                  f"of the retried cases. Among these answers, {pct(retry['both_match'], retry['answered'])} "
-                  f"had both a matching citation and the correct result. Across all directions, first-pass plus "
-                  f"retry candidate recall was {pct(retry['union_hits'], retry['directions'])}."])
+    policy = result["verification"]
+    cuts = policy["thresholds"]
+    fitted_groups = policy["validation"]["by_group"]
+
+    def cut(group):
+        return "never answered" if cuts[group] is None else f"{cuts[group]:.3f}"
+
+    lines.extend(["", "## Verification policy", "",
+                  "The verified mode cites the encoder's most relevant sentence only when the sentence is a result "
+                  "that names the requested outcome rather than the paired outcome, and when the predicted class "
+                  "probability reaches a threshold fitted on validation labels for at least "
+                  f"{policy['target_label_precision_percent']}% label precision. The thresholds were {cut('null')} "
+                  f"for no-significant-difference findings and {cut('directional')} for increased or decreased "
+                  "findings. Test labels played no part in fitting them.", "",
+                  "| Validation fit | Passed evidence checks | Answered | Label correct / answered |",
+                  "|---|---:|---:|---:|"])
+    for group, name in (("null", "No significant difference"), ("directional", "Increased or decreased")):
+        g = fitted_groups[group]
+        lines.append(f"| {name} | {g['passed_checks']} | {g['answered']} | {pct(g['label_correct'], g['answered'])} |")
+    reasons = policy["test_review_reasons"]
+    lines.extend(["", "| Test review reason | Directed outcomes |", "|---|---:|"])
+    for reason, count in sorted(reasons.items(), key=lambda item: (-item[1], item[0])):
+        lines.append(f"| {reason} | {count} |")
     lines.extend(["", "## Sensitivity to citation length", "",
                   "The following counts reuse the exact matched worklists and vary only the minimum character intersection-over-union against human evidence. A large change across thresholds indicates sensitivity to how sentences and spans were delimited.", "",
                   "| Minimum overlap | Baseline, both correct | Encoder, both correct | Verified, both correct |",
@@ -452,6 +469,7 @@ def main():
     p.add_argument("--data", type=Path, default=Path("data/prepared"))
     p.add_argument("--predictions", type=Path, default=Path("artifacts/predictions"))
     p.add_argument("--training-manifest", type=Path, default=Path("artifacts/models/training.json"))
+    p.add_argument("--verification", type=Path, default=Path("artifacts/models/verification.json"))
     p.add_argument("--out", type=Path, default=Path("reports"))
     args = p.parse_args()
     data, pred_dir, out = args.data, args.predictions, args.out
@@ -480,7 +498,11 @@ def main():
             or fitted["train_gold_sha256"] != sha256(data / "gold" / "train.jsonl")
             or fitted["train_questions_sha256"] != sha256(data / "runtime" / "train.jsonl")):
         raise ValueError("Prediction checkpoint and prepared training data must match the fitted model manifest")
-    files.append(args.training_manifest)
+    verification = json.loads(args.verification.read_text(encoding="utf-8"))
+    if (verification.get("encoder_sha256") != fitted["encoder_sha256"]
+            or verification.get("validation_gold_sha256") != sha256(data / "gold" / "validation.jsonl")):
+        raise ValueError("Verification thresholds must be calibrated on this validation split for the fitted encoder")
+    files.extend([args.training_manifest, args.verification])
     test = outputs["test"]
     selected, controls = operating_points(outputs["validation"], test)
     # Freeze all selections before opening any held-out annotations.
@@ -504,20 +526,11 @@ def main():
         files.extend([data / "pairs" / f"{split}.jsonl", data / "runtime" / f"{split}.jsonl"])
     files.append(data / "gold" / "test.jsonl")
     code_dir = Path(__file__).parent
-    code_files = ("prepare.py", "train.py", "encoder.py", "retrieval.py", "verify.py", "inference.py", "evaluate.py")
-    retry = Counter(dict.fromkeys(("directions", "requested", "answered", "both_match", "union_hits"), 0))
-    for key, pred in test["verified"].items():
-        pmcid, pid, _ = key
-        extra = [span(c) for c in pred.get("retry_retrieved", [])]
-        if any(s and s[1] > sizes[pmcid] for s in extra):
-            raise ValueError(f"Invalid retry source offsets for {key}")
-        j = judged["verified"][key]
-        retry["directions"] += 1
-        retry["union_hits"] += j.retrieved[2] or any(matches(s, gold[pid][1]) for s in extra)
-        if pred.get("retried"):
-            retry["requested"] += 1
-            retry["answered"] += not pred["review"]
-            retry["both_match"] += not pred["review"] and j.label_ok and j.evidence_ok
+    code_files = ("prepare.py", "train.py", "encoder.py", "retrieval.py", "verify.py", "calibrate.py",
+                  "inference.py", "evaluate.py")
+    policy = {key: verification[key] for key in ("thresholds", "target_label_precision_percent",
+                                                 "minimum_answers", "validation")}
+    policy["test_review_reasons"] = dict(Counter(p["reason"] for p in test["verified"].values() if p["review"]))
     sensitivity = {}
     for threshold in (25, 50, 75):
         sensitivity[str(threshold / 100)] = {}
@@ -528,7 +541,7 @@ def main():
     result = {"corpus": {s: census(*roster[s]) for s in SPLITS}, "results": metrics,
               "coverage_controls": controls, "matched_article_bootstrap": bootstrap_delta(matched["verified"], matched["encoder"]),
               "matched_evidence_sensitivity": sensitivity, "matched_correct_and_total_by_article": matched,
-              "verified_retry": retry, "training": fitted,
+              "verification": policy, "training": fitted,
               "code_sha256": {s: sha256(code_dir / s) for s in code_files},
               "sha256": {f.as_posix(): sha256(f) for f in files}}
     out.mkdir(parents=True, exist_ok=True)
