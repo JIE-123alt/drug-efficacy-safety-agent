@@ -46,7 +46,9 @@ class SavedCalibration(unittest.TestCase):
     def test_calibration_matches_the_encoder_and_every_verified_answer_respects_it(self):
         manifest = json.loads((MODELS / "verification.json").read_text(encoding="utf-8"))
         training = json.loads((MODELS / "training.json").read_text(encoding="utf-8"))
+        reader = json.loads((MODELS / "direction.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["encoder_sha256"], training["encoder_sha256"])
+        self.assertEqual(manifest["direction_sha256"], reader["direction_sha256"])
         thresholds = manifest["thresholds"]
         self.assertEqual(set(thresholds), set(GROUPS))
         for split in ("validation", "test"):
@@ -56,6 +58,7 @@ class SavedCalibration(unittest.TestCase):
             for row in rows(path):
                 with self.subTest(split=split, prompt=row["prompt_id"], partner=row["other_prompt_id"]):
                     self.assertTrue(row["reason"])
+                    self.assertEqual(row["direction_sha256"], reader["direction_sha256"])
                     if not row["review"]:
                         cut = thresholds[finding_group(row["label"])]
                         self.assertIsNotNone(cut)

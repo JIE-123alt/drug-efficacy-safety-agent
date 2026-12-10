@@ -1,7 +1,7 @@
 """Fit the verified mode's answer thresholds on the validation split. Test labels are never opened.
 
 For each finding group (null, directional), rank validation answers that pass the evidence checks
-by the predicted class probability. The threshold is the lowest probability at which the ranked
+by the predicted class probability (from the direction reader when artifacts/models/direction.joblib exists). The threshold is the lowest probability at which the ranked
 answers still reach the target label precision, counting at least --minimum answers.
 """
 from __future__ import annotations
@@ -71,13 +71,15 @@ def main():
         chosen = [ok for g, p, ok in scored if g == group and cut is not None and p >= cut]
         answered[group] = {"passed_checks": sum(g == group for g, _, _ in scored),
                            "answered": len(chosen), "label_correct": sum(chosen)}
+    reader = "the arm-masked direction reader" if agent.direction is not None else "the encoder's effect head"
     manifest = {
         "policy": "Cite the encoder's most relevant sentence only if it passes the evidence checks and the "
-                  "predicted class probability reaches the threshold for its finding group.",
+                  f"predicted class probability from {reader} reaches the threshold for its finding group.",
         "score": "predicted class probability", "target_label_precision_percent": args.target_percent,
         "minimum_answers": args.minimum, "thresholds": thresholds,
         "validation": {**outcomes, "by_group": answered},
         "encoder_sha256": agent.hashes["encoder"],
+        "direction_sha256": agent.hashes["direction"],
         "validation_questions_sha256": digest(args.data / "runtime" / "validation.jsonl"),
         "validation_gold_sha256": digest(args.data / "gold" / "validation.jsonl"),
     }

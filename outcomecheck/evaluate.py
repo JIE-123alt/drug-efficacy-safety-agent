@@ -434,7 +434,8 @@ def write_report(out, result):
     lines.extend(["", "## Verification policy", "",
                   "The verified mode cites the encoder's most relevant sentence only when the sentence is a result "
                   "that names the requested outcome rather than the paired outcome, and when the predicted class "
-                  "probability reaches a threshold fitted on validation labels for at least "
+                  "probability, from the arm-masked direction reader averaged with the encoder's effect head, "
+                  "reaches a threshold fitted on validation labels for at least "
                   f"{policy['target_label_precision_percent']}% label precision. The thresholds were {cut('null')} "
                   f"for no-significant-difference findings and {cut('directional')} for increased or decreased "
                   "findings. Test labels played no part in fitting them.", "",
@@ -470,6 +471,7 @@ def main():
     p.add_argument("--predictions", type=Path, default=Path("artifacts/predictions"))
     p.add_argument("--training-manifest", type=Path, default=Path("artifacts/models/training.json"))
     p.add_argument("--verification", type=Path, default=Path("artifacts/models/verification.json"))
+    p.add_argument("--direction-manifest", type=Path, default=Path("artifacts/models/direction.json"))
     p.add_argument("--out", type=Path, default=Path("reports"))
     args = p.parse_args()
     data, pred_dir, out = args.data, args.predictions, args.out
@@ -502,7 +504,15 @@ def main():
     if (verification.get("encoder_sha256") != fitted["encoder_sha256"]
             or verification.get("validation_gold_sha256") != sha256(data / "gold" / "validation.jsonl")):
         raise ValueError("Verification thresholds must be calibrated on this validation split for the fitted encoder")
-    files.extend([args.training_manifest, args.verification])
+    direction = json.loads(args.direction_manifest.read_text(encoding="utf-8"))
+    reader_hashes = {r.get("direction_sha256") for split in outputs.values() for r in split["verified"].values()}
+    if (reader_hashes != {direction["direction_sha256"]}
+            or verification.get("direction_sha256") != direction["direction_sha256"]
+            or direction.get("train_split_only") is not True
+            or direction["train_gold_sha256"] != sha256(data / "gold" / "train.jsonl")
+            or direction["train_questions_sha256"] != sha256(data / "runtime" / "train.jsonl")):
+        raise ValueError("Verified predictions, thresholds and the training-only direction reader must match")
+    files.extend([args.training_manifest, args.verification, args.direction_manifest])
     test = outputs["test"]
     selected, controls = operating_points(outputs["validation"], test)
     # Freeze all selections before opening any held-out annotations.
@@ -527,7 +537,7 @@ def main():
     files.append(data / "gold" / "test.jsonl")
     code_dir = Path(__file__).parent
     code_files = ("prepare.py", "train.py", "encoder.py", "retrieval.py", "verify.py", "calibrate.py",
-                  "inference.py", "evaluate.py")
+                  "direction.py", "train_direction.py", "inference.py", "evaluate.py")
     policy = {key: verification[key] for key in ("thresholds", "target_label_precision_percent",
                                                  "minimum_answers", "validation")}
     policy["test_review_reasons"] = dict(Counter(p["reason"] for p in test["verified"].values() if p["review"]))
@@ -541,7 +551,7 @@ def main():
     result = {"corpus": {s: census(*roster[s]) for s in SPLITS}, "results": metrics,
               "coverage_controls": controls, "matched_article_bootstrap": bootstrap_delta(matched["verified"], matched["encoder"]),
               "matched_evidence_sensitivity": sensitivity, "matched_correct_and_total_by_article": matched,
-              "verification": policy, "training": fitted,
+              "verification": policy, "training": fitted, "direction_reader": direction,
               "code_sha256": {s: sha256(code_dir / s) for s in code_files},
               "sha256": {f.as_posix(): sha256(f) for f in files}}
     out.mkdir(parents=True, exist_ok=True)

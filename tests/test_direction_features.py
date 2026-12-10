@@ -1,9 +1,12 @@
 import unittest
 
+import numpy as np
+
 from outcomecheck.direction import (COMPARATOR, INTERVENTION, OUTCOME, P_NOT_SIGNIFICANT, P_OTHER,
-                                    P_SIGNIFICANT, anchored_terms, arm_words, arms_with_short_forms, masked,
-                                    names_an_arm, outcome_words, replace_pvalues, short_forms,
-                                    swapped)
+                                    P_SIGNIFICANT, anchored_terms, arm_words, arms_with_short_forms,
+                                    class_probabilities, flip_columns, masked, names_an_arm,
+                                    outcome_words, replace_pvalues, short_forms, swapped, text_pipeline,
+                                    with_swaps)
 
 
 class PValues(unittest.TestCase):
@@ -81,6 +84,30 @@ class AnchoredTerms(unittest.TestCase):
 
         text = f"{INTERVENTION} reduced pain versus {COMPARATOR} xxpsig"
         self.assertEqual(sorted(map(exchange, anchored_terms(text))), sorted(anchored_terms(swapped(text))))
+
+
+class SwapAndSymmetry(unittest.TestCase):
+    def test_only_texts_that_name_an_arm_are_swapped(self):
+        texts, labels, weights = with_swaps(
+            [f"{INTERVENTION} lower", "pain lower"], ["significantly decreased"] * 2, [0.5, 1.0])
+        self.assertEqual(texts[2:], [f"{COMPARATOR} lower"])
+        self.assertEqual(labels[2:], ["significantly increased"])
+        self.assertEqual(weights[2:], [0.5])
+
+    def test_symmetric_reading_mirrors_exactly(self):
+        increased, decreased = "significantly increased", "significantly decreased"
+        texts = [f"{INTERVENTION} higher than {COMPARATOR}", f"{COMPARATOR} higher than {INTERVENTION}",
+                 f"{INTERVENTION} lower than {COMPARATOR}", f"{COMPARATOR} lower than {INTERVENTION}",
+                 "no difference between groups", "similar in both groups"] * 3
+        labels = [increased, decreased, decreased, increased,
+                  "no significant difference", "no significant difference"] * 3
+        model = text_pipeline().fit(texts, labels)
+        text = f"{INTERVENTION} was higher than {COMPARATOR}"
+        p = class_probabilities(model, [text, swapped(text)], symmetric=True)
+        self.assertTrue(np.allclose(p[0], p[1][flip_columns(model.classes_)]))
+        self.assertEqual(model.classes_[p[0].argmax()], increased)
+        plain = class_probabilities(model, ["similar in both groups"], symmetric=True)
+        self.assertTrue(np.allclose(plain, model.predict_proba(["similar in both groups"])))
 
 
 class ShortForms(unittest.TestCase):

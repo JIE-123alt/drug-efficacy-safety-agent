@@ -1,0 +1,81 @@
+{
+  "population": 472,
+  "rows": {
+    "majority class": {
+      "macro_f1": 0.19348370927318295,
+      "accuracy": 0.4088983050847458,
+      "reversal_rate": 0.0
+    },
+    "encoder effect head": {
+      "macro_f1": 0.7007731249039398,
+      "accuracy": 0.7161016949152542,
+      "reversal_rate": 0.24372759856630824
+    },
+    "unmasked TF-IDF baseline": {
+      "macro_f1": 0.75199054507149,
+      "accuracy": 0.7690677966101694,
+      "reversal_rate": 0.23297491039426524
+    },
+    "masked text model": {
+      "macro_f1": 0.7924583210900574,
+      "accuracy": 0.8050847457627118,
+      "reversal_rate": 0.1971326164874552
+    },
+    "average with encoder": {
+      "macro_f1": 0.7938359180848721,
+      "accuracy": 0.8072033898305084,
+      "reversal_rate": 0.2007168458781362
+    }
+  },
+  "candidate": "average with encoder",
+  "interval_vs_encoder": {
+    "macro_f1": [
+      0.057624007589234645,
+      0.1278792923498802
+    ],
+    "reversal_rate": [
+      -0.08591644465037257,
+      0.0
+    ],
+    "pairs_both_correct": [
+      31.0,
+      75.0
+    ]
+  },
+  "downstream_cv": {
+    "encoder effect head": {
+      "answered": 530,
+      "answered_share": 0.17399868680236374,
+      "answered_label_correct": 0.8716981132075472,
+      "directional_answered": 153,
+      "directional_precision": 0.8758169934640523,
+      "pairs_both_correct": 31,
+      "pairs": 1523
+    },
+    "masked text model": {
+      "answered": 893,
+      "answered_share": 0.2931713722915299,
+      "answered_label_correct": 0.8980963045912654,
+      "directional_answered": 348,
+      "directional_precision": 0.9022988505747126,
+      "pairs_both_correct": 97,
+      "pairs": 1523
+    },
+    "average with encoder": {
+      "answered": 938,
+      "answered_share": 0.3079448456992777,
+      "answered_label_correct": 0.8933901918976546,
+      "directional_answered": 299,
+      "directional_precision": 0.882943143812709,
+      "pairs_both_correct": 82,
+      "pairs": 1523
+    }
+  },
+  "pairs_delta": 51,
+  "adoption_rule": {
+    "a_macro_f1_above_encoder": true,
+    "b_reversals_below_encoder": true,
+    "c_pairs_not_below_encoder": true
+  },
+  "adopted": true
+}

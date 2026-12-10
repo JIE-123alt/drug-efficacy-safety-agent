@@ -10,7 +10,16 @@ from __future__ import annotations
 
 import re
 
+import joblib
+import numpy as np
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import make_pipeline
+
+from .encoder import LABELS
 from .retrieval import meaningful, terms
+
+DIRECTION = "direction.joblib"
 
 INTERVENTION, COMPARATOR, OUTCOME = "xxinterv", "xxcompar", "xxoutcome"
 P_SIGNIFICANT, P_NOT_SIGNIFICANT, P_OTHER = "xxpsig", "xxpns", "xxpother"
@@ -143,3 +152,61 @@ def anchored_terms(text, window=ANCHOR_WINDOW):
             if j < i - 1:
                 features.append(f"{tokens[j]}~{tokens[i - 1]}<{arm}")
     return features
+
+
+def text_pipeline(c=3.0, seed=2026):
+    """TF-IDF over anchored features and a multinomial logistic regression, as one object."""
+    return make_pipeline(TfidfVectorizer(analyzer=anchored_terms, min_df=2, sublinear_tf=True),
+                         LogisticRegression(C=c, max_iter=3000, random_state=seed))
+
+
+def with_swaps(texts, labels, weights):
+    """Training rows plus, for each text that names an arm, the arm-swapped copy with the flipped
+    label. A text that names no arm is not swapped: its copy would be identical with the opposite label."""
+    texts, labels, weights = list(texts), list(labels), list(weights)
+    for text, label, weight in zip(texts[:], labels[:], weights[:]):
+        if names_an_arm(text):
+            texts.append(swapped(text))
+            labels.append(FLIP[label])
+            weights.append(weight)
+    return texts, labels, weights
+
+
+def flip_columns(classes):
+    """Column order that reads probabilities for an arm-swapped text back in the original orientation."""
+    classes = list(classes)
+    return [classes.index(FLIP[c]) for c in classes]
+
+
+def class_probabilities(model, texts, symmetric):
+    """Probabilities in model.classes_ order. With symmetric=True, a text that names an arm is also read
+    with the arms exchanged, and the two readings are averaged, so the answer cannot depend on which
+    placeholder the model happens to favour."""
+    texts = list(texts)
+    probabilities = model.predict_proba(texts)
+    if symmetric:
+        rows = [i for i, text in enumerate(texts) if names_an_arm(text)]
+        if rows:
+            mirrored = model.predict_proba([swapped(texts[i]) for i in rows])[:, flip_columns(model.classes_)]
+            probabilities[rows] = (probabilities[rows] + mirrored) / 2
+    return np.asarray(probabilities)
+
+
+class DirectionReader:
+    """The fitted reader saved by `python -m outcomecheck.train_direction`: a question, the cited passage
+    and its article in; probabilities in encoder.LABELS order out."""
+
+    def __init__(self, path):
+        bundle = joblib.load(path)
+        self.model, self.config = bundle["model"], bundle["config"]
+        self.order = [list(self.model.classes_).index(label) for label in LABELS]
+
+    def text(self, q, passage, article):
+        arms = arms_with_short_forms(q, article)
+        return masked(passage, arms, outcome_words(q, arms) if self.config["mask_outcome"] else None)
+
+    def probabilities(self, q, passage, article, encoder_probabilities):
+        reading = class_probabilities(self.model, [self.text(q, passage, article)], self.config["swap"])[0][self.order]
+        if self.config["average_with_encoder"]:
+            reading = (reading + np.asarray(encoder_probabilities, dtype=float)) / 2
+        return reading

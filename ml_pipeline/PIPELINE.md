@@ -22,13 +22,13 @@ Workbench: `ml_pipeline/01_eda.py` (steps 1-3), `02_prep.py` (steps 4-8), later 
 | 6 | Train / validation / test split | done | Official article-level split; test population frozen (fingerprint, 0 touches) |
 | 7 | Feature engineering | done | Arm and P value masking, arm-anchored features, arm swap |
 | 8 | Preprocessing | approved-gate | TF-IDF over anchored features, fitted on train only (78,803 features); Gate B approved 2026-12-10 |
-| 9 | Baseline model | todo | |
-| 10 | Model training | todo | |
-| 11 | Hyperparameter tuning | todo | |
-| 12 | Model evaluation | todo | |
-| 13 | Error analysis | todo | |
+| 9 | Baseline model | done | Encoder head macro-F1 0.701, 24.4% reversals; unmasked TF-IDF 0.752 |
+| 10 | Model training | done | 11 configurations, 5 article folds each, on train only |
+| 11 | Hyperparameter tuning | done | C=3, outcome kept, spans plus sentences, no swap (CV macro-F1 0.762) |
+| 12 | Model evaluation | overridden | Average with encoder: macro-F1 0.794, 20.1% reversals; adopted; Gate C waived by the user |
+| 13 | Error analysis | done | Gains where 0-1 arm is named; both-arm passages unchanged (31% reversals) |
 | 14 | Final test | todo | |
-| 15 | Deployment | todo | |
+| 15 | Deployment | done | `outcomecheck/train_direction.py`, `DirectionReader` in the verified mode; reproduces step 12 exactly |
 | 16 | Monitoring and retraining plan | todo | |
 
 ## Step 1: data inspection
@@ -167,11 +167,91 @@ Model rationale:
 - ruled out: fine-tuned transformer (no GPU, and the app must run offline on a laptop); gradient boosting on sparse n-grams (slower, no gain expected over linear models on text); random or prompt-level splits (prompts cluster in articles, see PMC3580134)
 - metric: macro-F1 on the validation prompts whose cited passage matches the annotation (primary); reversal rate on the same prompts; verified-mode coverage, directional precision and pair metric with article-grouped cross-validated thresholds
 
+## Steps 9-12 procedure (written before any model was trained)
+
+1. Baselines on the 472 validation prompts: majority class, encoder effect head, unmasked TF-IDF baseline.
+2. Article-grouped 5-fold cross-validation on train, one held-out text per prompt (the covering
+   sentence when there is one, otherwise the first span). Stage 1 at C=3: outcome masking (off/on) x
+   training text (spans / spans plus sentences) x arm swap with symmetric prediction (off/on).
+   Stage 2: C in 0.3, 1, 10 for the stage 1 winner. Winner = highest cross-validated macro-F1.
+3. The winner is refitted on all of train. On validation it is compared with its equal-weight average
+   with the encoder probabilities; the one with the higher validation macro-F1 is the candidate.
+4. The candidate is adopted only under the Gate A rule: validation macro-F1 above the encoder head,
+   reversal rate below it, and an article-grouped cross-validated verified-mode pair count not below it
+   (thresholds fitted with `calibrate.fit`, 90% target, 20 minimum, on the other folds).
+5. If it is not adopted, steps 13-16 document a negative result and the test set is not used.
+
+## Step 9: baselines (`03_model.py`, figure 09)
+
+On the 472 validation prompts whose cited passage matches the annotation: majority class macro-F1
+0.193; encoder effect head 0.701 with 24.4% of directional results reversed; the existing unmasked
+TF-IDF baseline 0.752 with 23.3% reversed. The encoder head, which the verified mode used, was the
+weaker of the two trained readers.
+
+## Steps 10-11: training and tuning (figure 11)
+
+Article-grouped 5-fold cross-validation on train. Winner: C=3, outcome words kept, spans plus covering
+sentences, no arm swap: macro-F1 0.762 (fold SD 0.007), reversal rate 19.1%. Outcome masking and the
+training-text choice changed macro-F1 by less than one fold SD.
+
+**Arm swap failed.** It lowered cross-validated macro-F1 from 0.759 to 0.668 and raised reversals from
+19.5% to 32.2%. In 65.9% of directional training rows that name an arm, no direction word lies within
+3 tokens of an arm, so the linear model reads direction from words like "lower" anywhere in the
+sentence, relying on the usual pattern that the sentence's subject is the intervention. Swapping
+makes those words carry both labels equally and removes that prior, while the short-range anchored
+features cannot replace it. The idea needs a reader that links distant words to arms.
+
+## Step 12: validation comparison (figures 12)
+
+| Reader (472 validation prompts) | Macro-F1 | Accuracy | Reversals |
+|---|---:|---:|---:|
+| Majority class | 0.193 | 40.9% | 0.0% |
+| Encoder effect head (previous) | 0.701 | 71.6% | 24.4% |
+| Unmasked TF-IDF baseline | 0.752 | 76.9% | 23.3% |
+| Masked text model | 0.792 | 80.5% | 19.7% |
+| **Average with encoder (adopted)** | **0.794** | **80.7%** | **20.1%** |
+
+- Candidate chosen by the rule written before training (higher validation macro-F1), although the margin
+  over the masked text model alone is 0.001 and the text model alone had more cross-validated pairs (97
+  against 82). Choosing it now would be selection on validation, so the rule stands.
+- Against the encoder head (article-cluster bootstrap, 2,000 resamples): macro-F1 +0.093 (95% CI
+  +0.058 to +0.128); reversals -4.3 points (CI -8.6 to 0.0, so not clearly below); increased and
+  decreased swapped 56 times against 68; directional results read as no difference 16 against 32.
+- Verified mode with article-grouped cross-validated thresholds: pairs with both outcomes correct 82
+  against 31 (difference CI +31 to +75), answered directions 30.8% against 17.4%, directional precision
+  88.3% against 87.6%.
+- **Adoption rule met** (a, b and c all true; `step12_results.json`).
+
+## Step 13: error analysis on validation (`04_eval.py`, figures 13)
+
+- Accuracy rises in every slice, but reversals fall only where the cited passage names one arm (23% to
+  14%) or none (20% to 16%). Where it names both arms (n=128) reversals stay at 31%, the same as the
+  encoder: the anchored features do not yet tell which of two named arms is higher.
+- Passages with no P value gain most (reversals 28% to 18%); passages with a non-significant P value are
+  read correctly 98.5% of the time.
+- Calibration error 0.081; the 100 most confident readings are all correct, so probability ranks
+  answers well for the verified thresholds.
+- Confident mistakes show three causes: an arm named by a letter ("group R"), which masking skips as a
+  single character; a direction word four or more tokens from the arm ("lower in the group placebo"),
+  outside the 3-token window; and wording that reverses meaning ("fewer days with no household work",
+  "in favor of"). These are the next improvements, to be designed on validation only.
+
+## Step 15: deployment
+
+`python -m outcomecheck.train_direction` refits the adopted configuration from the training split alone
+(19,018 rows, 78,803 features) into `artifacts/models/direction.joblib` with a fingerprinted manifest.
+The verified mode keeps the encoder's sentence choice and evidence checks, and reads direction with
+`DirectionReader` (masked reader averaged with the encoder head). The production artifact reproduces
+the step 12 probabilities for all 982 validation prompts (largest difference 3.6e-10, same class for
+all). Thresholds were refitted on validation (null 0.702, directional 0.757); the calibration, the
+predictions and the evaluation all check the reader's SHA-256. Baseline and encoder modes are unchanged.
+
 ## Gate log
 
 - Gate A: approved 2026-12-10
 - Split: user approved keeping the official article-level split instead of guard.split() 2026-12-10
 - Gate B: approved 2026-12-10 (user: "anything else to fix, fix once, dont split anymore" - run steps 9-16 in one pass)
+- Override: Gate C - user approved continuing to steps 13-16 without a stop at Gate C 2026-12-10 - reason: the user asked to fix everything in one pass and not split the work
 
 ## Figures
 - Figure 01_missingness.png: No column has missing values.
@@ -186,3 +266,9 @@ Model rationale:
 - Figure 07_masking_coverage.png: Arm placeholders appear in 58% of validation cited passages and both arms in 27%; short forms defined in the article add 3.0% points. Only texts that name an arm can teach or use arm order (74% of directional training rows can be arm-swapped).
 - Figure 07_anchored_direction_words.png: A direction word anywhere in the evidence moves the share of 'increased' results 30% from the base rate on average; tied to the intervention (within 3 words) it moves 38%, and tied to the comparator 12%, because 'higher than placebo' and 'higher in the placebo group' point opposite ways. The features keep the arm's neighbouring word for this reason.
 - Figure 08_anchored_features_by_direction.png: The TF-IDF vocabulary fitted on training text has 78,803 features, 11,023 of them tied to an arm. The strongest frequent ones put 'increased' at 3% to 100% against a base rate of 56%, while the 20 most common move it only 4% on average: the signal is concentrated in a minority of rows, as the coverage figure predicts.
+- Figure 09_baselines.png: The majority class ('no significant difference') scores macro-F1 0.19. The encoder head scores 0.70 and reverses 24.4% of directional results; the unmasked TF-IDF baseline scores 0.75 and reverses 23.3%. These are the lines to beat.
+- Figure 11_cv_configurations.png: Best cross-validated configuration: C=3 | outcome kept | spans+sentences | swap off (macro-F1 0.762, reversal rate 19.1%). Averaged over the C=3 grid, arm swap changes macro-F1 from 0.759 to 0.668 and the reversal rate from 19.5% to 32.2%. Differences under one fold SD are not meaningful.
+- Figure 12_validation_comparison.png: On 472 validation prompts, the candidate (average with encoder) scores macro-F1 0.794 against the encoder's 0.701 (difference 95% CI +0.058 to +0.128) and reverses 20.1% of directional results against 24.4% (CI -8.6% to +0.0%). Adoption rule met.
+- Figure 12_confusion_matrices.png: Increased and decreased swapped places 68 times for the encoder and 56 times for the candidate; directional results read as no difference: 32 against 16.
+- Figure 13_calibration.png: Expected calibration error 0.081. The 100 most confident readings are 100% correct, so probability ranks answers usefully; the verified mode's thresholds are fitted on validation per finding group, which absorbs the remaining miscalibration.
+- Figure 13_slices.png: Accuracy rises in every slice, but reversals fall only where the cited passage names one arm (23% to 14%) or none (20% to 16%); where it names both arms they stay at 31% (n=128). The arm-anchored features do not yet tell which of two named arms is higher. Passages without a P value gain most (28% to 18%).

@@ -12,6 +12,7 @@ from pathlib import Path
 import joblib
 import torch
 
+from .direction import DIRECTION, DirectionReader
 from .encoder import BiomedicalEncoder, LABELS, TEXT_LENGTH, TokenBatcher, digest
 from .retrieval import ArticleIndex, baseline_text, features
 from .verify import GROUPS, check, finding_group
@@ -65,6 +66,12 @@ class TrialAgent:
         self.encoder.eval()
         self.baseline = joblib.load(models/"baseline.joblib")
         self.hashes = {"baseline":digest(models/"baseline.joblib"),"encoder":digest(models/"encoder.pt")}
+        # The verified mode reads the cited sentence's direction with the arm-masked reader.
+        self.direction = None
+        self.hashes["direction"] = None
+        if (models/DIRECTION).is_file():
+            self.direction = DirectionReader(models/DIRECTION)
+            self.hashes["direction"] = digest(models/DIRECTION)
         self.verification_path = models/VERIFICATION
         self.verification = None
         if self.verification_path.is_file():
@@ -74,10 +81,11 @@ class TrialAgent:
         self.questions = {}
 
     def thresholds(self):
-        """Answer thresholds fitted on validation for this exact encoder checkpoint."""
-        if self.verification is None or self.verification.get("encoder_sha256") != self.hashes["encoder"]:
-            raise FileNotFoundError(f"{self.verification_path} is missing or belongs to another encoder. "
-                                    "Run python -m outcomecheck.calibrate first.")
+        """Answer thresholds fitted on validation for this exact encoder and direction reader."""
+        if (self.verification is None or self.verification.get("encoder_sha256") != self.hashes["encoder"]
+                or self.verification.get("direction_sha256") != self.hashes["direction"]):
+            raise FileNotFoundError(f"{self.verification_path} is missing or belongs to another encoder or "
+                                    "direction reader. Run python -m outcomecheck.calibrate first.")
         thresholds = self.verification["thresholds"]
         if set(thresholds) != set(GROUPS):
             raise ValueError(f"{self.verification_path} must define thresholds for {', '.join(GROUPS)}.")
@@ -116,13 +124,17 @@ class TrialAgent:
         return self.questions[key]
 
     def first_choice(self,q):
-        """The encoder's most relevant candidate, its predicted class and that class's probability."""
+        """The encoder's most relevant candidate, its predicted class and that class's probability.
+        With a direction reader, the class is read from the candidate by the arm-masked reader."""
         initial,scores,_ = self.candidates(q)
         if not initial:
             return None
         chosen = max(initial,key=lambda i: scores[i][0])
         _,label,probs = scores[chosen]
-        return chosen,label,probs[LABELS.index(label)]
+        if self.direction is not None:
+            probs = self.direction.probabilities(q,self.index.passages[chosen].text,self.previous_text,probs)
+            label = LABELS[max(range(len(probs)),key=probs.__getitem__)]
+        return chosen,label,float(probs[LABELS.index(label)])
 
     def answer(self,q,rival,mode):
         if mode not in MODES:
@@ -151,7 +163,8 @@ class TrialAgent:
             row["reason"] = "Supervised evidence ranking."
         else:
             chosen,label,confidence = self.first_choice(q)
-            row.update(classifier_label=label,classifier_probability=confidence)
+            row.update(classifier_label=label,classifier_probability=confidence,
+                       direction_sha256=self.hashes["direction"])
             ok,reason = check(q,rival,index.passages[chosen])
             if not ok:
                 row["reason"] = reason

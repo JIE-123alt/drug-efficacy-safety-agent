@@ -1,0 +1,29 @@
+{
+  "model": "logistic regression on TF-IDF of arm-masked, arm-anchored passage features",
+  "config": {
+    "c": 3.0,
+    "mask_outcome": false,
+    "training_text": "spans+sentences",
+    "swap": false,
+    "average_with_encoder": true
+  },
+  "labels": [
+    "significantly decreased",
+    "no significant difference",
+    "significantly increased"
+  ],
+  "train_split_only": true,
+  "counts": {
+    "rows": 19018,
+    "prompts": 9723,
+    "articles": 2634,
+    "by_source": {
+      "span": 15345,
+      "sentence": 3673
+    },
+    "vocabulary": 78803
+  },
+  "train_questions_sha256": "9d95ddd510166df3296eee6209938adaa0540261cd7a12f4f0317f3bd1dada63",
+  "train_gold_sha256": "4013891610e77c0870d4e04ddeea22e287f381729b578844437c5931697f2daf",
+  "direction_sha256": "77ce429ac4d14de06a103827bc8bfbf93d9489c0c955fa553b7b126491391884"
+}
