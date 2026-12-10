@@ -4,12 +4,12 @@ The unit here is one requested outcome within a pair. The table uses each mode�
 
 | Native outcome | Baseline | Encoder | Encoder + verification |
 |---|---:|---:|---:|
-| Citation matches only the other outcome | 19 | 90 | 5 |
-| Correct finding and evidence | 755 | 1208 | 55 |
-| Incorrect result despite matching evidence | 244 | 487 | 8 |
-| No reference match among the first ten candidates | 797 | 762 | 13 |
-| Pharmacist review | 0 | 0 | 3083 |
-| Reference retrieved but citation misses the matched span | 1399 | 667 | 50 |
+| Citation matches only the other outcome | 19 | 90 | 14 |
+| Correct finding and evidence | 755 | 1208 | 503 |
+| Incorrect result despite matching evidence | 244 | 487 | 44 |
+| No reference match among the first ten candidates | 797 | 762 | 172 |
+| Pharmacist review | 0 | 0 | 2340 |
+| Reference retrieved but citation misses the matched span | 1399 | 667 | 141 |
 
 ## Verified system by reference class
 
@@ -17,9 +17,9 @@ Each cell counts a directed outcome in an eligible pair, using the native verifi
 
 | Human finding | Increased | Decreased | No significant difference | Review |
 |---|---:|---:|---:|---:|
-| significantly increased | 26 | 14 | 5 | 966 |
-| significantly decreased | 12 | 12 | 2 | 697 |
-| no significant difference | 3 | 0 | 57 | 1420 |
+| significantly increased | 95 | 12 | 40 | 864 |
+| significantly decreased | 29 | 43 | 45 | 606 |
+| no significant difference | 32 | 10 | 568 | 870 |
 
 ## Examples from unseen publications
 
@@ -27,46 +27,46 @@ The examples below take one case per observed error type, preferring different p
 
 ### Citation matches only the other outcome
 
-**PMC3137438 · prompts 6394 and 6395 · verified**
+**PMC1871574 · prompts 298 and 300 · verified**
 
-The requested outcome was **Microleakage after three months** for Calcium hydroxide compared with No medication. The second question concerned **Microleakage after one week**.
+The requested outcome was **Smoking cessation at 6 months** for Smoking cessation advice and NRT offered compared with Usual care. The second question concerned **Smoking habits at 6 months**.
 
 The human result was **no significant difference**. The agent returned **no significant difference**.
 
-Reference evidence begins “In both group 1 and group 2, microleakage increased after three…” (characters 1107–1238).
+Reference evidence begins “there was no statistically significant difference between the intervention and control…” (characters 19921–20317).
 
-The model citation was “Analysis of the results in both evaluation periods (one week and…” (characters 8067–8292).
-It matches the human span at characters 8067–8292 for **Microleakage after one week**.
+The model citation was “There were no statistically significant differences between the groups, at 6…” (characters 21468–21604).
+It matches the human span at characters 21468–21604 for **Smoking habits at 6 months**.
 
-[Read the trial report](https://pmc.ncbi.nlm.nih.gov/articles/PMC3137438/)
+[Read the trial report](https://pmc.ncbi.nlm.nih.gov/articles/PMC1871574/)
 
 ### Incorrect result despite matching evidence
 
-**PMC3329820 · prompts 9714 and 9715 · verified**
+**PMC1968524 · prompts 11405 and 11404 · verified**
 
-The requested outcome was **Postbreakfast plasma glucose** for Daily exercise compared with Non-daily exercise. The second question concerned **Postbreakfast plasma insulin**.
+The requested outcome was **mucositis** for continuous infusion (CI) pump compared with bolus therapy. The second question concerned **nausea**.
 
-The human result was **significantly decreased**. The agent returned **significantly increased**.
+The human result was **significantly increased**. The agent returned **significantly decreased**.
 
-Reference evidence begins “Postbreakfast plasma glucose and insulin concentrations on day 2 were lower…” (characters 17207–17423).
+Reference evidence begins “There was significantly less nausea (P = 0.037) but more mucositis…” (characters 1410–1502).
 
-The model citation was “Postbreakfast plasma glucose and insulin concentrations on day 2 were lower…” (characters 17207–17419).
+The model citation was “There was significantly less nausea (P = 0.037) but more mucositis…” (characters 1410–1502).
 
-[Read the trial report](https://pmc.ncbi.nlm.nih.gov/articles/PMC3329820/)
+[Read the trial report](https://pmc.ncbi.nlm.nih.gov/articles/PMC1968524/)
 
 ### No reference match among the first ten candidates
 
-**PMC4336131 · prompts 7209 and 7206 · verified**
+**PMC1705528 · prompts 11514 and 11513 · verified**
 
-The requested outcome was **Portion of enteral nutrition** for Rikkunshito compared with Metoclopramide. The second question concerned **50% of the target enteral nutrition speed**.
+The requested outcome was **Percent of aborted episodes** for Acyclovir compared with placebo. The second question concerned **Median time (days) to lesion healing**.
 
-The human result was **no significant difference**. The agent returned **no significant difference**.
+The human result was **significantly increased**. The agent returned **significantly decreased**.
 
-Reference evidence begins “The portion of enteral nutrition provided to the patients. No differences…” (characters 11163–11304).
+Reference evidence begins “Acyclovir [13, 19] 800 mg tid × 2 days versus placebo200…” (characters 7413–7613).
 
-The model citation was “The portions of enteral nutrition provided to the target amount and…” (characters 1355–1527).
+The model citation was “DrugTreatment regimenMedian time (days) to lesion healing (treatment vs control)Percent of…” (characters 7283–7431).
 
-[Read the trial report](https://pmc.ncbi.nlm.nih.gov/articles/PMC4336131/)
+[Read the trial report](https://pmc.ncbi.nlm.nih.gov/articles/PMC1705528/)
 
 ### Pharmacist review
 
@@ -80,23 +80,23 @@ Reference evidence begins “The mean size of the posterior capsulorhexis was 4.
 
 The model citation was no mapped source span.
 
-The recorded review reason was “The intervention cannot be matched in the local report context. The results-section search did not establish support.”
+The recorded review reason was “The model's probability for this result is below the level calibrated on validation for this kind of finding.”
 
 [Read the trial report](https://pmc.ncbi.nlm.nih.gov/articles/PMC1434781/)
 
 ### Reference retrieved but citation misses the matched span
 
-**PMC1713262 · prompts 11485 and 11483 · verified**
+**PMC1931598 · prompts 11263 and 11262 · verified**
 
-The requested outcome was **the prevalence of asexual blood stage–positive patients** for Cotrifazid compared with mefloquine, standard treatment of quinine with sulfadoxine–pyrimethamine (SP). The second question concerned **the clinical cure rate**.
+The requested outcome was **Second process half lifes** for with hot compresses on the right upper abdomen over 40 minutes compared with without hot compresses on the right upper abdomen over 40 minutes. The second question concerned **analyses the area under the curves (AUC)**.
 
-The human result was **significantly increased**. The agent returned **significantly increased**.
+The human result was **no significant difference**. The agent returned **no significant difference**.
 
-Reference evidence begins “on day 14, the prevalence of asexual blood-stage Plasmodium-positive patients was…” (characters 26401–26657).
+Reference evidence begins “Second process half lifes were smaller with hot compresses, although not…” (characters 8866–8963).
 
-The model citation was “Among the efficacy analysis population (72 Cotrifazid, 71 mefloquine, and 75…” (characters 1491–1934).
+The model citation was “Within the two compartment model, however, first process half lifes were…” (characters 8752–8865).
 
-[Read the trial report](https://pmc.ncbi.nlm.nih.gov/articles/PMC1713262/)
+[Read the trial report](https://pmc.ncbi.nlm.nih.gov/articles/PMC1931598/)
 
 ## Interpretation
 

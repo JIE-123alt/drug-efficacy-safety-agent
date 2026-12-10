@@ -1,12 +1,13 @@
 {
   "code_sha256": {
+    "calibrate.py": "1c24145050b29848159906cc0e946d6b65464e95bb124fb7ca74f13de55ecc09",
     "encoder.py": "28d8d2ab46b163ad943640ae878867f5cc006463fd67dad019d1e3bca197fc0d",
-    "evaluate.py": "76ba2370b72f3ccba34078ee0bad0996d759826090b372325845be196d4b016e",
-    "inference.py": "91b49199b1e38818ffc82ce0f252dde68804acb5f1e9141b9c9fe643abc23e5c",
+    "evaluate.py": "53b8af982353db62061172228e04d960c2b82d4737a6dfcf9098d7215da3512e",
+    "inference.py": "300900c2806fae50f42035300f8eef1790474d089006800b152d6906b5c79279",
     "prepare.py": "f846664e2ee4d8e422940008a236624a4df11184050730c560bdfe6d4b4bfcc1",
     "retrieval.py": "b6a7fb9fcff179f1b7050545a9cea899329d55819a143a40554aaa5afb65cf20",
     "train.py": "8c4a8c410948bf0f5ba67e57190b339f94e7198c7672133ae1869f9e24702414",
-    "verify.py": "e14d7b85e0e8d559bf9187a5ba95765df8168cec714257123c1b6943f5387c3c"
+    "verify.py": "82dc5238201153fb84fc6048c02b6fccbc70e14efe2b358887393d6adc5601da"
   },
   "corpus": {
     "test": {
@@ -47,31 +48,31 @@
     "cutoffs": {
       "baseline": {
         "all_eligible": false,
-        "confidence": 0.9729805625948444,
-        "tie": "0302fdbc4542d3c4ab35f408dcd3308d61495faaf4e837ae273404baca6aaa7b"
+        "confidence": 0.8145791756342243,
+        "tie": "e4044d48c155c63a1fa63e347ca15ad1d303467f107f4e1f480ff87b44cbd6c5"
       },
       "encoder": {
         "all_eligible": false,
-        "confidence": 0.9421865062112889,
-        "tie": "78acd5b4c95fafeaf25189d530bcc6bc77e5a7895efd4108e1a9301fde1ace33"
+        "confidence": 0.6896104623697944,
+        "tie": "3ae57af1d404500c804567de57fc31c67a565c94f826edd2d77dfa6d83bf254b"
       },
       "verified": {
         "all_eligible": true,
-        "confidence": 0.00032844009678782997,
-        "tie": "42ca49024cd1088fcd89b7a4dc47f129d9c60b2c0ffdd194f73f29b24dd05578"
+        "confidence": 0.8493857979774475,
+        "tie": "017461da1a3228c49675f5e5c1aeac1ac04b4e253c8251453e2350983897f23f"
       }
     },
     "test_directions": 3214,
-    "test_quota": 131,
+    "test_quota": 753,
     "validation_directions": 3046,
-    "validation_target": 0.048260013131976365
+    "validation_target": 0.23440577806959947
   },
   "matched_article_bootstrap": {
     "articles": 252,
-    "difference": 0.0031113876789047915,
-    "lower": -0.000663129973474801,
+    "difference": 0.0,
+    "lower": -0.009883720930232558,
     "replicates": 2000,
-    "upper": 0.008917197452229299
+    "upper": 0.010645375914836993
   },
   "matched_correct_and_total_by_article": {
     "baseline": {
@@ -116,7 +117,7 @@
         10
       ],
       "PMC1871574": [
-        0,
+        1,
         105
       ],
       "PMC1931598": [
@@ -172,7 +173,7 @@
         15
       ],
       "PMC270000": [
-        1,
+        6,
         6
       ],
       "PMC2723123": [
@@ -216,7 +217,7 @@
         6
       ],
       "PMC3021887": [
-        0,
+        3,
         10
       ],
       "PMC3051215": [
@@ -232,7 +233,7 @@
         3
       ],
       "PMC3162205": [
-        0,
+        3,
         10
       ],
       "PMC3172326": [
@@ -260,7 +261,7 @@
         15
       ],
       "PMC3253463": [
-        0,
+        1,
         10
       ],
       "PMC3257955": [
@@ -316,7 +317,7 @@
         1
       ],
       "PMC3329820": [
-        0,
+        2,
         11
       ],
       "PMC3332247": [
@@ -352,7 +353,7 @@
         6
       ],
       "PMC3536709": [
-        0,
+        1,
         21
       ],
       "PMC3539107": [
@@ -456,7 +457,7 @@
         15
       ],
       "PMC3914313": [
-        0,
+        1,
         10
       ],
       "PMC3925077": [
@@ -488,7 +489,7 @@
         15
       ],
       "PMC4094569": [
-        0,
+        1,
         4
       ],
       "PMC4096387": [
@@ -500,7 +501,7 @@
         2
       ],
       "PMC4109867": [
-        0,
+        3,
         36
       ],
       "PMC4118506": [
@@ -540,7 +541,7 @@
         1
       ],
       "PMC4218710": [
-        0,
+        3,
         10
       ],
       "PMC4221328": [
@@ -620,7 +621,7 @@
         1
       ],
       "PMC4497728": [
-        0,
+        1,
         36
       ],
       "PMC4508540": [
@@ -644,11 +645,11 @@
         1
       ],
       "PMC4598102": [
-        0,
+        1,
         10
       ],
       "PMC4600230": [
-        0,
+        1,
         10
       ],
       "PMC4602159": [
@@ -920,11 +921,11 @@
         1
       ],
       "PMC5516192": [
-        1,
+        3,
         15
       ],
       "PMC5525580": [
-        0,
+        1,
         15
       ],
       "PMC5536158": [
@@ -932,7 +933,7 @@
         3
       ],
       "PMC5541727": [
-        0,
+        1,
         21
       ],
       "PMC5551190": [
@@ -976,7 +977,7 @@
         1
       ],
       "PMC5702366": [
-        0,
+        1,
         10
       ],
       "PMC5705350": [
@@ -1068,7 +1069,7 @@
         1
       ],
       "PMC5947263": [
-        0,
+        3,
         10
       ],
       "PMC5968838": [
@@ -1126,7 +1127,7 @@
         10
       ],
       "PMC1871574": [
-        1,
+        10,
         105
       ],
       "PMC1931598": [
@@ -1170,7 +1171,7 @@
         6
       ],
       "PMC2667135": [
-        0,
+        1,
         10
       ],
       "PMC2699714": [
@@ -1178,11 +1179,11 @@
         3
       ],
       "PMC2699720": [
-        0,
+        1,
         15
       ],
       "PMC270000": [
-        0,
+        1,
         6
       ],
       "PMC2723123": [
@@ -1210,7 +1211,7 @@
         6
       ],
       "PMC2882922": [
-        0,
+        1,
         6
       ],
       "PMC2909923": [
@@ -1218,7 +1219,7 @@
         15
       ],
       "PMC2956883": [
-        0,
+        1,
         3
       ],
       "PMC3003523": [
@@ -1250,7 +1251,7 @@
         3
       ],
       "PMC3179725": [
-        0,
+        3,
         6
       ],
       "PMC3191350": [
@@ -1278,7 +1279,7 @@
         1
       ],
       "PMC3264513": [
-        0,
+        1,
         6
       ],
       "PMC3266479": [
@@ -1422,7 +1423,7 @@
         3
       ],
       "PMC3778569": [
-        0,
+        1,
         1
       ],
       "PMC3790030": [
@@ -1454,7 +1455,7 @@
         3
       ],
       "PMC3878029": [
-        0,
+        1,
         6
       ],
       "PMC387830": [
@@ -1482,7 +1483,7 @@
         10
       ],
       "PMC4023937": [
-        0,
+        1,
         4
       ],
       "PMC4076224": [
@@ -1522,7 +1523,7 @@
         6
       ],
       "PMC4143738": [
-        0,
+        1,
         15
       ],
       "PMC4145879": [
@@ -1554,7 +1555,7 @@
         10
       ],
       "PMC4221328": [
-        0,
+        1,
         3
       ],
       "PMC4249579": [
@@ -1582,7 +1583,7 @@
         6
       ],
       "PMC4296355": [
-        0,
+        1,
         10
       ],
       "PMC4334844": [
@@ -1590,7 +1591,7 @@
         1
       ],
       "PMC4336131": [
-        0,
+        1,
         15
       ],
       "PMC4344344": [
@@ -1630,11 +1631,11 @@
         1
       ],
       "PMC4497728": [
-        0,
+        1,
         36
       ],
       "PMC4508540": [
-        0,
+        1,
         15
       ],
       "PMC4530661": [
@@ -1654,7 +1655,7 @@
         1
       ],
       "PMC4598102": [
-        0,
+        1,
         10
       ],
       "PMC4600230": [
@@ -1670,7 +1671,7 @@
         10
       ],
       "PMC4639584": [
-        0,
+        1,
         10
       ],
       "PMC4644305": [
@@ -1738,7 +1739,7 @@
         6
       ],
       "PMC4779585": [
-        0,
+        3,
         15
       ],
       "PMC4803206": [
@@ -1790,7 +1791,7 @@
         1
       ],
       "PMC4889193": [
-        0,
+        3,
         15
       ],
       "PMC4893758": [
@@ -1834,7 +1835,7 @@
         10
       ],
       "PMC5051624": [
-        0,
+        1,
         10
       ],
       "PMC5057302": [
@@ -1930,7 +1931,7 @@
         1
       ],
       "PMC5516192": [
-        0,
+        3,
         15
       ],
       "PMC5525580": [
@@ -1942,7 +1943,7 @@
         3
       ],
       "PMC5541727": [
-        0,
+        1,
         21
       ],
       "PMC5551190": [
@@ -1970,7 +1971,7 @@
         3
       ],
       "PMC5620095": [
-        0,
+        3,
         10
       ],
       "PMC5633094": [
@@ -2018,7 +2019,7 @@
         1
       ],
       "PMC5781293": [
-        0,
+        1,
         6
       ],
       "PMC5789502": [
@@ -2054,7 +2055,7 @@
         1
       ],
       "PMC5840469": [
-        0,
+        1,
         6
       ],
       "PMC5850185": [
@@ -2078,7 +2079,7 @@
         1
       ],
       "PMC5947263": [
-        0,
+        1,
         10
       ],
       "PMC5968838": [
@@ -2108,7 +2109,7 @@
         1
       ],
       "PMC1693558": [
-        0,
+        1,
         10
       ],
       "PMC1705528": [
@@ -2136,7 +2137,7 @@
         10
       ],
       "PMC1871574": [
-        0,
+        7,
         105
       ],
       "PMC1931598": [
@@ -2188,7 +2189,7 @@
         3
       ],
       "PMC2699720": [
-        0,
+        1,
         15
       ],
       "PMC270000": [
@@ -2228,7 +2229,7 @@
         15
       ],
       "PMC2956883": [
-        0,
+        1,
         3
       ],
       "PMC3003523": [
@@ -2260,7 +2261,7 @@
         3
       ],
       "PMC3179725": [
-        0,
+        1,
         6
       ],
       "PMC3191350": [
@@ -2288,7 +2289,7 @@
         1
       ],
       "PMC3264513": [
-        0,
+        1,
         6
       ],
       "PMC3266479": [
@@ -2336,7 +2337,7 @@
         1
       ],
       "PMC3329820": [
-        1,
+        0,
         11
       ],
       "PMC3332247": [
@@ -2364,7 +2365,7 @@
         1
       ],
       "PMC3477095": [
-        0,
+        1,
         6
       ],
       "PMC3504074": [
@@ -2464,7 +2465,7 @@
         3
       ],
       "PMC3878029": [
-        0,
+        3,
         6
       ],
       "PMC387830": [
@@ -2480,7 +2481,7 @@
         10
       ],
       "PMC3925077": [
-        0,
+        1,
         6
       ],
       "PMC3936115": [
@@ -2492,7 +2493,7 @@
         10
       ],
       "PMC4023937": [
-        0,
+        1,
         4
       ],
       "PMC4076224": [
@@ -2560,7 +2561,7 @@
         1
       ],
       "PMC4218710": [
-        0,
+        1,
         10
       ],
       "PMC4221328": [
@@ -2592,7 +2593,7 @@
         6
       ],
       "PMC4296355": [
-        0,
+        1,
         10
       ],
       "PMC4334844": [
@@ -2600,7 +2601,7 @@
         1
       ],
       "PMC4336131": [
-        3,
+        1,
         15
       ],
       "PMC4344344": [
@@ -2640,7 +2641,7 @@
         1
       ],
       "PMC4497728": [
-        0,
+        3,
         36
       ],
       "PMC4508540": [
@@ -2664,7 +2665,7 @@
         1
       ],
       "PMC4598102": [
-        0,
+        3,
         10
       ],
       "PMC4600230": [
@@ -2680,7 +2681,7 @@
         10
       ],
       "PMC4639584": [
-        0,
+        2,
         10
       ],
       "PMC4644305": [
@@ -2748,7 +2749,7 @@
         6
       ],
       "PMC4779585": [
-        0,
+        3,
         15
       ],
       "PMC4803206": [
@@ -2840,11 +2841,11 @@
         6
       ],
       "PMC5047648": [
-        0,
+        1,
         10
       ],
       "PMC5051624": [
-        0,
+        1,
         10
       ],
       "PMC5057302": [
@@ -2896,7 +2897,7 @@
         1
       ],
       "PMC5377263": [
-        0,
+        1,
         10
       ],
       "PMC5381869": [
@@ -2940,7 +2941,7 @@
         1
       ],
       "PMC5516192": [
-        0,
+        3,
         15
       ],
       "PMC5525580": [
@@ -2980,7 +2981,7 @@
         3
       ],
       "PMC5620095": [
-        0,
+        3,
         10
       ],
       "PMC5633094": [
@@ -3020,7 +3021,7 @@
         10
       ],
       "PMC5771358": [
-        2,
+        0,
         10
       ],
       "PMC5777645": [
@@ -3088,7 +3089,7 @@
         1
       ],
       "PMC5947263": [
-        0,
+        6,
         10
       ],
       "PMC5968838": [
@@ -3107,68 +3108,68 @@
   },
   "matched_evidence_sensitivity": {
     "0.25": {
-      "baseline": 4,
-      "encoder": 2,
-      "verified": 6
+      "baseline": 42,
+      "encoder": 57,
+      "verified": 49
     },
     "0.5": {
-      "baseline": 4,
-      "encoder": 1,
-      "verified": 6
+      "baseline": 39,
+      "encoder": 47,
+      "verified": 47
     },
     "0.75": {
-      "baseline": 3,
-      "encoder": 1,
-      "verified": 6
+      "baseline": 36,
+      "encoder": 43,
+      "verified": 41
     }
   },
   "results": {
     "all": {
       "matched": {
         "baseline": {
-          "answered": 131,
-          "answered_evidence_match": 112,
-          "answered_label_correct": 124,
-          "both_answered": 5,
-          "both_correct": 4,
+          "answered": 753,
+          "answered_evidence_match": 476,
+          "answered_label_correct": 604,
+          "both_answered": 124,
+          "both_correct": 39,
           "directions": 3214,
           "maximum_depth": 10,
           "pairs": 1607,
-          "partner_only": 1,
+          "partner_only": 6,
           "recall_at_1": 999,
           "recall_at_10": 2412,
           "recall_at_5": 1953,
-          "review": 3083
+          "review": 2461
         },
         "encoder": {
-          "answered": 131,
-          "answered_evidence_match": 86,
-          "answered_label_correct": 125,
-          "both_answered": 7,
-          "both_correct": 1,
+          "answered": 753,
+          "answered_evidence_match": 538,
+          "answered_label_correct": 621,
+          "both_answered": 125,
+          "both_correct": 47,
           "directions": 3214,
           "maximum_depth": 10,
           "pairs": 1607,
-          "partner_only": 4,
+          "partner_only": 19,
           "recall_at_1": 999,
           "recall_at_10": 2412,
           "recall_at_5": 1953,
-          "review": 3083
+          "review": 2461
         },
         "verified": {
-          "answered": 131,
-          "answered_evidence_match": 63,
-          "answered_label_correct": 95,
-          "both_answered": 33,
-          "both_correct": 6,
+          "answered": 753,
+          "answered_evidence_match": 481,
+          "answered_label_correct": 613,
+          "both_answered": 109,
+          "both_correct": 47,
           "directions": 3214,
           "maximum_depth": 10,
           "pairs": 1607,
-          "partner_only": 5,
+          "partner_only": 12,
           "recall_at_1": 999,
           "recall_at_10": 2412,
           "recall_at_5": 1953,
-          "review": 3083
+          "review": 2461
         }
       },
       "native": {
@@ -3203,92 +3204,92 @@
           "review": 0
         },
         "verified": {
-          "answered": 131,
-          "answered_evidence_match": 63,
-          "answered_label_correct": 95,
-          "both_answered": 33,
-          "both_correct": 6,
+          "answered": 874,
+          "answered_evidence_match": 547,
+          "answered_label_correct": 706,
+          "both_answered": 144,
+          "both_correct": 55,
           "directions": 3214,
           "maximum_depth": 10,
           "pairs": 1607,
-          "partner_only": 5,
+          "partner_only": 14,
           "recall_at_1": 999,
           "recall_at_10": 2412,
           "recall_at_5": 1953,
-          "review": 3083
+          "review": 2340
         }
       },
       "validation cutoff": {
         "baseline": {
-          "answered": 123,
-          "answered_evidence_match": 104,
-          "answered_label_correct": 116,
-          "both_answered": 4,
-          "both_correct": 3,
+          "answered": 709,
+          "answered_evidence_match": 452,
+          "answered_label_correct": 585,
+          "both_answered": 107,
+          "both_correct": 37,
           "directions": 3214,
           "maximum_depth": 10,
           "pairs": 1607,
-          "partner_only": 1,
+          "partner_only": 6,
           "recall_at_1": 999,
           "recall_at_10": 2412,
           "recall_at_5": 1953,
-          "review": 3091
+          "review": 2505
         },
         "encoder": {
-          "answered": 151,
-          "answered_evidence_match": 103,
-          "answered_label_correct": 145,
-          "both_answered": 7,
-          "both_correct": 1,
+          "answered": 808,
+          "answered_evidence_match": 581,
+          "answered_label_correct": 669,
+          "both_answered": 141,
+          "both_correct": 52,
           "directions": 3214,
           "maximum_depth": 10,
           "pairs": 1607,
-          "partner_only": 4,
+          "partner_only": 20,
           "recall_at_1": 999,
           "recall_at_10": 2412,
           "recall_at_5": 1953,
-          "review": 3063
+          "review": 2406
         },
         "verified": {
-          "answered": 131,
-          "answered_evidence_match": 63,
-          "answered_label_correct": 95,
-          "both_answered": 33,
-          "both_correct": 6,
+          "answered": 874,
+          "answered_evidence_match": 547,
+          "answered_label_correct": 706,
+          "both_answered": 144,
+          "both_correct": 55,
           "directions": 3214,
           "maximum_depth": 10,
           "pairs": 1607,
-          "partner_only": 5,
+          "partner_only": 14,
           "recall_at_1": 999,
           "recall_at_10": 2412,
           "recall_at_5": 1953,
-          "review": 3083
+          "review": 2340
         }
       }
     },
     "drug": {
       "matched": {
         "baseline": {
-          "answered": 10,
-          "answered_evidence_match": 7,
-          "answered_label_correct": 10,
-          "both_answered": 0,
-          "both_correct": 0,
+          "answered": 138,
+          "answered_evidence_match": 49,
+          "answered_label_correct": 91,
+          "both_answered": 23,
+          "both_correct": 2,
           "directions": 590,
           "maximum_depth": 10,
           "pairs": 295,
-          "partner_only": 0,
+          "partner_only": 3,
           "recall_at_1": 143,
           "recall_at_10": 405,
           "recall_at_5": 336,
-          "review": 580
+          "review": 452
         },
         "encoder": {
-          "answered": 14,
-          "answered_evidence_match": 11,
-          "answered_label_correct": 13,
-          "both_answered": 1,
-          "both_correct": 0,
+          "answered": 119,
+          "answered_evidence_match": 73,
+          "answered_label_correct": 83,
+          "both_answered": 18,
+          "both_correct": 3,
           "directions": 590,
           "maximum_depth": 10,
           "pairs": 295,
@@ -3296,22 +3297,22 @@
           "recall_at_1": 143,
           "recall_at_10": 405,
           "recall_at_5": 336,
-          "review": 576
+          "review": 471
         },
         "verified": {
-          "answered": 13,
-          "answered_evidence_match": 10,
-          "answered_label_correct": 11,
-          "both_answered": 1,
-          "both_correct": 0,
+          "answered": 143,
+          "answered_evidence_match": 70,
+          "answered_label_correct": 115,
+          "both_answered": 20,
+          "both_correct": 5,
           "directions": 590,
           "maximum_depth": 10,
           "pairs": 295,
-          "partner_only": 1,
+          "partner_only": 2,
           "recall_at_1": 143,
           "recall_at_10": 405,
           "recall_at_5": 336,
-          "review": 577
+          "review": 447
         }
       },
       "native": {
@@ -3346,43 +3347,43 @@
           "review": 0
         },
         "verified": {
-          "answered": 13,
-          "answered_evidence_match": 10,
-          "answered_label_correct": 11,
-          "both_answered": 1,
-          "both_correct": 0,
+          "answered": 150,
+          "answered_evidence_match": 72,
+          "answered_label_correct": 119,
+          "both_answered": 21,
+          "both_correct": 5,
           "directions": 590,
           "maximum_depth": 10,
           "pairs": 295,
-          "partner_only": 1,
+          "partner_only": 2,
           "recall_at_1": 143,
           "recall_at_10": 405,
           "recall_at_5": 336,
-          "review": 577
+          "review": 440
         }
       },
       "validation cutoff": {
         "baseline": {
-          "answered": 10,
-          "answered_evidence_match": 7,
-          "answered_label_correct": 10,
-          "both_answered": 0,
-          "both_correct": 0,
+          "answered": 125,
+          "answered_evidence_match": 47,
+          "answered_label_correct": 85,
+          "both_answered": 17,
+          "both_correct": 2,
           "directions": 590,
           "maximum_depth": 10,
           "pairs": 295,
-          "partner_only": 0,
+          "partner_only": 3,
           "recall_at_1": 143,
           "recall_at_10": 405,
           "recall_at_5": 336,
-          "review": 580
+          "review": 465
         },
         "encoder": {
-          "answered": 19,
-          "answered_evidence_match": 16,
-          "answered_label_correct": 18,
-          "both_answered": 1,
-          "both_correct": 0,
+          "answered": 129,
+          "answered_evidence_match": 83,
+          "answered_label_correct": 89,
+          "both_answered": 20,
+          "both_correct": 3,
           "directions": 590,
           "maximum_depth": 10,
           "pairs": 295,
@@ -3390,34 +3391,35 @@
           "recall_at_1": 143,
           "recall_at_10": 405,
           "recall_at_5": 336,
-          "review": 571
+          "review": 461
         },
         "verified": {
-          "answered": 13,
-          "answered_evidence_match": 10,
-          "answered_label_correct": 11,
-          "both_answered": 1,
-          "both_correct": 0,
+          "answered": 150,
+          "answered_evidence_match": 72,
+          "answered_label_correct": 119,
+          "both_answered": 21,
+          "both_correct": 5,
           "directions": 590,
           "maximum_depth": 10,
           "pairs": 295,
-          "partner_only": 1,
+          "partner_only": 2,
           "recall_at_1": 143,
           "recall_at_10": 405,
           "recall_at_5": 336,
-          "review": 577
+          "review": 440
         }
       }
     }
   },
   "sha256": {
     "artifacts/models/training.json": "15ddfb28703310431d63994475f8f2bfd68a871d9b58e8a40a0f7b61620fdeb5",
-    "artifacts/predictions/test.baseline.jsonl": "3a313ed8f2f8bdd82af2734d49b50af6c2bff9235ff7dffffbb27f5d668c5644",
-    "artifacts/predictions/test.encoder.jsonl": "966b16421cfd8ed95013bd13f7abba59ae1fc9d421f4e7fba98757850cf2609c",
-    "artifacts/predictions/test.verified.jsonl": "ce903be03d23b5ca6195880f683a325c467321e2960d7e9d1dab21f4365ea410",
-    "artifacts/predictions/validation.baseline.jsonl": "ba3304bc28ec91bf43ebb61d16035134cea40455c2c3ff95ba5e6a3abacea7f6",
-    "artifacts/predictions/validation.encoder.jsonl": "19a72d0323e0abf423a107a48e3ee4f36ef3a81538de808fdbcf87382deb86bc",
-    "artifacts/predictions/validation.verified.jsonl": "9e9cbea6334f81630889d01e01926a546988c35a9ac87037f005c2a2564aa041",
+    "artifacts/models/verification.json": "6aebc14e1e8164241468b073ce1a62fb04d684903fdaa39219b0598e2785a278",
+    "artifacts/predictions/test.baseline.jsonl": "5c6bbfff48ea2367694d89f4ed20920efbbf40ee679f3229c3da6781631a7278",
+    "artifacts/predictions/test.encoder.jsonl": "8fbe750a5a705707bf13e926ad285b30ef76bc76782c1d409b3ded06bcfda8c7",
+    "artifacts/predictions/test.verified.jsonl": "bc0d629d7c4784bc8c2b4a5d35d2ad093360c8f211bb3b3eee00b332de9c4f31",
+    "artifacts/predictions/validation.baseline.jsonl": "f315065a963997a91730c1f9c05e953ff7d14b2afd079e5f185320be6a3c91e4",
+    "artifacts/predictions/validation.encoder.jsonl": "57dc148c2261c74137cbabc1d8733e9b7002a900589b55af9b589bbefe5f7bfd",
+    "artifacts/predictions/validation.verified.jsonl": "6fbd64df715fdbe681f3430dbf185a024efc6ecd9e6be46cb3ce5bced3f797e2",
     "data/prepared/gold/test.jsonl": "7cce6df2229ffc0387df535778bafd6b8ef890336437fb05f54cc4ab33b246f1",
     "data/prepared/pairs/test.jsonl": "8fa29dda50b8c7e82248180de95c69d39bf70786fc29f91796387039d3fdd107",
     "data/prepared/pairs/train.jsonl": "fe67973db8921636909f6b973868ef72412accfa5341c074c3b8ba4980df2889",
@@ -3457,11 +3459,36 @@
     "train_questions_sha256": "9d95ddd510166df3296eee6209938adaa0540261cd7a12f4f0317f3bd1dada63",
     "train_split_only": true
   },
-  "verified_retry": {
-    "answered": 70,
-    "both_match": 21,
-    "directions": 3214,
-    "requested": 3153,
-    "union_hits": 2719
+  "verification": {
+    "minimum_answers": 20,
+    "target_label_precision_percent": 90,
+    "test_review_reasons": {
+      "The cited sentence does not identify the selected outcome clearly enough.": 551,
+      "The model's probability for this result is below the level calibrated on validation for this kind of finding.": 1602,
+      "The other selected outcome matches this passage more closely.": 34,
+      "The passage describes methods, an objective or earlier research.": 123,
+      "The sentence appears to report the other selected outcome.": 30
+    },
+    "thresholds": {
+      "directional": 0.9039092063903809,
+      "null": 0.8493857979774475
+    },
+    "validation": {
+      "by_group": {
+        "directional": {
+          "answered": 184,
+          "label_correct": 166,
+          "passed_checks": 1367
+        },
+        "null": {
+          "answered": 530,
+          "label_correct": 477,
+          "passed_checks": 1007
+        }
+      },
+      "directions": 3046,
+      "failed_checks": 672,
+      "no_candidate": 0
+    }
   }
 }

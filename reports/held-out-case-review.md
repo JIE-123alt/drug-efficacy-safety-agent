@@ -1,5 +1,7 @@
 # Manual review of selected held-out cases
 
+> These cases come from the first verification policy's held-out predictions (commit f1fd45e and earlier). The December 2026 revision regenerated the predictions, so the current [error report](error-analysis.md) highlights different examples. The observations about exact-span scoring still apply.
+
 This companion reading checks the five examples highlighted in the error report against their article-level test sources. It asks what the prediction actually says and whether the annotation-match label is a clinically sensible description of it. These are illustrative cases and do not alter the numerical evaluation.
 
 ## A passage can report both time points

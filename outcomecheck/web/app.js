@@ -122,11 +122,12 @@ function card(f) {
     }
     node.append(values);
   }
-  if (f.context || f.candidate_context || f.reviewed_citation || f.table || f.tables?.length || f.candidate_tables?.length) {
+  const inspectable = f.context || f.candidate_context || f.reviewed_citation || f.table || f.tables?.length || f.candidate_tables?.length;
+  if ((f.review && !human) || !inspectable)
+    node.append(el("p", f.reason || "The agent could not verify this outcome against the selected trial.", "metric"));
+  if (inspectable) {
     const open = el("button", "Inspect supporting evidence →", "inspect");
     open.onclick = () => source(f); node.append(open);
-  } else {
-    node.append(el("p", f.reason || "The agent could not verify this outcome against the selected trial.", "metric"));
   }
   return node;
 }
