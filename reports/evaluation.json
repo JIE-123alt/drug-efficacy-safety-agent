@@ -1,12 +1,14 @@
 {
   "code_sha256": {
-    "calibrate.py": "1c24145050b29848159906cc0e946d6b65464e95bb124fb7ca74f13de55ecc09",
+    "calibrate.py": "724b28ff6ef4aa8fca735b371e6ada678a4a25d2e5ff13f1bbefec85b36146eb",
+    "direction.py": "c0669471845cabd4c5bd1a21d1755d1fda31dd905e065696d0d05ede708eb014",
     "encoder.py": "28d8d2ab46b163ad943640ae878867f5cc006463fd67dad019d1e3bca197fc0d",
-    "evaluate.py": "53b8af982353db62061172228e04d960c2b82d4737a6dfcf9098d7215da3512e",
-    "inference.py": "300900c2806fae50f42035300f8eef1790474d089006800b152d6906b5c79279",
+    "evaluate.py": "1afd43f204a438f039b35e1008932f5741bbcac4d83078ab9e4891de8a4296c8",
+    "inference.py": "dde2d82705b588aa0a81dc06f4f9380e8f3e1b0e055b80f2115e08fa0622a52b",
     "prepare.py": "f846664e2ee4d8e422940008a236624a4df11184050730c560bdfe6d4b4bfcc1",
     "retrieval.py": "b6a7fb9fcff179f1b7050545a9cea899329d55819a143a40554aaa5afb65cf20",
     "train.py": "8c4a8c410948bf0f5ba67e57190b339f94e7198c7672133ae1869f9e24702414",
+    "train_direction.py": "bb58f28028fec4dd59f828f998c73d19f237853e671ed0d6b5a33c8fdd34f33a",
     "verify.py": "82dc5238201153fb84fc6048c02b6fccbc70e14efe2b358887393d6adc5601da"
   },
   "corpus": {
@@ -48,31 +50,60 @@
     "cutoffs": {
       "baseline": {
         "all_eligible": false,
-        "confidence": 0.8145791756342243,
-        "tie": "e4044d48c155c63a1fa63e347ca15ad1d303467f107f4e1f480ff87b44cbd6c5"
+        "confidence": 0.7215216574014603,
+        "tie": "3bacc4f419d6669ae4bbf96f8a7a9918d6588a192023d65f9f6a1b3991947ea7"
       },
       "encoder": {
         "all_eligible": false,
-        "confidence": 0.6896104623697944,
-        "tie": "3ae57af1d404500c804567de57fc31c67a565c94f826edd2d77dfa6d83bf254b"
+        "confidence": 0.6071530713165594,
+        "tie": "2d7b6d8efcc278d08c456d20b443cfb8a74aed844f380f1db220b271b4388253"
       },
       "verified": {
         "all_eligible": true,
-        "confidence": 0.8493857979774475,
-        "tie": "017461da1a3228c49675f5e5c1aeac1ac04b4e253c8251453e2350983897f23f"
+        "confidence": 0.7018849665566631,
+        "tie": "798306af3c8a402a131f91b0c34eaaaa69cd87de88d5d4bbba790cb745a2db36"
       }
     },
     "test_directions": 3214,
-    "test_quota": 753,
+    "test_quota": 1033,
     "validation_directions": 3046,
-    "validation_target": 0.23440577806959947
+    "validation_target": 0.3328956007879186
+  },
+  "direction_reader": {
+    "config": {
+      "average_with_encoder": true,
+      "c": 3.0,
+      "mask_outcome": false,
+      "swap": false,
+      "training_text": "spans+sentences"
+    },
+    "counts": {
+      "articles": 2634,
+      "by_source": {
+        "sentence": 3673,
+        "span": 15345
+      },
+      "prompts": 9723,
+      "rows": 19018,
+      "vocabulary": 78803
+    },
+    "direction_sha256": "77ce429ac4d14de06a103827bc8bfbf93d9489c0c955fa553b7b126491391884",
+    "labels": [
+      "significantly decreased",
+      "no significant difference",
+      "significantly increased"
+    ],
+    "model": "logistic regression on TF-IDF of arm-masked, arm-anchored passage features",
+    "train_gold_sha256": "4013891610e77c0870d4e04ddeea22e287f381729b578844437c5931697f2daf",
+    "train_questions_sha256": "9d95ddd510166df3296eee6209938adaa0540261cd7a12f4f0317f3bd1dada63",
+    "train_split_only": true
   },
   "matched_article_bootstrap": {
     "articles": 252,
-    "difference": 0.0,
-    "lower": -0.009883720930232558,
+    "difference": 0.019290603609209707,
+    "lower": 0.0025657472738935213,
     "replicates": 2000,
-    "upper": 0.010645375914836993
+    "upper": 0.03782234957020057
   },
   "matched_correct_and_total_by_article": {
     "baseline": {
@@ -249,7 +280,7 @@
         1
       ],
       "PMC32174": [
-        0,
+        1,
         21
       ],
       "PMC3219777": [
@@ -281,7 +312,7 @@
         2
       ],
       "PMC3290117": [
-        0,
+        1,
         6
       ],
       "PMC3293139": [
@@ -373,7 +404,7 @@
         6
       ],
       "PMC3651817": [
-        0,
+        1,
         2
       ],
       "PMC3659039": [
@@ -389,7 +420,7 @@
         1
       ],
       "PMC3682293": [
-        0,
+        3,
         6
       ],
       "PMC3702153": [
@@ -429,7 +460,7 @@
         6
       ],
       "PMC3840393": [
-        0,
+        1,
         15
       ],
       "PMC3843300": [
@@ -645,7 +676,7 @@
         1
       ],
       "PMC4598102": [
-        1,
+        3,
         10
       ],
       "PMC4600230": [
@@ -833,7 +864,7 @@
         1
       ],
       "PMC5061809": [
-        0,
+        1,
         1
       ],
       "PMC5062234": [
@@ -1061,7 +1092,7 @@
         2
       ],
       "PMC5937443": [
-        0,
+        1,
         10
       ],
       "PMC5940475": [
@@ -1099,7 +1130,7 @@
         1
       ],
       "PMC1693558": [
-        0,
+        1,
         10
       ],
       "PMC1705528": [
@@ -1363,7 +1394,7 @@
         6
       ],
       "PMC3536709": [
-        0,
+        1,
         21
       ],
       "PMC3539107": [
@@ -1455,7 +1486,7 @@
         3
       ],
       "PMC3878029": [
-        1,
+        3,
         6
       ],
       "PMC387830": [
@@ -1511,7 +1542,7 @@
         2
       ],
       "PMC4109867": [
-        0,
+        1,
         36
       ],
       "PMC4118506": [
@@ -1523,7 +1554,7 @@
         6
       ],
       "PMC4143738": [
-        1,
+        3,
         15
       ],
       "PMC4145879": [
@@ -1535,7 +1566,7 @@
         3
       ],
       "PMC4162719": [
-        0,
+        1,
         6
       ],
       "PMC4175229": [
@@ -1543,7 +1574,7 @@
         3
       ],
       "PMC4190894": [
-        0,
+        1,
         15
       ],
       "PMC4202567": [
@@ -1551,7 +1582,7 @@
         1
       ],
       "PMC4218710": [
-        0,
+        1,
         10
       ],
       "PMC4221328": [
@@ -1587,7 +1618,7 @@
         10
       ],
       "PMC4334844": [
-        0,
+        1,
         1
       ],
       "PMC4336131": [
@@ -1607,7 +1638,7 @@
         3
       ],
       "PMC4401879": [
-        0,
+        1,
         1
       ],
       "PMC4415997": [
@@ -1619,7 +1650,7 @@
         3
       ],
       "PMC4439020": [
-        0,
+        1,
         6
       ],
       "PMC4450208": [
@@ -1671,7 +1702,7 @@
         10
       ],
       "PMC4639584": [
-        1,
+        3,
         10
       ],
       "PMC4644305": [
@@ -1739,7 +1770,7 @@
         6
       ],
       "PMC4779585": [
-        3,
+        6,
         15
       ],
       "PMC4803206": [
@@ -1795,7 +1826,7 @@
         15
       ],
       "PMC4893758": [
-        0,
+        1,
         15
       ],
       "PMC4904283": [
@@ -2007,7 +2038,7 @@
         1
       ],
       "PMC5763662": [
-        0,
+        1,
         10
       ],
       "PMC5771358": [
@@ -2019,7 +2050,7 @@
         1
       ],
       "PMC5781293": [
-        1,
+        3,
         6
       ],
       "PMC5789502": [
@@ -2055,7 +2086,7 @@
         1
       ],
       "PMC5840469": [
-        1,
+        3,
         6
       ],
       "PMC5850185": [
@@ -2079,7 +2110,7 @@
         1
       ],
       "PMC5947263": [
-        1,
+        3,
         10
       ],
       "PMC5968838": [
@@ -2181,7 +2212,7 @@
         6
       ],
       "PMC2667135": [
-        0,
+        1,
         10
       ],
       "PMC2699714": [
@@ -2193,7 +2224,7 @@
         15
       ],
       "PMC270000": [
-        0,
+        1,
         6
       ],
       "PMC2723123": [
@@ -2209,7 +2240,7 @@
         1
       ],
       "PMC2797957": [
-        0,
+        1,
         3
       ],
       "PMC2837810": [
@@ -2221,11 +2252,11 @@
         6
       ],
       "PMC2882922": [
-        0,
+        1,
         6
       ],
       "PMC2909923": [
-        0,
+        1,
         15
       ],
       "PMC2956883": [
@@ -2237,7 +2268,7 @@
         6
       ],
       "PMC3021887": [
-        0,
+        1,
         10
       ],
       "PMC3051215": [
@@ -2253,7 +2284,7 @@
         3
       ],
       "PMC3162205": [
-        0,
+        3,
         10
       ],
       "PMC3172326": [
@@ -2261,7 +2292,7 @@
         3
       ],
       "PMC3179725": [
-        1,
+        3,
         6
       ],
       "PMC3191350": [
@@ -2373,11 +2404,11 @@
         6
       ],
       "PMC3536709": [
-        0,
+        1,
         21
       ],
       "PMC3539107": [
-        0,
+        1,
         28
       ],
       "PMC3571894": [
@@ -2425,7 +2456,7 @@
         1
       ],
       "PMC3718642": [
-        0,
+        1,
         3
       ],
       "PMC3757635": [
@@ -2433,7 +2464,7 @@
         3
       ],
       "PMC3778569": [
-        0,
+        1,
         1
       ],
       "PMC3790030": [
@@ -2441,7 +2472,7 @@
         7
       ],
       "PMC3798588": [
-        0,
+        1,
         6
       ],
       "PMC3806324": [
@@ -2481,7 +2512,7 @@
         10
       ],
       "PMC3925077": [
-        1,
+        0,
         6
       ],
       "PMC3936115": [
@@ -2521,7 +2552,7 @@
         2
       ],
       "PMC4109867": [
-        0,
+        3,
         36
       ],
       "PMC4118506": [
@@ -2533,7 +2564,7 @@
         6
       ],
       "PMC4143738": [
-        0,
+        1,
         15
       ],
       "PMC4145879": [
@@ -2573,7 +2604,7 @@
         15
       ],
       "PMC4258972": [
-        0,
+        2,
         2
       ],
       "PMC4260664": [
@@ -2597,11 +2628,11 @@
         10
       ],
       "PMC4334844": [
-        0,
+        1,
         1
       ],
       "PMC4336131": [
-        1,
+        3,
         15
       ],
       "PMC4344344": [
@@ -2641,7 +2672,7 @@
         1
       ],
       "PMC4497728": [
-        3,
+        6,
         36
       ],
       "PMC4508540": [
@@ -2665,7 +2696,7 @@
         1
       ],
       "PMC4598102": [
-        3,
+        10,
         10
       ],
       "PMC4600230": [
@@ -2697,7 +2728,7 @@
         1
       ],
       "PMC4663612": [
-        0,
+        3,
         15
       ],
       "PMC4674480": [
@@ -2749,7 +2780,7 @@
         6
       ],
       "PMC4779585": [
-        3,
+        10,
         15
       ],
       "PMC4803206": [
@@ -2845,7 +2876,7 @@
         10
       ],
       "PMC5051624": [
-        1,
+        3,
         10
       ],
       "PMC5057302": [
@@ -2953,7 +2984,7 @@
         3
       ],
       "PMC5541727": [
-        0,
+        3,
         21
       ],
       "PMC5551190": [
@@ -3009,7 +3040,7 @@
         3
       ],
       "PMC5741948": [
-        0,
+        1,
         3
       ],
       "PMC5746709": [
@@ -3017,7 +3048,7 @@
         1
       ],
       "PMC5763662": [
-        0,
+        3,
         10
       ],
       "PMC5771358": [
@@ -3029,7 +3060,7 @@
         1
       ],
       "PMC5781293": [
-        0,
+        3,
         6
       ],
       "PMC5789502": [
@@ -3065,7 +3096,7 @@
         1
       ],
       "PMC5840469": [
-        0,
+        1,
         6
       ],
       "PMC5850185": [
@@ -3108,68 +3139,68 @@
   },
   "matched_evidence_sensitivity": {
     "0.25": {
-      "baseline": 42,
-      "encoder": 57,
-      "verified": 49
+      "baseline": 54,
+      "encoder": 86,
+      "verified": 110
     },
     "0.5": {
-      "baseline": 39,
-      "encoder": 47,
-      "verified": 47
+      "baseline": 50,
+      "encoder": 73,
+      "verified": 104
     },
     "0.75": {
-      "baseline": 36,
-      "encoder": 43,
-      "verified": 41
+      "baseline": 46,
+      "encoder": 63,
+      "verified": 93
     }
   },
   "results": {
     "all": {
       "matched": {
         "baseline": {
-          "answered": 753,
-          "answered_evidence_match": 476,
-          "answered_label_correct": 604,
-          "both_answered": 124,
-          "both_correct": 39,
+          "answered": 1033,
+          "answered_evidence_match": 567,
+          "answered_label_correct": 806,
+          "both_answered": 215,
+          "both_correct": 50,
           "directions": 3214,
           "maximum_depth": 10,
           "pairs": 1607,
-          "partner_only": 6,
+          "partner_only": 9,
           "recall_at_1": 999,
           "recall_at_10": 2412,
           "recall_at_5": 1953,
-          "review": 2461
+          "review": 2181
         },
         "encoder": {
-          "answered": 753,
-          "answered_evidence_match": 538,
-          "answered_label_correct": 621,
-          "both_answered": 125,
-          "both_correct": 47,
+          "answered": 1033,
+          "answered_evidence_match": 742,
+          "answered_label_correct": 848,
+          "both_answered": 193,
+          "both_correct": 73,
           "directions": 3214,
           "maximum_depth": 10,
           "pairs": 1607,
-          "partner_only": 19,
+          "partner_only": 23,
           "recall_at_1": 999,
           "recall_at_10": 2412,
           "recall_at_5": 1953,
-          "review": 2461
+          "review": 2181
         },
         "verified": {
-          "answered": 753,
-          "answered_evidence_match": 481,
-          "answered_label_correct": 613,
-          "both_answered": 109,
-          "both_correct": 47,
+          "answered": 1033,
+          "answered_evidence_match": 728,
+          "answered_label_correct": 915,
+          "both_answered": 208,
+          "both_correct": 104,
           "directions": 3214,
           "maximum_depth": 10,
           "pairs": 1607,
-          "partner_only": 12,
+          "partner_only": 14,
           "recall_at_1": 999,
           "recall_at_10": 2412,
           "recall_at_5": 1953,
-          "review": 2461
+          "review": 2181
         }
       },
       "native": {
@@ -3204,11 +3235,11 @@
           "review": 0
         },
         "verified": {
-          "answered": 874,
-          "answered_evidence_match": 547,
-          "answered_label_correct": 706,
-          "both_answered": 144,
-          "both_correct": 55,
+          "answered": 1033,
+          "answered_evidence_match": 728,
+          "answered_label_correct": 915,
+          "both_answered": 208,
+          "both_correct": 104,
           "directions": 3214,
           "maximum_depth": 10,
           "pairs": 1607,
@@ -3216,46 +3247,46 @@
           "recall_at_1": 999,
           "recall_at_10": 2412,
           "recall_at_5": 1953,
-          "review": 2340
+          "review": 2181
         }
       },
       "validation cutoff": {
         "baseline": {
-          "answered": 709,
-          "answered_evidence_match": 452,
-          "answered_label_correct": 585,
-          "both_answered": 107,
-          "both_correct": 37,
+          "answered": 1045,
+          "answered_evidence_match": 575,
+          "answered_label_correct": 816,
+          "both_answered": 218,
+          "both_correct": 51,
           "directions": 3214,
           "maximum_depth": 10,
           "pairs": 1607,
-          "partner_only": 6,
+          "partner_only": 9,
           "recall_at_1": 999,
           "recall_at_10": 2412,
           "recall_at_5": 1953,
-          "review": 2505
+          "review": 2169
         },
         "encoder": {
-          "answered": 808,
-          "answered_evidence_match": 581,
-          "answered_label_correct": 669,
-          "both_answered": 141,
-          "both_correct": 52,
+          "answered": 1144,
+          "answered_evidence_match": 819,
+          "answered_label_correct": 930,
+          "both_answered": 233,
+          "both_correct": 92,
           "directions": 3214,
           "maximum_depth": 10,
           "pairs": 1607,
-          "partner_only": 20,
+          "partner_only": 24,
           "recall_at_1": 999,
           "recall_at_10": 2412,
           "recall_at_5": 1953,
-          "review": 2406
+          "review": 2070
         },
         "verified": {
-          "answered": 874,
-          "answered_evidence_match": 547,
-          "answered_label_correct": 706,
-          "both_answered": 144,
-          "both_correct": 55,
+          "answered": 1033,
+          "answered_evidence_match": 728,
+          "answered_label_correct": 915,
+          "both_answered": 208,
+          "both_correct": 104,
           "directions": 3214,
           "maximum_depth": 10,
           "pairs": 1607,
@@ -3263,18 +3294,33 @@
           "recall_at_1": 999,
           "recall_at_10": 2412,
           "recall_at_5": 1953,
-          "review": 2340
+          "review": 2181
         }
       }
     },
     "drug": {
       "matched": {
         "baseline": {
-          "answered": 138,
-          "answered_evidence_match": 49,
-          "answered_label_correct": 91,
-          "both_answered": 23,
-          "both_correct": 2,
+          "answered": 206,
+          "answered_evidence_match": 76,
+          "answered_label_correct": 140,
+          "both_answered": 51,
+          "both_correct": 8,
+          "directions": 590,
+          "maximum_depth": 10,
+          "pairs": 295,
+          "partner_only": 4,
+          "recall_at_1": 143,
+          "recall_at_10": 405,
+          "recall_at_5": 336,
+          "review": 384
+        },
+        "encoder": {
+          "answered": 188,
+          "answered_evidence_match": 116,
+          "answered_label_correct": 133,
+          "both_answered": 33,
+          "both_correct": 5,
           "directions": 590,
           "maximum_depth": 10,
           "pairs": 295,
@@ -3282,29 +3328,14 @@
           "recall_at_1": 143,
           "recall_at_10": 405,
           "recall_at_5": 336,
-          "review": 452
-        },
-        "encoder": {
-          "answered": 119,
-          "answered_evidence_match": 73,
-          "answered_label_correct": 83,
-          "both_answered": 18,
-          "both_correct": 3,
-          "directions": 590,
-          "maximum_depth": 10,
-          "pairs": 295,
-          "partner_only": 1,
-          "recall_at_1": 143,
-          "recall_at_10": 405,
-          "recall_at_5": 336,
-          "review": 471
+          "review": 402
         },
         "verified": {
-          "answered": 143,
-          "answered_evidence_match": 70,
-          "answered_label_correct": 115,
-          "both_answered": 20,
-          "both_correct": 5,
+          "answered": 150,
+          "answered_evidence_match": 90,
+          "answered_label_correct": 136,
+          "both_answered": 32,
+          "both_correct": 15,
           "directions": 590,
           "maximum_depth": 10,
           "pairs": 295,
@@ -3312,7 +3343,7 @@
           "recall_at_1": 143,
           "recall_at_10": 405,
           "recall_at_5": 336,
-          "review": 447
+          "review": 440
         }
       },
       "native": {
@@ -3348,10 +3379,10 @@
         },
         "verified": {
           "answered": 150,
-          "answered_evidence_match": 72,
-          "answered_label_correct": 119,
-          "both_answered": 21,
-          "both_correct": 5,
+          "answered_evidence_match": 90,
+          "answered_label_correct": 136,
+          "both_answered": 32,
+          "both_correct": 15,
           "directions": 590,
           "maximum_depth": 10,
           "pairs": 295,
@@ -3364,11 +3395,26 @@
       },
       "validation cutoff": {
         "baseline": {
-          "answered": 125,
-          "answered_evidence_match": 47,
-          "answered_label_correct": 85,
-          "both_answered": 17,
-          "both_correct": 2,
+          "answered": 212,
+          "answered_evidence_match": 81,
+          "answered_label_correct": 145,
+          "both_answered": 53,
+          "both_correct": 9,
+          "directions": 590,
+          "maximum_depth": 10,
+          "pairs": 295,
+          "partner_only": 4,
+          "recall_at_1": 143,
+          "recall_at_10": 405,
+          "recall_at_5": 336,
+          "review": 378
+        },
+        "encoder": {
+          "answered": 206,
+          "answered_evidence_match": 128,
+          "answered_label_correct": 144,
+          "both_answered": 37,
+          "both_correct": 7,
           "directions": 590,
           "maximum_depth": 10,
           "pairs": 295,
@@ -3376,29 +3422,14 @@
           "recall_at_1": 143,
           "recall_at_10": 405,
           "recall_at_5": 336,
-          "review": 465
-        },
-        "encoder": {
-          "answered": 129,
-          "answered_evidence_match": 83,
-          "answered_label_correct": 89,
-          "both_answered": 20,
-          "both_correct": 3,
-          "directions": 590,
-          "maximum_depth": 10,
-          "pairs": 295,
-          "partner_only": 1,
-          "recall_at_1": 143,
-          "recall_at_10": 405,
-          "recall_at_5": 336,
-          "review": 461
+          "review": 384
         },
         "verified": {
           "answered": 150,
-          "answered_evidence_match": 72,
-          "answered_label_correct": 119,
-          "both_answered": 21,
-          "both_correct": 5,
+          "answered_evidence_match": 90,
+          "answered_label_correct": 136,
+          "both_answered": 32,
+          "both_correct": 15,
           "directions": 590,
           "maximum_depth": 10,
           "pairs": 295,
@@ -3412,14 +3443,15 @@
     }
   },
   "sha256": {
+    "artifacts/models/direction.json": "d3004a0ae82e7e4be43f5ad5b439f95dad995b5b6924bd8eaf90a3b9c44e73c5",
     "artifacts/models/training.json": "15ddfb28703310431d63994475f8f2bfd68a871d9b58e8a40a0f7b61620fdeb5",
-    "artifacts/models/verification.json": "6aebc14e1e8164241468b073ce1a62fb04d684903fdaa39219b0598e2785a278",
+    "artifacts/models/verification.json": "904b3f1406c0ceefc6bf82abf322f73abd8b4ab252611cbbb955e546b562dd62",
     "artifacts/predictions/test.baseline.jsonl": "5c6bbfff48ea2367694d89f4ed20920efbbf40ee679f3229c3da6781631a7278",
     "artifacts/predictions/test.encoder.jsonl": "8fbe750a5a705707bf13e926ad285b30ef76bc76782c1d409b3ded06bcfda8c7",
-    "artifacts/predictions/test.verified.jsonl": "bc0d629d7c4784bc8c2b4a5d35d2ad093360c8f211bb3b3eee00b332de9c4f31",
+    "artifacts/predictions/test.verified.jsonl": "7ae6c2dd416b3b470d219ea72ee79838fe310221da9f448899db7efd240a2e39",
     "artifacts/predictions/validation.baseline.jsonl": "f315065a963997a91730c1f9c05e953ff7d14b2afd079e5f185320be6a3c91e4",
     "artifacts/predictions/validation.encoder.jsonl": "57dc148c2261c74137cbabc1d8733e9b7002a900589b55af9b589bbefe5f7bfd",
-    "artifacts/predictions/validation.verified.jsonl": "6fbd64df715fdbe681f3430dbf185a024efc6ecd9e6be46cb3ce5bced3f797e2",
+    "artifacts/predictions/validation.verified.jsonl": "da9c2849852bb0923e4296cb09e3e33f1a87d98e180689213c2470fd523fbbcc",
     "data/prepared/gold/test.jsonl": "7cce6df2229ffc0387df535778bafd6b8ef890336437fb05f54cc4ab33b246f1",
     "data/prepared/pairs/test.jsonl": "8fa29dda50b8c7e82248180de95c69d39bf70786fc29f91796387039d3fdd107",
     "data/prepared/pairs/train.jsonl": "fe67973db8921636909f6b973868ef72412accfa5341c074c3b8ba4980df2889",
@@ -3464,26 +3496,26 @@
     "target_label_precision_percent": 90,
     "test_review_reasons": {
       "The cited sentence does not identify the selected outcome clearly enough.": 551,
-      "The model's probability for this result is below the level calibrated on validation for this kind of finding.": 1602,
+      "The model's probability for this result is below the level calibrated on validation for this kind of finding.": 1443,
       "The other selected outcome matches this passage more closely.": 34,
       "The passage describes methods, an objective or earlier research.": 123,
       "The sentence appears to report the other selected outcome.": 30
     },
     "thresholds": {
-      "directional": 0.9039092063903809,
-      "null": 0.8493857979774475
+      "directional": 0.7565816397401983,
+      "null": 0.7018849665566631
     },
     "validation": {
       "by_group": {
         "directional": {
-          "answered": 184,
-          "label_correct": 166,
-          "passed_checks": 1367
+          "answered": 321,
+          "label_correct": 292,
+          "passed_checks": 1326
         },
         "null": {
-          "answered": 530,
-          "label_correct": 477,
-          "passed_checks": 1007
+          "answered": 693,
+          "label_correct": 624,
+          "passed_checks": 1048
         }
       },
       "directions": 3046,

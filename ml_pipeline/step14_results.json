@@ -1,0 +1,27 @@
+{
+  "population": 498,
+  "articles": 206,
+  "guard_macro_f1": 0.7492422118068074,
+  "adopted_reader": {
+    "macro_f1": 0.7492422118068074,
+    "accuracy": 0.7690763052208835,
+    "reversal_rate": 0.23426573426573427,
+    "increased_decreased_swaps": 67
+  },
+  "encoder_head": {
+    "macro_f1": 0.669813890233438,
+    "accuracy": 0.6887550200803213,
+    "reversal_rate": 0.2762237762237762,
+    "increased_decreased_swaps": 79
+  },
+  "difference_95ci": {
+    "macro_f1": [
+      0.04753912291835241,
+      0.11282772026167122
+    ],
+    "reversal_rate": [
+      -0.08914790401422014,
+      0.0030876291652153793
+    ]
+  }
+}

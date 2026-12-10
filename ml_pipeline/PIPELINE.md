@@ -27,7 +27,7 @@ Workbench: `ml_pipeline/01_eda.py` (steps 1-3), `02_prep.py` (steps 4-8), later 
 | 11 | Hyperparameter tuning | done | C=3, outcome kept, spans plus sentences, no swap (CV macro-F1 0.762) |
 | 12 | Model evaluation | overridden | Average with encoder: macro-F1 0.794, 20.1% reversals; adopted; Gate C waived by the user |
 | 13 | Error analysis | done | Gains where 0-1 arm is named; both-arm passages unchanged (31% reversals) |
-| 14 | Final test | blocked | Not run: the test split's third use needs the user's explicit decision; population frozen, 0 touches |
+| 14 | Final test | done | 498 frozen test prompts, scored once (touch 1): macro-F1 0.749 against the encoder head's 0.670; reversals 23.4% against 27.6% |
 | 15 | Deployment | done | `outcomecheck/train_direction.py`, `DirectionReader` in the verified mode; reproduces step 12 exactly |
 | 16 | Monitoring and retraining plan | done | See below |
 
@@ -103,8 +103,8 @@ Figures are listed with their explanations under Figures. What they mean for the
   and documented in `reports/data-methods.md`; no new cleaning.
 - **The held-out test set has been scored twice already** (November 2026, first policy; 10 December
   2026, calibrated policy frozen in `c2c755a`). Scoring it at step 14 would be its third use, so it
-  happens only if the user agrees at the evaluation gate and that agreement is written here.
-  Without it, only validation results are reported.
+  could happen only if the user agreed and that agreement was written here. The user agreed on
+  10 December 2026, after the reader was frozen in `cf68fa1` (see the gate log).
 
 ## Step 4: data cleaning
 
@@ -246,15 +246,27 @@ the step 12 probabilities for all 982 validation prompts (largest difference 3.6
 all). Thresholds were refitted on validation (null 0.702, directional 0.757); the calibration, the
 predictions and the evaluation all check the reader's SHA-256. Baseline and encoder modes are unchanged.
 
-## Step 14: final test (not run)
+## Step 14: final test (`04_eval.py`, run once on 2026-12-10)
 
-`04_eval.py` holds the single scoring: the deployed agent reads the 498 frozen test prompts through
-`guard.final_test` (macro-F1, refuses a second call), recording the encoder head's readings of the same
-passages in the same pass, followed by `outcomecheck.inference --splits test` and
-`outcomecheck.evaluate` for the system metrics. It was stopped before running because it would be the
-test split's third use (November and 10 December 2026 before it), and a third look was left to the
-user at Gate A. Until it runs, the saved test predictions and `reports/evaluation.md` describe the
-previous policy, and `tests/test_verification_policy.py` fails on those stale test rows by design.
+The deployed agent read the 498 frozen test prompts (206 articles) through `guard.final_test`, which
+checked the fingerprint and recorded one touch; the encoder head's readings of the same passages were
+recorded in the same pass (`step14_results.json`). Then `outcomecheck.inference --splits test` and
+`outcomecheck.evaluate` produced the system metrics once. This was the test split's third use
+(November and 10 December 2026 before it), agreed by the user after the reader was frozen in `cf68fa1`.
+
+| Reader (498 test prompts) | Macro-F1 | Accuracy | Reversals | Increased/decreased swaps |
+|---|---:|---:|---:|---:|
+| Encoder effect head (previous) | 0.670 | 68.9% | 27.6% | 79 |
+| **Average with encoder (adopted)** | **0.749** | **76.9%** | **23.4%** | **67** |
+
+- Difference, article-cluster bootstrap: macro-F1 +0.048 to +0.113; reversals -8.9 to +0.3 points, so
+  the reversal gain is not established on test. Both readers score lower than on validation.
+- Verified mode on all 1,607 test pairs: answered 1,033 of 3,214 outcomes (32.1%, previously 27.2%);
+  88.6% of answers correct (80.8%); directional answers 84.3% correct (62.4%), still below the 90%
+  target; 2.1% reversed (4.7%); pairs with both findings and evidence correct 104 (55). At matched
+  coverage the verified mode now beats the unverified encoder by +1.93 points (CI +0.26 to +3.78);
+  the previous policy tied it.
+- No change was made after seeing these numbers. The next model needs a fresh held-out set.
 
 ## Step 16: monitoring and retraining plan
 
@@ -281,6 +293,7 @@ previous policy, and `tests/test_verification_policy.py` fails on those stale te
 - Split: user approved keeping the official article-level split instead of guard.split() 2026-12-10
 - Gate B: approved 2026-12-10 (user: "anything else to fix, fix once, dont split anymore" - run steps 9-16 in one pass)
 - Override: Gate C - user approved continuing to steps 13-16 without a stop at Gate C 2026-12-10 - reason: the user asked to fix everything in one pass and not split the work
+- Test split third use: user agreed 2026-12-10 ("make the outdated file up-to-date"), after the reader was frozen in cf68fa1; scored once
 
 ## Figures
 - Figure 01_missingness.png: No column has missing values.
@@ -301,3 +314,4 @@ previous policy, and `tests/test_verification_policy.py` fails on those stale te
 - Figure 12_confusion_matrices.png: Increased and decreased swapped places 68 times for the encoder and 56 times for the candidate; directional results read as no difference: 32 against 16.
 - Figure 13_calibration.png: Expected calibration error 0.081. The 100 most confident readings are 100% correct, so probability ranks answers usefully; the verified mode's thresholds are fitted on validation per finding group, which absorbs the remaining miscalibration.
 - Figure 13_slices.png: Accuracy rises in every slice, but reversals fall only where the cited passage names one arm (23% to 14%) or none (20% to 16%); where it names both arms they stay at 31% (n=128). The arm-anchored features do not yet tell which of two named arms is higher. Passages without a P value gain most (28% to 18%).
+- Step 14 final test: macro_f1=0.7492 (touch 1, 2026-12-10)

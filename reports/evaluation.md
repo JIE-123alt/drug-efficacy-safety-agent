@@ -1,9 +1,8 @@
 # OutcomeCheck held-out evaluation
 
-**The encoder modes tied on fully correct pairs at matched answer coverage.**
+**The encoder with verification obtained the higher observed fully correct pair rate at matched answer coverage.**
 
-The verified-minus-unverified difference was **+0.00 percentage points** (article-cluster bootstrap 95% interval -0.99 to +1.06). The matched worklists each contained 753 of 3214 outcome predictions.
-The interval includes zero, so these articles do not establish a reliable advantage for either approach.
+The verified-minus-unverified difference was **+1.93 percentage points** (article-cluster bootstrap 95% interval +0.26 to +3.78). The matched worklists each contained 1033 of 3214 outcome predictions.
 
 The learned system uses a 64-dimensional supervised convolutional encoder with outcome-conditioned pooling and two heads. Its initialization is WordPiece embedding PCA from microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext@e1354b7a3a09615f6aba48dfad4b7a613eef7062. The two encoder modes share the same fitted weights (SHA-256 `5c02b5f5386420aa7fe3b1aca8b91ca1418aed6b73eb37d6e6f0fb83d80c7351`).
 
@@ -13,11 +12,11 @@ Both outcomes must have the correct direction and separately match human support
 
 | Mode | Both correct / all pairs | Answer coverage | Pair coverage | Both correct / fully answered pairs | Partner-only citations / answered | Reviews / all outcomes |
 |---|---:|---:|---:|---:|---:|---:|
-| baseline | 39/1607 (2.4%) | 753/3214 (23.4%) | 124/1607 (7.7%) | 39/124 (31.5%) | 6/753 (0.8%) | 2461/3214 (76.6%) |
-| encoder | 47/1607 (2.9%) | 753/3214 (23.4%) | 125/1607 (7.8%) | 47/125 (37.6%) | 19/753 (2.5%) | 2461/3214 (76.6%) |
-| verified | 47/1607 (2.9%) | 753/3214 (23.4%) | 109/1607 (6.8%) | 47/109 (43.1%) | 12/753 (1.6%) | 2461/3214 (76.6%) |
+| baseline | 50/1607 (3.1%) | 1033/3214 (32.1%) | 215/1607 (13.4%) | 50/215 (23.3%) | 9/1033 (0.9%) | 2181/3214 (67.9%) |
+| encoder | 73/1607 (4.5%) | 1033/3214 (32.1%) | 193/1607 (12.0%) | 73/193 (37.8%) | 23/1033 (2.2%) | 2181/3214 (67.9%) |
+| verified | 104/1607 (6.5%) | 1033/3214 (32.1%) | 208/1607 (12.9%) | 104/208 (50.0%) | 14/1033 (1.4%) | 2181/3214 (67.9%) |
 
-The target answer fraction from validation was 23.44%. The main comparison ranked test answers by confidence without using reference labels and preserved hard review decisions. The prospective and native results below show how this analytical coverage adjustment affects performance.
+The target answer fraction from validation was 33.29%. The main comparison ranked test answers by confidence without using reference labels and preserved hard review decisions. The prospective and native results below show how this analytical coverage adjustment affects performance.
 
 ## Eligible data and pair counts
 
@@ -33,9 +32,9 @@ These are eligible counts after preparation. Drug-trial articles contain at leas
 
 | Mode | Both correct / all pairs | Answer coverage | Pair coverage | Both correct / fully answered pairs | Partner-only citations / answered | Reviews / all outcomes |
 |---|---:|---:|---:|---:|---:|---:|
-| baseline | 2/295 (0.7%) | 138/590 (23.4%) | 23/295 (7.8%) | 2/23 (8.7%) | 3/138 (2.2%) | 452/590 (76.6%) |
-| encoder | 3/295 (1.0%) | 119/590 (20.2%) | 18/295 (6.1%) | 3/18 (16.7%) | 1/119 (0.8%) | 471/590 (79.8%) |
-| verified | 5/295 (1.7%) | 143/590 (24.2%) | 20/295 (6.8%) | 5/20 (25.0%) | 2/143 (1.4%) | 447/590 (75.8%) |
+| baseline | 8/295 (2.7%) | 206/590 (34.9%) | 51/295 (17.3%) | 8/51 (15.7%) | 4/206 (1.9%) | 384/590 (65.1%) |
+| encoder | 5/295 (1.7%) | 188/590 (31.9%) | 33/295 (11.2%) | 5/33 (15.2%) | 3/188 (1.6%) | 402/590 (68.1%) |
+| verified | 15/295 (5.1%) | 150/590 (25.4%) | 32/295 (10.8%) | 15/32 (46.9%) | 2/150 (1.3%) | 440/590 (74.6%) |
 
 ## Operational outputs
 
@@ -45,15 +44,15 @@ These are eligible counts after preparation. Drug-trial articles contain at leas
 |---|---:|---:|---:|---:|---:|---:|
 | baseline | 117/1607 (7.3%) | 3214/3214 (100.0%) | 1607/1607 (100.0%) | 117/1607 (7.3%) | 19/3214 (0.6%) | 0/3214 (0.0%) |
 | encoder | 258/1607 (16.1%) | 3214/3214 (100.0%) | 1607/1607 (100.0%) | 258/1607 (16.1%) | 90/3214 (2.8%) | 0/3214 (0.0%) |
-| verified | 55/1607 (3.4%) | 874/3214 (27.2%) | 144/1607 (9.0%) | 55/144 (38.2%) | 14/874 (1.6%) | 2340/3214 (72.8%) |
+| verified | 104/1607 (6.5%) | 1033/3214 (32.1%) | 208/1607 (12.9%) | 104/208 (50.0%) | 14/1033 (1.4%) | 2181/3214 (67.9%) |
 
 ### Confidence cutoffs frozen on validation
 
 | Mode | Both correct / all pairs | Answer coverage | Pair coverage | Both correct / fully answered pairs | Partner-only citations / answered | Reviews / all outcomes |
 |---|---:|---:|---:|---:|---:|---:|
-| baseline | 37/1607 (2.3%) | 709/3214 (22.1%) | 107/1607 (6.7%) | 37/107 (34.6%) | 6/709 (0.8%) | 2505/3214 (77.9%) |
-| encoder | 52/1607 (3.2%) | 808/3214 (25.1%) | 141/1607 (8.8%) | 52/141 (36.9%) | 20/808 (2.5%) | 2406/3214 (74.9%) |
-| verified | 55/1607 (3.4%) | 874/3214 (27.2%) | 144/1607 (9.0%) | 55/144 (38.2%) | 14/874 (1.6%) | 2340/3214 (72.8%) |
+| baseline | 51/1607 (3.2%) | 1045/3214 (32.5%) | 218/1607 (13.6%) | 51/218 (23.4%) | 9/1045 (0.9%) | 2169/3214 (67.5%) |
+| encoder | 92/1607 (5.7%) | 1144/3214 (35.6%) | 233/1607 (14.5%) | 92/233 (39.5%) | 24/1144 (2.1%) | 2070/3214 (64.4%) |
+| verified | 104/1607 (6.5%) | 1033/3214 (32.1%) | 208/1607 (12.9%) | 104/208 (50.0%) | 14/1033 (1.4%) | 2181/3214 (67.9%) |
 
 ## Evidence retrieval
 
@@ -67,16 +66,16 @@ Denominators include all requested outcomes in eligible test pairs. A hit requir
 
 ## Verification policy
 
-The verified mode cites the encoder's most relevant sentence only when the sentence is a result that names the requested outcome rather than the paired outcome, and when the predicted class probability reaches a threshold fitted on validation labels for at least 90% label precision. The thresholds were 0.849 for no-significant-difference findings and 0.904 for increased or decreased findings. Test labels played no part in fitting them.
+The verified mode cites the encoder's most relevant sentence only when the sentence is a result that names the requested outcome rather than the paired outcome, and when the predicted class probability, from the arm-masked direction reader averaged with the encoder's effect head, reaches a threshold fitted on validation labels for at least 90% label precision. The thresholds were 0.702 for no-significant-difference findings and 0.757 for increased or decreased findings. Test labels played no part in fitting them.
 
 | Validation fit | Passed evidence checks | Answered | Label correct / answered |
 |---|---:|---:|---:|
-| No significant difference | 1007 | 530 | 477/530 (90.0%) |
-| Increased or decreased | 1367 | 184 | 166/184 (90.2%) |
+| No significant difference | 1048 | 693 | 624/693 (90.0%) |
+| Increased or decreased | 1326 | 321 | 292/321 (91.0%) |
 
 | Test review reason | Directed outcomes |
 |---|---:|
-| The model's probability for this result is below the level calibrated on validation for this kind of finding. | 1602 |
+| The model's probability for this result is below the level calibrated on validation for this kind of finding. | 1443 |
 | The cited sentence does not identify the selected outcome clearly enough. | 551 |
 | The passage describes methods, an objective or earlier research. | 123 |
 | The other selected outcome matches this passage more closely. | 34 |
@@ -88,9 +87,9 @@ The following counts reuse the exact matched worklists and vary only the minimum
 
 | Minimum overlap | Baseline, both correct | Encoder, both correct | Verified, both correct |
 |---|---:|---:|---:|
-| 0.25 | 42/1607 (2.6%) | 57/1607 (3.5%) | 49/1607 (3.0%) |
-| 0.5 | 39/1607 (2.4%) | 47/1607 (2.9%) | 47/1607 (2.9%) |
-| 0.75 | 36/1607 (2.2%) | 43/1607 (2.7%) | 41/1607 (2.6%) |
+| 0.25 | 54/1607 (3.4%) | 86/1607 (5.4%) | 110/1607 (6.8%) |
+| 0.5 | 50/1607 (3.1%) | 73/1607 (4.5%) | 104/1607 (6.5%) |
+| 0.75 | 46/1607 (2.9%) | 63/1607 (3.9%) | 93/1607 (5.8%) |
 
 ## Scope and audit
 

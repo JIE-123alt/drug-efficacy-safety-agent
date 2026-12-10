@@ -60,7 +60,21 @@ The direction reader replaces the words unique to each arm with placeholders, in
 | Significant directions reversed | 24.4% | 20.1% (difference −8.6 to 0.0 points) |
 | Verified pairs fully correct, article-grouped cross-validated thresholds | 31/1523 | 82/1523 (difference +31 to +75) |
 
-Intervals are article-cluster bootstrap 95% intervals. Two findings limit the claim. Augmenting training with arm-swapped copies lowered cross-validated macro-F1 from 0.759 to 0.668, because in 65.9% of directional training rows no direction word lies within three tokens of an arm, so swapping removed the usual reading that a sentence's subject is the intervention. And reversals fell only where the cited sentence names one arm (23% to 14%) or none (20% to 16%); where it names both arms they stayed at 31%. The duloxetine walkthrough remains referred: somnolence is now read correctly, below threshold, and pain is still reversed. The reader, its thresholds and the validation predictions were committed (cf68fa1) before any test prediction for it was generated. Scoring it on the test split would be that split's third use, and at the time of writing it has not been scored, so the test results above describe the encoder's effect head.
+Intervals are article-cluster bootstrap 95% intervals. Two findings limit the claim. Augmenting training with arm-swapped copies lowered cross-validated macro-F1 from 0.759 to 0.668, because in 65.9% of directional training rows no direction word lies within three tokens of an arm, so swapping removed the usual reading that a sentence's subject is the intervention. And reversals fell only where the cited sentence names one arm (23% to 14%) or none (20% to 16%); where it names both arms they stayed at 31%. The duloxetine walkthrough remains referred: somnolence is now read correctly, below threshold, and pain is still reversed. The reader, its thresholds and the validation predictions were committed (cf68fa1) before any test prediction for it was generated. The test split was then used a third time, once.
+
+On the 498 frozen test outcomes whose cited sentence matches the annotation, scored once through the pipeline's test guard, the reader's macro-F1 was 0.749 against the encoder head's 0.670 (difference +0.048 to +0.113) and it reversed 23.4% of significant directions against 27.6% (difference −8.9 to +0.3 points, so the reversal gain is not established). Both are lower than on validation.
+
+| Held-out test, native decisions | Calibrated policy, encoder head | Calibrated policy, direction reader |
+|---|---:|---:|
+| Outcomes answered | 874/3214 (27.2%) | 1033/3214 (32.1%) |
+| Answers stating the annotated result | 706/874 (80.8%) | 915/1033 (88.6%) |
+| Answers reversing a significant direction | 41/874 (4.7%) | 22/1033 (2.1%) |
+| Directional answers stating the annotated result | 138/221 (62.4%) | 237/281 (84.3%) |
+| Null answers stating the annotated result | 568/653 (87.0%) | 678/752 (90.2%) |
+| Pairs with both findings and evidence correct | 55/1607 (3.4%) | 104/1607 (6.5%) |
+| Matched coverage, verified minus unverified encoder | +0.00 points (−0.99 to +1.06) | +1.93 points (+0.26 to +3.78) |
+
+Directional answers remain below the 90% calibration target. Unlike the first revision, the verified mode now beats the unverified encoder at matched coverage, because its answers are read by a more accurate reader rather than ranked by the encoder's own confidence.
 
 ## Reproduction
 

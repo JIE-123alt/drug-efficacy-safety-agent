@@ -5,11 +5,11 @@ The unit here is one requested outcome within a pair. The table uses each mode�
 | Native outcome | Baseline | Encoder | Encoder + verification |
 |---|---:|---:|---:|
 | Citation matches only the other outcome | 19 | 90 | 14 |
-| Correct finding and evidence | 755 | 1208 | 503 |
-| Incorrect result despite matching evidence | 244 | 487 | 44 |
-| No reference match among the first ten candidates | 797 | 762 | 172 |
-| Pharmacist review | 0 | 0 | 2340 |
-| Reference retrieved but citation misses the matched span | 1399 | 667 | 141 |
+| Correct finding and evidence | 755 | 1208 | 699 |
+| Incorrect result despite matching evidence | 244 | 487 | 29 |
+| No reference match among the first ten candidates | 797 | 762 | 130 |
+| Pharmacist review | 0 | 0 | 2181 |
+| Reference retrieved but citation misses the matched span | 1399 | 667 | 161 |
 
 ## Verified system by reference class
 
@@ -17,9 +17,9 @@ Each cell counts a directed outcome in an eligible pair, using the native verifi
 
 | Human finding | Increased | Decreased | No significant difference | Review |
 |---|---:|---:|---:|---:|
-| significantly increased | 95 | 12 | 40 | 864 |
-| significantly decreased | 29 | 43 | 45 | 606 |
-| no significant difference | 32 | 10 | 568 | 870 |
+| significantly increased | 138 | 5 | 40 | 828 |
+| significantly decreased | 17 | 99 | 34 | 573 |
+| no significant difference | 13 | 9 | 678 | 780 |
 
 ## Examples from unseen publications
 
@@ -27,18 +27,18 @@ The examples below take one case per observed error type, preferring different p
 
 ### Citation matches only the other outcome
 
-**PMC1871574 · prompts 298 and 300 · verified**
+**PMC1794625 · prompts 11215 and 11214 · verified**
 
-The requested outcome was **Smoking cessation at 6 months** for Smoking cessation advice and NRT offered compared with Usual care. The second question concerned **Smoking habits at 6 months**.
+The requested outcome was **respiratory indices** for autoadjusting CPAP (APAP) and Expiratory pressure relief (C-Flex) compared with standard CPAP. The second question concerned **sleep latency**.
 
 The human result was **no significant difference**. The agent returned **no significant difference**.
 
-Reference evidence begins “there was no statistically significant difference between the intervention and control…” (characters 19921–20317).
+Reference evidence begins “respiratory indices (AHI of 4.2 ± 2 vs 2.4 ± 0.7…” (characters 1194–1262).
 
-The model citation was “There were no statistically significant differences between the groups, at 6…” (characters 21468–21604).
-It matches the human span at characters 21468–21604 for **Smoking habits at 6 months**.
+The model citation was “APAP with C-Flex was as effective as CPAP, with no differences…” (characters 1067–1262).
+It matches the human span at characters 1067–1190 for **sleep latency**.
 
-[Read the trial report](https://pmc.ncbi.nlm.nih.gov/articles/PMC1871574/)
+[Read the trial report](https://pmc.ncbi.nlm.nih.gov/articles/PMC1794625/)
 
 ### Incorrect result despite matching evidence
 
@@ -56,17 +56,17 @@ The model citation was “There was significantly less nausea (P = 0.037) but mo
 
 ### No reference match among the first ten candidates
 
-**PMC1705528 · prompts 11514 and 11513 · verified**
+**PMC1713262 · prompts 11480 and 11482 · verified**
 
-The requested outcome was **Percent of aborted episodes** for Acyclovir compared with placebo. The second question concerned **Median time (days) to lesion healing**.
+The requested outcome was **Vomiting** for Cotrifazid compared with mefloquine. The second question concerned **shortness of breath**.
 
-The human result was **significantly increased**. The agent returned **significantly decreased**.
+The human result was **significantly decreased**. The agent returned **significantly decreased**.
 
-Reference evidence begins “Acyclovir [13, 19] 800 mg tid × 2 days versus placebo200…” (characters 7413–7613).
+Reference evidence begins “Vomiting was reported significantly less often in the Cotrifazid group than…” (characters 24143–24255).
 
-The model citation was “DrugTreatment regimenMedian time (days) to lesion healing (treatment vs control)Percent of…” (characters 7283–7431).
+The model citation was “Vomiting was reported significantly less often in the Cotrifazid group than…” (characters 24143–24414).
 
-[Read the trial report](https://pmc.ncbi.nlm.nih.gov/articles/PMC1705528/)
+[Read the trial report](https://pmc.ncbi.nlm.nih.gov/articles/PMC1713262/)
 
 ### Pharmacist review
 
@@ -86,17 +86,17 @@ The recorded review reason was “The model's probability for this result is bel
 
 ### Reference retrieved but citation misses the matched span
 
-**PMC1931598 · prompts 11263 and 11262 · verified**
+**PMC1705528 · prompts 11513 and 11514 · verified**
 
-The requested outcome was **Second process half lifes** for with hot compresses on the right upper abdomen over 40 minutes compared with without hot compresses on the right upper abdomen over 40 minutes. The second question concerned **analyses the area under the curves (AUC)**.
+The requested outcome was **Median time (days) to lesion healing** for Acyclovir compared with placebo. The second question concerned **Percent of aborted episodes**.
 
-The human result was **no significant difference**. The agent returned **no significant difference**.
+The human result was **significantly decreased**. The agent returned **significantly decreased**.
 
-Reference evidence begins “Second process half lifes were smaller with hot compresses, although not…” (characters 8866–8963).
+Reference evidence begins “Acyclovir [13, 19] 800 mg tid × 2 days versus placebo200…” (characters 7413–7563).
 
-The model citation was “Within the two compartment model, however, first process half lifes were…” (characters 8752–8865).
+The model citation was “The trial results showed that a single-day regimen of famciclovir significantly…” (characters 6234–6439).
 
-[Read the trial report](https://pmc.ncbi.nlm.nih.gov/articles/PMC1931598/)
+[Read the trial report](https://pmc.ncbi.nlm.nih.gov/articles/PMC1705528/)
 
 ## Interpretation
 
