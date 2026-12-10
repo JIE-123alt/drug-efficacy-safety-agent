@@ -6,7 +6,7 @@ outcomes, and its directional answers were correct for 62.4% of test outcomes. T
 and tests a classifier that reads which treatment arm is higher, to replace the encoder's direction
 head inside the verified mode. Retrieval, the evidence checks and the protocol stay as they are.
 
-Workbench: `ml_pipeline/01_eda.py` (steps 1-3), later `02_prep.py`, `03_model.py`, `04_eval.py`
+Workbench: `ml_pipeline/01_eda.py` (steps 1-3), `02_prep.py` (steps 4-8), later `03_model.py`, `04_eval.py`
 (marimo notebooks; open with `marimo edit ml_pipeline/<file>`). Install with
 `python -m pip install -r requirements-pipeline.txt`.
 
@@ -17,11 +17,11 @@ Workbench: `ml_pipeline/01_eda.py` (steps 1-3), later `02_prep.py`, `03_model.py
 | 1 | Data inspection | done | See below |
 | 2 | Exploratory data analysis | done | See below |
 | 3 | Define the prediction problem | approved-gate | Contract below; Gate A approved 2026-12-10 |
-| 4 | Data cleaning | done (existing) | `outcomecheck.prepare` exclusions, `reports/data-methods.md`, `data/prepared/audit/` |
-| 5 | Data engineering | done (existing) | Prompt, pair and reference files in `data/prepared/` |
-| 6 | Train / validation / test split | proposed | Official Evidence Inference article-level splits; see Decisions |
-| 7 | Feature engineering | todo | |
-| 8 | Preprocessing | todo | |
+| 4 | Data cleaning | done | Existing audited exclusions reused (768 prompts); no new rule |
+| 5 | Data engineering | done | Train 19,018 rows; validation 982 prompts (472 with matching cited evidence) |
+| 6 | Train / validation / test split | done | Official article-level split; test population frozen (fingerprint, 0 touches) |
+| 7 | Feature engineering | done | Arm and P value masking, arm-anchored features, arm swap |
+| 8 | Preprocessing | approved-gate | TF-IDF over anchored features, fitted on train only (78,803 features); Gate B approved 2026-12-10 |
 | 9 | Baseline model | todo | |
 | 10 | Model training | todo | |
 | 11 | Hyperparameter tuning | todo | |
@@ -106,10 +106,72 @@ Figures are listed with their explanations under Figures. What they mean for the
   happens only if the user agrees at the evaluation gate and that agreement is written here.
   Without it, only validation results are reported.
 
+## Step 4: data cleaning
+
+Reused the audited preparation (`outcomecheck.prepare`, `reports/data-methods.md`). It removed 768
+prompts, most often for having no verified matching evidence span (355) or no valid independent
+annotator votes (257), and 2,269 individual annotator rows whose offsets or labels failed checks
+(figure 04). Every remaining prompt has a consensus label and verified offsets, so no new rule was
+added and no row was removed here.
+
+## Step 5: data engineering (`02_prep.py`, tables in `ml_pipeline/work/`, not in git)
+
+- **Train:** 19,018 rows from all 9,723 training prompts in 2,634 articles: one row per distinct
+  annotated span (15,345) plus the narrative sentence that best covers the annotation when it differs
+  from the span (3,673), because the app passes whole sentences.
+- **Validation:** the 982 prompts that are evaluated in pairs, each with the passage the frozen agent
+  cites and the encoder's three class probabilities. The cited passage matches the annotation (50%
+  IoU) for 472 prompts (48.1%): the primary-metric population. Also 3,046 pair directions with the
+  evidence-check result, for the downstream verified-mode evaluation.
+- Arm word lists include short forms the article defines, such as "dexmedetomidine (DEX)".
+
+## Step 6: split
+
+Official article-level split, as approved at Gate A. Train, validation and test share no article
+(checked with `guard.check_no_overlap`). The test population (paired test prompts whose cited passage
+matches the annotation) was built blind, fingerprinted with the guard's own function into
+`.guard_state.json` with 0 touches, and rebuilds to the same fingerprint. Nothing about it was printed.
+
+## Step 7: feature engineering (`outcomecheck/direction.py`, tested in `tests/test_direction_features.py`)
+
+1. **Arm masking.** Words unique to the intervention become `xxinterv`, words unique to the comparator
+   `xxcompar`; shared words stay. Fires in 58% of validation cited passages, both arms in 27%
+   (figure 07 coverage). Short forms add 3.0 points.
+2. **P value tokens.** Reported P values become `xxpsig`, `xxpns` or `xxpother` at the 0.05 level.
+3. **Arm-anchored features.** Words within 3 tokens of an arm are tied to it (`xxinterv>lower`,
+   `higher<xxcompar`), and a word before an arm also keeps the arm's neighbouring word
+   (`higher~the<xxcompar`). Tied to the intervention, direction words move the share of 'increased'
+   results much further from the base rate than the same words anywhere; tied to the comparator they
+   are ambiguous unless the neighbouring word is kept (figures 07 anchored, 08).
+4. **Arm swap.** Exchanging `xxinterv` and `xxcompar` and flipping increased/decreased gives a second,
+   equally valid training example; 74% of directional training rows name an arm and can be swapped.
+   Swapping a text that names no arm would only add a contradiction, so those rows are not swapped.
+5. **Optional outcome masking** (`xxoutcome`), to be kept or dropped by cross-validation.
+
+**Risk found:** one dose-comparison article (PMC3580134, 34 prompts, 51 rows) produces all rows with
+`xxinterv>dosages`, which look 100% 'increased'. A model can memorise one article's wording, so all
+tuning uses article-grouped cross-validation, and training rows are weighted so each prompt counts once.
+
+## Step 8: preprocessing
+
+`TfidfVectorizer(analyzer=anchored_terms, min_df=2, sublinear_tf=True)` fitted on training text only:
+78,803 features, 11,023 tied to an arm. Masking runs through the same functions in training and in the
+app; the vectorizer and the classifier will be one scikit-learn pipeline object.
+
+## Model rationale (approved at Gate B, 2026-12-10)
+
+Model rationale:
+- traits: multiclass (3 labels), 19,018 training rows of text from 9,723 prompts (not small), minority 24.3% (not imbalanced), no datetime, groups = articles (2,634)
+- baseline: majority-class dummy; the encoder's current effect head; the existing unmasked TF-IDF plus logistic regression, all scored on the same 472 validation cited passages
+- candidates: logistic regression on masked anchored TF-IDF features; the same with arm-swap augmentation and symmetric prediction; the best of these averaged with the encoder's probabilities. Tuned by 5-fold article-grouped cross-validation on train (C in 0.3, 1, 3, 10; outcome masking on or off; spans only or spans plus sentences); validation used once to compare the tuned models with the baselines
+- ruled out: fine-tuned transformer (no GPU, and the app must run offline on a laptop); gradient boosting on sparse n-grams (slower, no gain expected over linear models on text); random or prompt-level splits (prompts cluster in articles, see PMC3580134)
+- metric: macro-F1 on the validation prompts whose cited passage matches the annotation (primary); reversal rate on the same prompts; verified-mode coverage, directional precision and pair metric with article-grouped cross-validated thresholds
+
 ## Gate log
 
 - Gate A: approved 2026-12-10
 - Split: user approved keeping the official article-level split instead of guard.split() 2026-12-10
+- Gate B: approved 2026-12-10 (user: "anything else to fix, fix once, dont split anymore" - run steps 9-16 in one pass)
 
 ## Figures
 - Figure 01_missingness.png: No column has missing values.
@@ -120,3 +182,7 @@ Figures are listed with their explanations under Figures. What they mean for the
 - Figure 02_pvalues_by_label.png: 35% of training evidence states no P value, so significance must often be read from wording. Only 5% of no-difference evidence reports a significant P value, so mapping P values to placeholder tokens should help separate null from significant findings.
 - Figure 02_direction_words_by_label.png: 6% of 'increased' evidence uses only lowering words and 11% of 'decreased' evidence uses only raising words, because direction depends on which arm the sentence puts first. A word list cannot read direction; arm order has to be part of the input.
 - Figure 02_prompts_per_article.png: Training articles carry a median of 4 prompts (max 71). Prompts from one article share wording and arms, so any validation resampling must keep articles together, as the official article-level splits already do.
+- Figure 04_exclusions_by_rule.png: The audited preparation removed 768 prompts, most often for 'no verified matching span' (355), and dropped individual annotator rows whose offsets or labels failed checks. Every remaining prompt has a consensus label and verified evidence offsets, so no new cleaning rule is needed.
+- Figure 07_masking_coverage.png: Arm placeholders appear in 58% of validation cited passages and both arms in 27%; short forms defined in the article add 3.0% points. Only texts that name an arm can teach or use arm order (74% of directional training rows can be arm-swapped).
+- Figure 07_anchored_direction_words.png: A direction word anywhere in the evidence moves the share of 'increased' results 30% from the base rate on average; tied to the intervention (within 3 words) it moves 38%, and tied to the comparator 12%, because 'higher than placebo' and 'higher in the placebo group' point opposite ways. The features keep the arm's neighbouring word for this reason.
+- Figure 08_anchored_features_by_direction.png: The TF-IDF vocabulary fitted on training text has 78,803 features, 11,023 of them tied to an arm. The strongest frequent ones put 'increased' at 3% to 100% against a base rate of 56%, while the 20 most common move it only 4% on average: the signal is concentrated in a minority of rows, as the coverage figure predicts.

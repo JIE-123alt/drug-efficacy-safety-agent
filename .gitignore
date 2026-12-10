@@ -9,6 +9,8 @@ artifacts/pretrained/
 artifacts/logs/
 artifacts/**/*.tmp
 outputs/
+# Pipeline tables quote article sentences, like data/prepared/runtime/articles/.
+ml_pipeline/work/
 *.log
 .env
 node_modules/

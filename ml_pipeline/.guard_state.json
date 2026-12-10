@@ -1,0 +1,8 @@
+{
+  "test_fingerprint": "2dddcb48a185fa52d3de27ff0e51a21ad135c72058763e02683015b811798967",
+  "n_test": 498,
+  "test_touches": 0,
+  "duplicates_dropped": 0,
+  "split": "official Evidence Inference 2.0 article-level split",
+  "created": "2026-12-10"
+}
