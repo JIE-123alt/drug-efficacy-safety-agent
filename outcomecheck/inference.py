@@ -14,8 +14,8 @@ import torch
 
 from .direction import DIRECTION, DirectionReader
 from .encoder import BiomedicalEncoder, LABELS, TEXT_LENGTH, TokenBatcher, digest
-from .retrieval import ArticleIndex, baseline_text, features
-from .verify import GROUPS, check, finding_group
+from .retrieval import ArticleIndex, baseline_text, features, query_weights
+from .verify import GROUPS, check, checks, finding_group
 
 
 TOP_K = 10
@@ -178,7 +178,7 @@ class TrialAgent:
         row.update(label=label,confidence=confidence,citation=source(index.passages[chosen]),review=False)
         return row
 
-    def answer_pair(self,article_text,prompt_a,prompt_b,mode="verified"):
+    def _pair(self,article_text,prompt_a,prompt_b):
         if prompt_a["pmcid"] != prompt_b["pmcid"]:
             raise ValueError("Both outcomes must refer to the same trial.")
         for field in ("intervention","comparator"):
@@ -187,7 +187,58 @@ class TrialAgent:
         if arm_key(prompt_a["outcome"]) == arm_key(prompt_b["outcome"]):
             raise ValueError("Select two distinct outcomes.")
         self._select(article_text)
+
+    def answer_pair(self,article_text,prompt_a,prompt_b,mode="verified"):
+        self._pair(article_text,prompt_a,prompt_b)
         return [self.answer(prompt_a,prompt_b,mode),self.answer(prompt_b,prompt_a,mode)]
+
+    def explain_pair(self,article_text,prompt_a,prompt_b):
+        """Verified answers for both outcomes, each with its decision trace."""
+        self._pair(article_text,prompt_a,prompt_b)
+        return [self.explain(prompt_a,prompt_b),self.explain(prompt_b,prompt_a)]
+
+    def explain(self,q,rival):
+        """The verified answer for q and the trace behind it: the search, the sentence the encoder chose,
+        all four evidence checks, the direction reading and the threshold. The trace is read from the same
+        cached candidates, checks, reader and thresholds answer() uses, and a trace whose steps imply a
+        different decision from the answer is refused rather than shown."""
+        row = self.answer(q,rival,"verified")
+        index = self.index
+        initial,scores,_ = self.candidates(q)
+        trace = {"search":{"sentences":len(index.passages),"kept":len(initial),
+                           "terms":[{"word":w,"weight":v} for w,v in sorted(query_weights(q).items(),
+                                                                             key=lambda x:(-x[1],x[0]))],
+                           "candidates":[]},
+                 "checks":[],"reading":None,"decision":{"answered":not row["review"],"reason":row["reason"],
+                                                        "stopped_at":"search" if not initial else None}}
+        if not initial:
+            return row,trace
+        bm25 = dict(index.scored(q,TOP_K))
+        if list(bm25) != initial:
+            raise RuntimeError("The trace's search order differs from the agent's.")
+        chosen,label,probability = self.first_choice(q)
+        top = max(scores[i][0] for i in initial)
+        total = sum(math.exp(scores[i][0]-top) for i in initial)
+        trace["search"]["candidates"] = [
+            {"rank":r+1,"start":index.passages[i].start,"end":index.passages[i].end,
+             "section":index.passages[i].section,"text":index.passages[i].text,"bm25":bm25[i],
+             "relevance":math.exp(scores[i][0]-top)/total,"encoder_label":scores[i][1],"chosen":i == chosen}
+            for r,i in enumerate(initial)]
+        passage = index.passages[chosen]
+        trace["checks"] = checks(q,rival,passage)
+        if self.direction is not None:
+            trace["reading"] = self.direction.explain(q,passage.text,self.previous_text,scores[chosen][2])
+        else:
+            trace["reading"] = {"label":label,"probabilities":{"agent":dict(zip(LABELS,scores[chosen][2]))}}
+        cut = self.thresholds()[finding_group(label)]
+        failed = next((c["name"] for c in trace["checks"] if not c["passed"]),None)
+        answered = failed is None and cut is not None and probability >= cut
+        if answered == row["review"] or trace["reading"]["label"] != label:
+            raise RuntimeError("The decision trace does not reproduce the agent's decision.")
+        trace["decision"].update(label=label,probability=probability,group=finding_group(label),threshold=cut,
+                                 stopped_at="checks" if failed else None if answered else "threshold",
+                                 failed_check=failed)
+        return row,trace
 
 
 def main():

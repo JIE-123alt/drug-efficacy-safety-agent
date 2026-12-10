@@ -35,6 +35,18 @@ def coverage(needed, words):
     return len(needed & words) / max(1, len(needed))
 
 
+QUERY_FIELDS = (("outcome", 3.0), ("intervention", 1.0), ("comparator", 1.0))
+
+
+def query_weights(q):
+    """Search words and their weights: outcome words count three times as much as arm words."""
+    weights = Counter()
+    for field, weight in QUERY_FIELDS:
+        for token in set(terms(q[field])) - ENGLISH_STOP_WORDS:
+            weights[token] += weight
+    return weights
+
+
 @dataclass(frozen=True)
 class Passage:
     start: int
@@ -87,20 +99,20 @@ class ArticleIndex:
         avg = sum(lengths) / max(1, len(lengths))
         self.norm = [1.2 * (0.25 + 0.75 * n / max(avg, 1.0)) for n in lengths]
 
-    def rank(self, q, n=8, results_only=False):
-        weights = Counter()
-        for field, weight in (("outcome", 3.0), ("intervention", 1.0), ("comparator", 1.0)):
-            for token in set(terms(q[field])) - ENGLISH_STOP_WORDS:
-                weights[token] += weight
+    def scored(self, q, n=8, results_only=False):
+        """The n best passages for a question as (index, BM25 score), best first."""
         scores = Counter()
-        for token, weight in weights.items():
+        for token, weight in query_weights(q).items():
             hits = self.postings.get(token, ())
             idf = math.log(1 + (len(self.passages)-len(hits)+0.5)/(len(hits)+0.5))
             for idx, tf in hits:
                 scores[idx] += weight * idf * tf * 2.2/(tf+self.norm[idx])
         if results_only:
             scores = {idx:score for idx,score in scores.items() if RESULT.search(self.passages[idx].section) and not METHOD.search(self.passages[idx].section)}
-        return sorted(scores, key=lambda idx: (-scores[idx], idx))[:n]
+        return [(idx, scores[idx]) for idx in sorted(scores, key=lambda idx: (-scores[idx], idx))[:n]]
+
+    def rank(self, q, n=8, results_only=False):
+        return [idx for idx, _ in self.scored(q, n, results_only)]
 
     def nearby(self, i):
         p = self.passages[i]

@@ -1,11 +1,12 @@
 """Serve the local trial reader. Inference receives only publication text and prompt fields."""
 
 import argparse
+import hashlib
 import json
 import mimetypes
 import sys
 from importlib.util import find_spec
-from collections import defaultdict
+from collections import Counter, defaultdict
 from functools import lru_cache
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -14,6 +15,7 @@ from urllib.parse import parse_qs, urlparse
 
 from .publications import (ROOT, WALKTHROUGH, abstract, cached_publication_file, content,
                            find_table_rows, publication, walkthrough)
+from .evaluate import matches, span
 from .import_trial import SourceUnavailable, load_trial, normalize_pmcid
 from .workstation import get_review, recent, register, save_review
 
@@ -106,11 +108,9 @@ def make_brief(first, second):
             or key(a["outcome"]) == key(b["outcome"])):
         raise ValueError("Choose different outcomes for the same paper and comparison")
     pmcid = a["pmcid"]
-    path = cached_publication_file(pmcid, "txt_files", RUNTIME / "articles" / f"{pmcid}.txt")
-    with path.open(encoding="utf-8", newline="") as handle:
-        source = handle.read()
+    source = article_text(pmcid)
     with LOCK:
-        findings = agent().answer_pair(source, a, b, mode="verified")
+        findings = traced(agent().explain_pair(source, a, b))
     try:
         xml = publication(pmcid)
     except FileNotFoundError:
@@ -125,6 +125,7 @@ def make_brief(first, second):
         start, end = citation["start"], citation["end"]
         if not 0 <= start < end <= len(source) or source[start:end] != citation["text"]:
             prediction.update(label=None, review=True, citation=None, reason="Source offsets could not be verified")
+            _overruled(prediction)
             continue
         prediction["context"] = [source[max(0, start-350):start], source[start:end], source[end:end+350]]
         prediction["focus"] = 1
@@ -132,6 +133,27 @@ def make_brief(first, second):
         prediction["tables"] = find_table_rows(xml, prompt["outcome"])[:3] if xml is not None else []
     return {"pmcid": pmcid, "intervention": a["intervention"], "comparator": a["comparator"],
             "findings": findings, "mode": "Agent brief"}
+
+
+def article_text(pmcid):
+    path = cached_publication_file(pmcid, "txt_files", RUNTIME / "articles" / f"{pmcid}.txt")
+    with path.open(encoding="utf-8", newline="") as handle:
+        return handle.read()
+
+
+def traced(pairs):
+    """Findings from TrialAgent.explain_pair, each carrying its decision trace."""
+    findings = []
+    for row, trace in pairs:
+        row["trace"] = trace
+        findings.append(row)
+    return findings
+
+
+def _overruled(finding):
+    # The reader re-checks citation offsets against the source; record it when that check refers a finding.
+    decision = finding["trace"]["decision"]
+    decision.update(answered=False, stopped_at="source offsets", reason=finding["reason"])
 
 
 def _add_candidate_context(finding, source, prompt, root):
@@ -170,7 +192,7 @@ def make_custom_brief(data):
                 "intervention": intervention, "comparator": comparator, "outcome": outcome}
                for i, outcome in enumerate(outcomes)]
     with LOCK:
-        findings = agent().answer_pair(source, *prompts, mode="verified")
+        findings = traced(agent().explain_pair(source, *prompts))
     for finding, prompt in zip(findings, prompts):
         finding["outcome"] = prompt["outcome"]
         finding["prompt_id"] = prompt["prompt_id"]
@@ -182,6 +204,7 @@ def make_custom_brief(data):
         start, end = citation["start"], citation["end"]
         if not 0 <= start < end <= len(source) or source[start:end] != citation["text"]:
             finding.update(label=None, review=True, citation=None, reason="Source offsets failed verification.")
+            _overruled(finding)
             continue
         finding["context"] = [source[max(0, start - 350):start], source[start:end],
                               source[end:end + 350]]
@@ -199,11 +222,7 @@ def make_catalogue_brief(first, second):
     paper = next((item for item in catalogue()[0] if item["pmcid"] == brief["pmcid"]), {})
     brief["title"] = paper.get("title") or brief["pmcid"]
     brief["split"] = paper.get("split")
-    article = cached_publication_file(
-        brief["pmcid"], "txt_files", RUNTIME / "articles" / f"{brief['pmcid']}.txt")
-    with article.open(encoding="utf-8", newline="") as handle:
-        source = handle.read()
-    source_id = register(brief, source, "evidence-inference")
+    source_id = register(brief, article_text(brief["pmcid"]), "evidence-inference")
     return {**brief, "draft": source_id}
 
 
@@ -229,6 +248,87 @@ def opening_brief():
                  metric=example["metric"],
                  tables=[row for row in (f.get("tables") or []) if row.get("id") != table["id"]])
     return brief
+
+
+# The test bench compares the agent with expert annotations on the validation split only. It never
+# opens test-split annotations, which are reserved for the protocol's held-out evaluation.
+BENCH_SPLIT = "validation"
+BENCH_GOLD = ROOT / "data/prepared/gold" / f"{BENCH_SPLIT}.jsonl"
+BENCH_PREDICTIONS = ROOT / "artifacts/predictions" / f"{BENCH_SPLIT}.verified.jsonl"
+OPPOSITE = {"significantly increased": "significantly decreased",
+            "significantly decreased": "significantly increased"}
+
+
+def file_sha256(path):
+    with open(path, "rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
+
+
+def bench_status(prediction, expert, evidence):
+    """How the agent's saved validation answer compares with the expert annotation."""
+    if prediction["review"]:
+        reading = prediction.get("classifier_label")
+        if reading is None:
+            return "referred, nothing found"
+        return "referred, reading right" if reading == expert else "referred, reading wrong"
+    if prediction["label"] != expert:
+        return "reversed" if OPPOSITE.get(expert) == prediction["label"] else "wrong result"
+    return "correct" if evidence else "right result, other evidence"
+
+
+@lru_cache(maxsize=1)
+def bench():
+    prompts = {str(r["prompt_id"]): r for r in jsonlines(RUNTIME / f"{BENCH_SPLIT}.jsonl")}
+    experts = {str(r["prompt_id"]): r for r in jsonlines(BENCH_GOLD)}
+    titles = {r["pmcid"]: r.get("title") for r in jsonlines(RUNTIME / "metadata.jsonl")}
+    rows, hashes = [], set()
+    for p in jsonlines(BENCH_PREDICTIONS):
+        pid = str(p["prompt_id"])
+        q, expert = prompts[pid], experts[pid]
+        cited = span(p.get("citation"))
+        evidence = matches(cited, [(s["start"], s["end"]) for s in expert["spans"]]) if cited else None
+        # A prediction with no retrieved passage never reached the direction reader.
+        hashes.update({("encoder", p.get("checkpoint_sha256")), ("direction", p.get("direction_sha256"))} - {("direction", None)})
+        rows.append({"prompt_id": pid, "other_prompt_id": str(p["other_prompt_id"]), "pmcid": q["pmcid"],
+                     "title": titles.get(q["pmcid"]) or q["pmcid"], "intervention": q["intervention"],
+                     "comparator": q["comparator"], "outcome": q["outcome"].strip(),
+                     "expert": expert["label"], "agent": None if p["review"] else p["label"],
+                     "reading": p.get("classifier_label"), "probability": p.get("classifier_probability"),
+                     "review": p["review"], "reason": p["reason"], "evidence_match": evidence,
+                     "status": bench_status(p, expert["label"], evidence)})
+    current = {("encoder", file_sha256(MODEL_DIR / "encoder.pt")),
+               ("direction", file_sha256(MODEL_DIR / "direction.joblib"))}
+    summary = Counter(r["status"] for r in rows)
+    answered = [r for r in rows if not r["review"]]
+    return {"split": BENCH_SPLIT, "rows": rows, "stale": hashes != current,
+            "summary": {"outcomes": len(rows), "articles": len({r["pmcid"] for r in rows}),
+                        "pairs": len({frozenset((r["prompt_id"], r["other_prompt_id"])) for r in rows}),
+                        "answered": len(answered),
+                        "answered_correct_result": sum(r["agent"] == r["expert"] for r in answered),
+                        "statuses": dict(summary)}}
+
+
+def bench_trace(prompt_id, other_id):
+    # An outcome can be paired with several others, and the evidence checks depend on the pair.
+    items = {(r["prompt_id"], r["other_prompt_id"]): r for r in bench()["rows"]}
+    if (prompt_id, other_id) not in items:
+        raise ValueError("Only validation outcome pairs can be opened in the test bench.")
+    item = items[prompt_id, other_id]
+    prompts = {str(r["prompt_id"]): r for r in jsonlines(RUNTIME / f"{BENCH_SPLIT}.jsonl")}
+    expert = next(r for r in jsonlines(BENCH_GOLD) if str(r["prompt_id"]) == prompt_id)
+    source = article_text(item["pmcid"])
+    with LOCK:
+        row, trace = agent().explain_pair(source, prompts[prompt_id], prompts[other_id])[0]
+    citation = row.get("citation")
+    live_agent = None if row["review"] else row["label"]
+    return {"item": item, "trace": trace, "reason": row["reason"],
+            "citation": citation and {**citation, "match": matches(
+                (citation["start"], citation["end"]), [(s["start"], s["end"]) for s in expert["spans"]])},
+            "expert": {"label": expert["label"],
+                       "evidence": [{"start": s["start"], "end": s["end"], "text": source[s["start"]:s["end"]]}
+                                    for s in expert["spans"]]},
+            "matches_saved": live_agent == item["agent"] and row["review"] == item["review"]
+                             and row["reason"] == item["reason"]}
 
 
 class Reader(BaseHTTPRequestHandler):
@@ -289,6 +389,12 @@ class Reader(BaseHTTPRequestHandler):
                 return self.reply(200, recent())
             if url.path == "/api/review":
                 return self.reply(200, get_review(args.get("id", [""])[0]))
+            if url.path == "/api/bench":
+                if args.get("split", [BENCH_SPLIT])[0] != BENCH_SPLIT:
+                    raise ValueError("The test bench shows the validation split only; test annotations stay sealed.")
+                return self.reply(200, bench())
+            if url.path == "/api/bench-trace":
+                return self.reply(200, bench_trace(args.get("prompt", [""])[0], args.get("other", [""])[0]))
             if url.path == "/api/abstract":
                 return self.reply(200, paper_abstract(args.get("pmcid", [WALKTHROUGH])[0]))
             if url.path == "/api/report":

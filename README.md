@@ -42,6 +42,28 @@ The drug-trial audit uses public RxNorm name and identifier fields. The project 
 
 The import workflow currently requires a PMCID and machine-readable open JATS full text. It does not import paywalled articles or PDF files. Literature findings describe what the selected publication reports. They do not evaluate individual patients, recommend a treatment or replace a pharmacist’s source review.
 
+## See how the agent decided
+
+Every finding card has **How the agent decided**. It opens the decision trace: the verdict first, then the five steps behind it.
+
+1. **Search the report.** The search words with their weights, and the ten sentences BM25 kept.
+2. **Choose a sentence.** Each candidate's share of the encoder's relevance, and the sentence chosen, with arm and outcome words highlighted.
+3. **Check the evidence.** All four checks with the shares they compared. The agent stops at the first that fails.
+4. **Read the direction.** The sentence as the reader sees it, with placeholders for the arms and P values. Then the reader's, the encoder's and the averaged probabilities, and the words that moved the reader. For this linear reader the word contributions are exact, not an approximation.
+5. **Decide.** The probability against the threshold calibrated on validation for that kind of finding.
+
+The trace is built from the same candidates, checks, reader and thresholds that make the decision. `TrialAgent.explain` refuses to return a trace whose steps imply a different decision, and the tests check traces against the saved validation predictions.
+
+The **Test bench** tab lists every validation outcome pair with the agent's saved answer beside the expert annotation, filtered by errors, referrals or correct answers. Opening a row runs the agent again on that pair and shows the expert's evidence next to the agent's trace. The reader and its thresholds were chosen on validation, so the bench's rates are optimistic. The bench never reads test-split annotations.
+
+The interface follows hospital-software conventions:
+- status by colour, icon and words together, using the CDS Hooks indicator levels of information, warning and critical;
+- a trial banner like the patient banner in an electronic health record;
+- a yellow-and-black keyboard focus state;
+- system type that follows the browser's text size.
+
+[CDS Hooks card attributes](https://cds-hooks.hl7.org/2.0/#card-attributes) · [FDA clinical decision support guidance](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-decision-support-software) · [NHS service manual: colour](https://service-manual.nhs.uk/design-system/styles/colour)
+
 ## Reproduce the experiment
 
 Use Python 3.12, Git and an internet connection for the first downloads. Python 3.14 cannot install the pinned packages. If `py -3.12` reports that no runtime matches, run `py install 3.12` first. On Windows, these commands create an isolated environment without requiring PowerShell script activation. On macOS or Linux, use `python3.12 -m venv .venv` and replace `.venv\Scripts\python` with `.venv/bin/python`. Run the commands from the repository root.

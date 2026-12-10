@@ -205,8 +205,78 @@ class DirectionReader:
         arms = arms_with_short_forms(q, article)
         return masked(passage, arms, outcome_words(q, arms) if self.config["mask_outcome"] else None)
 
-    def probabilities(self, q, passage, article, encoder_probabilities):
-        reading = class_probabilities(self.model, [self.text(q, passage, article)], self.config["swap"])[0][self.order]
+    def _reading(self, text, encoder_probabilities):
+        """The reader's own probabilities for a masked text, and the agent's reading in LABELS order."""
+        own = class_probabilities(self.model, [text], self.config["swap"])[0][self.order]
         if self.config["average_with_encoder"]:
-            reading = (reading + np.asarray(encoder_probabilities, dtype=float)) / 2
-        return reading
+            return own, (own + np.asarray(encoder_probabilities, dtype=float)) / 2
+        return own, own
+
+    def probabilities(self, q, passage, article, encoder_probabilities):
+        return self._reading(self.text(q, passage, article), encoder_probabilities)[1]
+
+    def explain(self, q, passage, article, encoder_probabilities, top=6):
+        """What the reader saw and why, for the decision trace: the masked passage, the reader's and the
+        encoder's probabilities and the reading the agent uses, and the features that moved the reader
+        most toward and away from the agent's label. For a linear model the contributions are exact: a
+        feature's TF-IDF value times its weight for the label minus its mean weight over the labels. With
+        the centred intercept they add up to the label's centred log-odds, which the softmax turns into
+        the reader's probability (with arm swapping on, that is the direct reading only)."""
+        arms = arms_with_short_forms(q, article)
+        named = arm_words(q)
+        outcome = outcome_words(q, arms) if self.config["mask_outcome"] else None
+        text = masked(passage, arms, outcome)
+        own, reading = self._reading(text, encoder_probabilities)
+        label = LABELS[max(range(len(reading)), key=reading.__getitem__)]
+        vectorizer, classifier = self.model[0], self.model[-1]
+        k = list(classifier.classes_).index(label)
+        weights = classifier.coef_[k] - classifier.coef_.mean(axis=0)
+        row = vectorizer.transform([text])
+        names = vectorizer.get_feature_names_out()
+        parts = sorted(((names[j], float(value * weights[j])) for j, value in zip(row.indices, row.data)),
+                       key=lambda item: -item[1])
+        intercept = float(classifier.intercept_[k] - classifier.intercept_.mean())
+        shown = lambda items: [{"feature": f, "text": readable(f), "kind": feature_kind(f), "weight": w}
+                               for f, w in items]
+        return {
+            "arms": {"intervention": sorted(arms[0]), "comparator": sorted(arms[1]),
+                     "outcome": sorted(outcome or ()),
+                     "short_forms": sorted((arms[0] | arms[1]) - (named[0] | named[1]))},
+            "tokens": text.split(),
+            "label": label,
+            "probabilities": {"reader": dict(zip(LABELS, map(float, own))),
+                              "encoder": dict(zip(LABELS, map(float, encoder_probabilities))),
+                              "agent": dict(zip(LABELS, map(float, reading)))},
+            "averaged_with_encoder": bool(self.config["average_with_encoder"]),
+            "symmetric": bool(self.config["swap"]),
+            "features_used": len(parts),
+            "toward": shown([p for p in parts if p[1] > 0][:top]),
+            "against": shown([p for p in reversed(parts) if p[1] < 0][:top]),
+            "log_odds": {"intercept": intercept, "total": intercept + sum(w for _, w in parts)},
+        }
+
+
+READABLE = {INTERVENTION: "[intervention]", COMPARATOR: "[comparator]", OUTCOME: "[outcome]",
+            P_SIGNIFICANT: "[P < 0.05]", P_NOT_SIGNIFICANT: "[P ≥ 0.05]", P_OTHER: "[P value]"}
+
+
+def feature_kind(feature):
+    if ">" in feature or "<" in feature:
+        return "near an arm"
+    return "word pair" if " " in feature else "word"
+
+
+def readable(feature):
+    """A reader feature in words. Tokens hold only letters and digits, so '>', '<', '~' and spaces
+    can only be the feature syntax of anchored_terms."""
+    word = lambda token: READABLE.get(token, token)
+    if ">" in feature:
+        arm, after = feature.split(">", 1)
+        return f"{word(arm)} … {word(after)}"
+    if "<" in feature:
+        before, arm = feature.rsplit("<", 1)
+        if "~" in before:
+            before, neighbour = before.split("~", 1)
+            return f"{word(before)} … {word(neighbour)} {word(arm)}"
+        return f"{word(before)} … {word(arm)}"
+    return " ".join(word(t) for t in feature.split(" "))

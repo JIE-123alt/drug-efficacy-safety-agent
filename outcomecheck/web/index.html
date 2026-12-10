@@ -2,12 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#124a44">
+  <meta name="theme-color" content="#12302c">
   <title>OutcomeCheck · Trial evidence reader</title><link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <header><div class="bar"><a class="brand" href="/">Outcome<span>Check</span></a>
+  <header><div class="bar"><div class="bar-start"><a class="brand" href="/">Outcome<span>Check</span></a>
+    <span class="env-tag">Research prototype · Pharmacist review required</span></div>
     <nav aria-label="Workspace"><button id="nav-reader" aria-pressed="true">Trial reader</button>
+    <button id="nav-bench" aria-pressed="false">Test bench</button>
     <button id="nav-eval" aria-pressed="false">Evaluation</button></nav></div></header>
   <main>
     <div id="reader">
@@ -65,6 +67,20 @@
         <section id="review-log" class="review-log" hidden></section>
       </article>
     </div>
+    <section id="bench" hidden>
+      <div class="heading"><div><p class="overline">Validation split · expert annotations</p><h1>Test bench</h1></div>
+      <div class="switch" id="bench-filter" aria-label="Show outcomes"><button data-filter="all" aria-pressed="true">All</button><button data-filter="errors" aria-pressed="false">Errors</button><button data-filter="referred" aria-pressed="false">Referred</button><button data-filter="correct" aria-pressed="false">Correct</button></div></div>
+      <p class="notice is-info"><span class="icon" data-glyph="i" aria-hidden="true"></span><span>Validation outcomes only. Each row is the agent's saved answer beside the expert annotation. Open one to run the agent again and follow every step. The reader and its thresholds were chosen on this split, so these rates are optimistic; the held-out results are under Evaluation. Test-split annotations stay sealed.</span></p>
+      <p id="bench-stale" class="notice is-critical" hidden><span class="icon" data-glyph="✕" aria-hidden="true"></span><span>The saved validation predictions belong to another model. Run inference on the validation split again before using the bench.</span></p>
+      <p id="bench-status" role="status" aria-live="polite" hidden></p>
+      <div id="bench-kpis" class="score-grid"></div>
+      <section id="bench-list" class="box" hidden>
+        <div class="bench-tools"><label>Find an outcome, drug or paper<input id="bench-query" type="search" maxlength="120" autocomplete="off"></label>
+        <p id="bench-count" class="detailmeta" aria-live="polite"></p></div>
+        <div class="tablewrap"><table class="bench-table"><thead><tr><th scope="col">Result</th><th scope="col">Outcome</th><th scope="col">Expert annotation</th><th scope="col">Agent</th><th scope="col">Evidence</th><th scope="col"><span class="visually-hidden">Trace</span></th></tr></thead><tbody id="bench-rows"></tbody></table></div>
+        <button id="bench-more" class="more" hidden>Show 50 more</button>
+      </section>
+    </section>
     <section id="evaluation" hidden>
       <div class="heading"><div><p class="overline">Article-level test split</p><h1>Evaluation</h1></div>
       <div class="switch"><button id="performance" aria-pressed="true">Performance</button><button id="errors" aria-pressed="false">Error analysis</button></div></div>

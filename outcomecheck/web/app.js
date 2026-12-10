@@ -11,7 +11,8 @@ const pressed = (on, off) => {
   byId(on).setAttribute("aria-pressed", "true");
   byId(off).setAttribute("aria-pressed", "false");
 };
-const state = {papers: [], report: null, mode: "walk", version: 0, reportVersion: 0, imported: null};
+const state = {papers: [], report: null, mode: "walk", version: 0, reportVersion: 0, imported: null,
+  bench: null, benchVersion: 0, traceVersion: 0};
 const link = (text, url) => {
   const a = el("a", text);
   a.href = url; a.target = "_blank"; a.rel = "noreferrer"; return a;
@@ -36,12 +37,31 @@ function status(message = "") {
   byId("status").textContent = message;
   byId("status").hidden = !message;
 }
-function modal(kind, title) {
+function modal(kind, title, wide = false) {
   byId("detail-kind").textContent = kind;
+  byId("detail").classList.toggle("wide", wide);
   const body = byId("detail-body");
   body.replaceChildren(el("h2", title));
   if (!byId("detail").open) byId("detail").showModal();
   return body;
+}
+// Status is shown by colour, an icon and words together, never by colour alone.
+const GLYPH = {ok:"✓", warning:"!", critical:"✕", info:"i", neutral:"–"};
+function icon(kind, glyph = GLYPH[kind]) {
+  const node = el("span", undefined, "icon");
+  node.dataset.glyph = glyph; node.setAttribute("aria-hidden", "true");
+  return node;
+}
+function badge(text, kind, glyph) {
+  const node = el("span", undefined, "badge is-" + kind);
+  node.append(icon(kind, glyph), text);
+  return node;
+}
+const percent = (value, digits = 0) => (100 * value).toFixed(digits) + "%";
+function hbar(value, kind) {
+  const outer = el("div", undefined, "hbar" + (kind ? " is-" + kind : "")), inner = el("span");
+  inner.style.width = (100 * Math.max(0, Math.min(1, value))).toFixed(1) + "%";
+  outer.append(inner); return outer;
 }
 function appendTable(body, table) {
   body.append(el("h3", table.label + " · " + table.row), el("p", table.caption, "detailmeta"));
@@ -99,14 +119,17 @@ function source(finding) {
   body.append(link("Read the original publication ↗", pmcURL(brief.pmcid, finding.anchor)));
 }
 function card(f) {
-  const node = el("section", undefined, "card");
   const human = f.reviewed_result;
   const conclusion = human
     ? (human === "needs pharmacist review" ? "Pharmacist referred for further review" : "Pharmacist finding: " + human)
     : (f.review ? "Needs pharmacist review" : "Agent finding: " + f.label);
+  // CDS Hooks indicator levels: an agent answer is information, a referral a warning.
+  const kind = human === "needs pharmacist review" || (!human && f.review) ? "warning" : human ? "ok" : "info";
+  const node = el("section", undefined, "card is-" + kind);
+  const verdict = el("p", undefined, "finding is-" + kind);
+  verdict.append(icon(kind), conclusion);
   node.append(el("p", [f.category, "Prompt " + f.prompt_id].filter(Boolean).join(" · "), "meta"),
-    el("h3", f.outcome),
-    el("p", conclusion, human === "needs pharmacist review" || (!human && f.review) ? "finding review" : "finding"));
+    el("h3", f.outcome), verdict);
   if (f.metric) node.append(el("p", f.metric, "metric"));
   const selectedCitation = f.reviewed_citation || f.citation;
   if (selectedCitation?.kind === "table") node.append(el("p", "Pharmacist-selected table row · " + selectedCitation.table.label + " · " + selectedCitation.table.row, "detailmeta"));
@@ -125,10 +148,18 @@ function card(f) {
   const inspectable = f.context || f.candidate_context || f.reviewed_citation || f.table || f.tables?.length || f.candidate_tables?.length;
   if ((f.review && !human) || !inspectable)
     node.append(el("p", f.reason || "The agent could not verify this outcome against the selected trial.", "metric"));
+  const actions = el("div", undefined, "card-actions");
   if (inspectable) {
     const open = el("button", "Inspect supporting evidence →", "inspect");
-    open.onclick = () => source(f); node.append(open);
+    open.onclick = () => source(f); actions.append(open);
   }
+  if (f.trace) {
+    const trace = el("button", "How the agent decided →", "inspect");
+    trace.onclick = () => renderTrace(modal("Decision trace", f.outcome, true), f.trace,
+      {intervention: state.report.intervention, comparator: state.report.comparator});
+    actions.append(trace);
+  }
+  if (actions.childElementCount) node.append(actions);
   return node;
 }
 const labelOptions = [
@@ -423,11 +454,277 @@ async function report(name) {
   try { const data = await api("report?view=" + name); if (version === state.reportVersion) renderReport(data.text, data.primary, data.test); }
   catch(e) { if (version === state.reportVersion) byId("report").textContent = e.message; }
 }
+/* Decision trace: the five steps behind one verified finding, concise first, detail below. */
+const labelName = value => (labelOptions.find(([v]) => v === value) || [value, value || "No reading"])[1];
+const STEP_NAMES = ["Search the report", "Choose a sentence", "Check the evidence", "Read the direction", "Decide"];
+function words(text, marks) {
+  // Highlight arm and outcome words in a passage, matching the reader's own word lists.
+  const node = el("p", undefined, "quote");
+  for (const part of text.split(/([\p{L}\p{N}]+)/u)) {
+    const key = part.toLowerCase(), cls = marks.find(([set]) => set.has(key) || set.has(key.replace(/s$/, "")));
+    node.append(cls ? el("span", part, cls[1]) : part);
+  }
+  return node;
+}
+function stepSection(number, title, lede) {
+  const section = el("section", undefined, "step"), heading = el("h3");
+  heading.append(el("span", String(number), "step-no"), title);
+  section.append(heading, el("p", lede, "lede"));
+  return section;
+}
+function renderTrace(body, trace, arms, bench) {
+  const d = trace.decision, search = trace.search, reading = trace.reading;
+  const chosen = search.candidates.find(c => c.chosen);
+  const failed = trace.checks.find(c => !c.passed);
+  const group = d.group === "null" ? "no-difference findings" : "increased or decreased findings";
+  body.append(el("p", arms.intervention + " versus " + arms.comparator, "detailmeta"));
+  if (bench) renderComparison(body, bench);
+  const verdict = el("div", undefined, "verdict is-" + (d.answered ? "info" : "warning"));
+  const text = el("div");
+  let detail;
+  if (d.answered) detail = "Probability " + percent(d.probability) + " reached the " + percent(d.threshold) + " threshold for " + group + ". Check the cited sentence before use.";
+  else if (d.stopped_at === "search") detail = "No sentence in the report matched the outcome.";
+  else if (d.stopped_at === "checks") detail = "Evidence check failed: " + d.failed_check + ". " + d.reason;
+  else if (d.stopped_at === "threshold") detail = "Read as " + labelName(d.label).toLowerCase() + " with probability " + percent(d.probability) +
+    ", below the " + (d.threshold == null ? "required" : percent(d.threshold)) + " threshold calibrated on validation for " + group + ".";
+  else detail = d.reason;
+  text.append(el("strong", d.answered ? "Answered: " + labelName(d.label) : "Referred to a pharmacist"), el("p", detail));
+  verdict.append(icon(d.answered ? "info" : "warning"), text);
+  body.append(verdict);
+
+  const states = [
+    chosen ? ["ok", search.kept + " of " + search.sentences + " sentences"] : ["critical", "Nothing matched"],
+    chosen ? ["ok", "#" + chosen.rank + " · " + percent(chosen.relevance) + " relevance"] : ["neutral", "Not reached"],
+    !chosen ? ["neutral", "Not reached"] : failed ? ["critical", "Failed: " + failed.name] : ["ok", trace.checks.length + " of " + trace.checks.length + " passed"],
+    reading ? ["info", labelName(reading.label) + " · " + percent(d.probability)] : ["neutral", "Not reached"],
+    d.answered ? ["ok", "Answered"] : ["warning", "Referred"],
+  ];
+  const stepper = el("ol", undefined, "stepper");
+  stepper.setAttribute("aria-label", "Decision steps");
+  states.forEach(([kind, note], i) => {
+    const item = el("li", undefined, "is-" + kind), label = el("div");
+    label.append(el("strong", (i + 1) + " " + STEP_NAMES[i]), note);
+    item.append(icon(kind), label); stepper.append(item);
+  });
+  body.append(stepper);
+
+  const one = stepSection(1, STEP_NAMES[0], "The agent split the report into " + search.sentences +
+    " sentences and ranked them by how often they use the outcome and arm words (BM25). It kept the best " + search.kept + ".");
+  const chips = el("ul", undefined, "chips");
+  chips.setAttribute("aria-label", "Search words and weights");
+  for (const t of search.terms) chips.append(el("li", t.word + " ×" + t.weight, "chip"));
+  one.append(chips);
+  if (search.candidates.length) {
+    const top = Math.max(...search.candidates.map(c => c.bm25));
+    const table = el("table"), head = table.createTHead().insertRow();
+    for (const [name, cls] of [["#", "num"], ["Sentence", ""], ["Search score", ""], ["Encoder relevance", ""]]) head.append(el("th", name, cls));
+    const rows = table.createTBody();
+    for (const c of search.candidates) {
+      const tr = rows.insertRow(); if (c.chosen) tr.className = "is-chosen";
+      tr.insertCell().append(c.chosen ? badge("Chosen", "ok") : String(c.rank));
+      const sentence = tr.insertCell(); sentence.className = "sentence";
+      sentence.append(c.text, el("small", (c.section || "Untitled section") + " · encoder reads " + labelName(c.encoder_label).toLowerCase()));
+      const score = tr.insertCell(); score.className = "barcell num"; score.append(c.bm25.toFixed(1), hbar(c.bm25 / top));
+      const share = tr.insertCell(); share.className = "barcell num"; share.append(percent(c.relevance), hbar(c.relevance, "brand"));
+    }
+    const wrap = el("div", undefined, "tablewrap"); wrap.append(table); one.append(wrap);
+  }
+  body.append(one);
+  if (!chosen) return;
+
+  const two = stepSection(2, STEP_NAMES[1], "The biomedical encoder scored each candidate for how likely it reports this outcome. Sentence #" +
+    chosen.rank + " got " + percent(chosen.relevance) + " of the relevance across the " + search.kept + " candidates, so the agent took it as the evidence.");
+  const found = new Set((trace.checks[1]?.found || []).map(w => w.toLowerCase()));
+  const marks = reading?.arms ? [[new Set(reading.arms.intervention), "mark-i"], [new Set(reading.arms.comparator), "mark-c"], [found, "mark-o"]] : [[found, "mark-o"]];
+  two.append(words(chosen.text, marks), el("p", "Highlighted: intervention words, comparator words and outcome words.", "detailmeta"));
+  body.append(two);
+
+  const three = stepSection(3, STEP_NAMES[2], failed
+    ? "The agent stops at the first failed check. The checks after it are shown for information."
+    : "All four checks passed: the sentence is a result about this outcome, not the paired one.");
+  const list = el("ul", undefined, "checks");
+  let stopped = false;
+  for (const c of trace.checks) {
+    const kind = c.passed ? "ok" : "critical";
+    const item = el("li", undefined, "is-" + kind + (stopped ? " is-skipped" : ""));
+    item.append(icon(kind), el("strong", c.name + (c.passed ? " · passed" : " · failed")), el("p", c.detail));
+    if (c.missing?.length) item.append(el("p", "Outcome words not in the sentence: " + c.missing.join(", ")));
+    if (!c.passed) { item.append(el("p", c.reason)); stopped = true; }
+    list.append(item);
+  }
+  three.append(list); body.append(three);
+
+  if (reading?.tokens) {
+    const p = reading.probabilities, averaged = reading.averaged_with_encoder;
+    const four = stepSection(4, STEP_NAMES[3], "The reader replaces each treatment arm's words with a placeholder and each P value with its significance, then a " +
+      "linear model weighs the remaining words." + (averaged ? " Its probabilities are averaged with the encoder's." : ""));
+    const tokens = el("p", undefined, "tokens");
+    tokens.setAttribute("aria-label", "The sentence as the reader sees it");
+    const TOK = {xxinterv: ["intervention", "tok-i"], xxcompar: ["comparator", "tok-c"], xxoutcome: ["outcome", "tok-o"],
+      xxpsig: ["P < 0.05", "tok-p"], xxpns: ["P ≥ 0.05", "tok-p"], xxpother: ["P value", "tok-p"]};
+    for (const t of reading.tokens) tokens.append(TOK[t] ? el("span", TOK[t][0], TOK[t][1]) : el("span", t));
+    four.append(el("h4", "What the reader sees"), tokens);
+    if (reading.arms.short_forms.length) four.append(el("p", "Short forms the paper defines for an arm: " + reading.arms.short_forms.join(", "), "detailmeta"));
+    const table = el("table"), head = table.createTHead().insertRow();
+    const columns = [["reader", "Reader"], ["encoder", "Encoder"], ["agent", averaged ? "Agent (average)" : "Agent"]].filter(([k]) => p[k] && (k !== "encoder" || averaged));
+    head.append(el("th", "Result"));
+    for (const [, name] of columns) head.append(el("th", name));
+    const rows = table.createTBody();
+    for (const [value, name] of labelOptions.slice(0, 3)) {
+      const tr = rows.insertRow(), cell = tr.insertCell();
+      cell.append(value === reading.label ? el("strong", name) : name);
+      for (const [k] of columns) { const c = tr.insertCell(); c.className = "barcell num"; c.append(percent(p[k][value]), hbar(p[k][value], k === "agent" ? "info" : "")); }
+    }
+    const wrap = el("div", undefined, "tablewrap"); wrap.append(table);
+    four.append(el("h4", "Probability of each result"), wrap);
+    const all = [...reading.toward, ...reading.against], scale = Math.max(...all.map(f => Math.abs(f.weight)), 1e-9);
+    const split = el("div", undefined, "split");
+    for (const [title, items, kind] of [["Toward " + labelName(reading.label).toLowerCase(), reading.toward, "ok"], ["Away from it", reading.against, "critical"]]) {
+      const column = el("div"), ul = el("ul", undefined, "contrib");
+      column.append(el("h4", title));
+      if (!items.length) ul.append(el("li", "None", "detailmeta"));
+      for (const f of items) { const li = el("li"); li.append(f.text + " ", el("small", f.kind + " · " + f.weight.toFixed(3)), hbar(Math.abs(f.weight) / scale, kind)); ul.append(li); }
+      column.append(ul); split.append(column);
+    }
+    four.append(el("h4", "Words that moved the reader"), split,
+      el("p", "Exact for this linear reader: each value is the word's TF-IDF weight in the sentence times its model weight for this result. " +
+        reading.features_used + " features of the sentence were in the reader's vocabulary." + (reading.symmetric ? " Shown for the direct reading; the reader also reads the arms swapped." : ""), "detailmeta"));
+    body.append(four);
+  }
+
+  const five = stepSection(5, STEP_NAMES[4], failed
+    ? "The evidence check failed, so the probability was not used: the finding goes to a pharmacist."
+    : "Answers need a probability at or above the threshold calibrated on validation for " + group + ". Otherwise the finding goes to a pharmacist.");
+  if (d.threshold != null && d.probability != null) {
+    const meter = el("div", undefined, "meter"), track = el("div", undefined, "meter-track"), fill = el("div", undefined, "meter-fill is-" + (d.answered ? "ok" : "warning"));
+    meter.setAttribute("role", "img");
+    meter.setAttribute("aria-label", "Probability " + percent(d.probability) + " against threshold " + percent(d.threshold));
+    fill.style.width = percent(d.probability, 1); track.append(fill);
+    const mark = el("div", undefined, "meter-mark"); mark.style.left = percent(d.threshold, 1); mark.append(el("span", "Threshold " + percent(d.threshold)));
+    meter.append(track, mark);
+    const scale = el("div", undefined, "meter-scale");
+    scale.append(el("span", "0%"), el("strong", "Probability " + percent(d.probability)), el("span", "100%"));
+    five.append(meter, scale);
+  }
+  five.append(el("p", d.reason, "detailmeta"));
+  body.append(five);
+}
+
+/* Test bench: saved validation answers beside expert annotations; any row opens a live trace. */
+const STATUS = {
+  "correct": ["Correct", "ok", "✓"],
+  "right result, other evidence": ["Right result, other sentence", "warning", "!"],
+  "wrong result": ["Wrong result", "critical", "✕"],
+  "reversed": ["Reversed direction", "critical", "⇄"],
+  "referred, reading wrong": ["Referred, reading was wrong", "info", "↪"],
+  "referred, reading right": ["Referred, reading was right", "neutral", "↪"],
+  "referred, nothing found": ["Referred, no sentence found", "neutral", "↪"],
+};
+const FILTERS = {all: () => true, errors: s => ["wrong result", "reversed", "right result, other evidence"].includes(s),
+  referred: s => s.startsWith("referred"), correct: s => s === "correct"};
+const statusBadge = status => badge(...(STATUS[status] || [status, "neutral", "–"]));
+function renderComparison(body, bench) {
+  const {item, expert, citation} = bench;
+  if (!bench.matches_saved) body.append(el("p", "This run differs from the saved validation prediction. Run inference on the validation split again before relying on the bench.", "notice is-critical"));
+  const grid = el("div", undefined, "compare");
+  const left = el("section"), right = el("section");
+  left.append(el("h3", "Expert annotation"), el("p", labelName(expert.label), "verdict-text"));
+  for (const e of expert.evidence) left.append(el("p", e.text, "quote"));
+  right.append(el("h3", "Agent"), statusBadge(item.status));
+  right.append(el("p", item.agent ? labelName(item.agent) : "Referred to a pharmacist" + (item.reading ? " · read as " + labelName(item.reading).toLowerCase() : "")));
+  if (citation) {
+    right.append(el("p", citation.text, "quote"));
+    const match = el("p", undefined, "finding is-" + (citation.match ? "ok" : "warning"));
+    match.append(icon(citation.match ? "ok" : "warning"), citation.match ? "Cited sentence matches the expert evidence" : "Cited sentence differs from the expert evidence");
+    right.append(match);
+  }
+  grid.append(left, right); body.append(grid);
+}
+function benchRows() {
+  const b = state.bench, query = b.query.trim().toLowerCase();
+  return b.data.rows.filter(r => FILTERS[b.filter](r.status) && (!query ||
+    [r.outcome, r.intervention, r.comparator, r.title, r.pmcid].some(v => v.toLowerCase().includes(query))));
+}
+function renderBench() {
+  const b = state.bench, rows = benchRows(), body = byId("bench-rows");
+  body.replaceChildren();
+  for (const r of rows.slice(0, b.shown)) {
+    const tr = body.insertRow();
+    tr.insertCell().append(statusBadge(r.status));
+    const outcome = tr.insertCell(); outcome.className = "outcome";
+    outcome.append(r.outcome, el("small", r.intervention + " versus " + r.comparator), el("small", r.title + " · " + r.pmcid));
+    tr.insertCell().textContent = labelName(r.expert);
+    const agentCell = tr.insertCell();
+    agentCell.append(r.agent ? labelName(r.agent) : "Referred");
+    if (!r.agent && r.reading) agentCell.append(el("small", "read as " + labelName(r.reading).toLowerCase(), "detailmeta"));
+    const evidence = tr.insertCell();
+    evidence.append(r.evidence_match == null ? "–" : badge(r.evidence_match ? "Matches" : "Other sentence", r.evidence_match ? "ok" : "warning"));
+    const open = el("button", "Trace →", "inspect");
+    open.setAttribute("aria-label", "Open the decision trace for " + r.outcome);
+    open.onclick = () => openBenchTrace(r);
+    tr.insertCell().append(open);
+  }
+  byId("bench-count").textContent = "Showing " + Math.min(b.shown, rows.length) + " of " + rows.length + " outcomes";
+  byId("bench-more").hidden = rows.length <= b.shown;
+}
+function renderKpis(s, rows) {
+  const referred = rows.filter(r => r.review).length, caught = s.statuses["referred, reading wrong"] || 0;
+  const tiles = [["Outcomes checked", String(s.outcomes), "both outcomes of " + s.pairs + " pairs, from " + s.articles + " articles"],
+    ["Answered", percent(s.answered / s.outcomes, 1), s.answered + " of " + s.outcomes + "; the rest referred"],
+    ["Answers with the expert's result", percent(s.answered_correct_result / Math.max(1, s.answered), 1), s.answered_correct_result + " of " + s.answered + " answers"],
+    ["Referrals that caught a wrong reading", String(caught), "of " + referred + " referrals"]];
+  byId("bench-kpis").replaceChildren(...tiles.map(([name, value, note]) => {
+    const tile = el("div", undefined, "score"); tile.append(el("small", name), el("strong", value), el("span", note)); return tile;
+  }));
+}
+async function openBench() {
+  if (state.bench) return;
+  const version = ++state.benchVersion, line = byId("bench-status");
+  line.hidden = false; line.textContent = "Loading the validation outcomes…";
+  try {
+    const data = await api("bench");
+    if (version !== state.benchVersion) return;
+    state.bench = {data, filter: "all", query: "", shown: 50};
+    byId("bench-stale").hidden = !data.stale;
+    renderKpis(data.summary, data.rows);
+    byId("bench-list").hidden = false; line.hidden = true;
+    renderBench();
+  } catch (e) { if (version === state.benchVersion) line.textContent = e.message; }
+}
+async function openBenchTrace(item) {
+  const version = ++state.traceVersion;
+  const body = modal("Test bench · validation outcome " + item.prompt_id + ", paired with " + item.other_prompt_id, item.outcome, true);
+  const line = el("p", "Running the agent on this outcome again…", "detailmeta");
+  line.setAttribute("role", "status"); body.append(line);
+  try {
+    const result = await api("bench-trace?" + new URLSearchParams({prompt: item.prompt_id, other: item.other_prompt_id}));
+    if (version !== state.traceVersion) return;
+    line.remove();
+    renderTrace(body, result.trace, item, result);
+  } catch (e) { if (version === state.traceVersion) line.textContent = e.message; }
+}
+byId("bench-filter").onclick = event => {
+  const button = event.target.closest("button[data-filter]");
+  if (!button || !state.bench) return;
+  for (const b of byId("bench-filter").querySelectorAll("button")) b.setAttribute("aria-pressed", String(b === button));
+  state.bench.filter = button.dataset.filter; state.bench.shown = 50; renderBench();
+};
+byId("bench-query").oninput = () => { if (!state.bench) return; state.bench.query = byId("bench-query").value; state.bench.shown = 50; renderBench(); };
+byId("bench-more").onclick = () => { state.bench.shown += 50; renderBench(); };
+
+const VIEWS = {reader: "nav-reader", bench: "nav-bench", evaluation: "nav-eval"};
+function showView(name) {
+  for (const [view, nav] of Object.entries(VIEWS)) {
+    byId(nav).setAttribute("aria-pressed", String(view === name));
+    byId(view).hidden = view !== name;
+  }
+}
 byId("walk").onclick = () => switchMode("walk"); byId("live").onclick = () => switchMode("live");
 byId("paper").onchange = changePaper; byId("drug").onchange = changeDrug; byId("arms").onchange = changeArms;
 byId("first").onchange = changeFirst; byId("second").onchange = invalidate;
 byId("close").onclick = () => byId("detail").close();
-byId("nav-eval").onclick = () => { pressed("nav-eval","nav-reader"); byId("reader").hidden = true; byId("evaluation").hidden = false; report("performance"); };
-byId("nav-reader").onclick = () => { pressed("nav-reader","nav-eval"); byId("reader").hidden = false; byId("evaluation").hidden = true; };
+byId("nav-eval").onclick = () => { showView("evaluation"); report("performance"); };
+byId("nav-reader").onclick = () => showView("reader");
+byId("nav-bench").onclick = () => { showView("bench"); openBench(); };
 byId("performance").onclick = () => report("performance"); byId("errors").onclick = () => report("errors");
 switchMode("walk");
